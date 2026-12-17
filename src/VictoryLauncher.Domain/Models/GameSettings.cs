@@ -1,0 +1,38 @@
+namespace VictoryLauncher.Domain.Models;
+
+public sealed record GameSettings
+{
+    public string Language { get; set; } = "en-US";
+    public int BackupRetention { get; set; }
+
+    public string GameDirectory { get; set; } =
+        @"G:\Games\Game";
+
+    public string EngineDirectory { get; set; } =
+        @"G:\Victory\vodka-rdna-active";
+
+    public string Resolution { get; set; } = "3840x2160";
+
+    public int FrameRate { get; set; } = 60;
+
+    public string Upscaler { get; set; } = "fsr";
+
+    public double UpscalerScale { get; set; } = 2.0 / 3.0;
+
+    public bool FrameGeneration { get; set; } = false;
+
+    public void Validate()
+    {
+        if (BackupRetention is not (0 or 5 or 10 or 20 or 50))
+            throw new InvalidDataException("Unsupported backup retention target.");
+
+        if (string.IsNullOrWhiteSpace(GameDirectory) || !Path.IsPathFullyQualified(GameDirectory)
+            || string.IsNullOrWhiteSpace(EngineDirectory) || !Path.IsPathFullyQualified(EngineDirectory))
+            throw new InvalidDataException("Game and engine paths must be absolute.");
+
+        if (Resolution is not ("1920x1080" or "2560x1440" or "3840x2160")
+            || FrameRate is not (30 or 60) || Upscaler != "fsr"
+            || !double.IsFinite(UpscalerScale) || UpscalerScale is < 0.5 or > 1)
+            throw new InvalidDataException("Unsupported graphics configuration.");
+    }
+}

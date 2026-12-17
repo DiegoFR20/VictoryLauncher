@@ -1,0 +1,222 @@
+using System.Security.Cryptography;
+using System.Text.Json;
+using VictoryLauncher.Application.Interfaces;
+using VictoryLauncher.Domain.Models;
+using VictoryLauncher.Infrastructure.Engine;
+using static VictoryLauncher.Infrastructure.Services.LocalPath;
+
+namespace VictoryLauncher.Infrastructure.Services;
+
+public sealed partial class EngineUpdates : IEngineUpdates
+{
+    private sealed record Change(string Name, string Before, string After);
+    private sealed record Journal(Guid Id, string Tag, string PackageHash, Change[] Files, string Phase, int Position);
+    private readonly Action<string>? _checkpoint;
+
+    public EngineUpdates() { }
+    internal EngineUpdates(ReleaseProfile profile, Action<string>? checkpoint = null)
+    {
+        _profile = profile;
+        _checkpoint = checkpoint;
+    }
+
+    private static string Root(string engine) => Path.Combine(Path.GetFullPath(engine), ".victory-updates");
+    private static string PendingPath(string engine) => Path.Combine(Root(engine), "pending.json");
+    private static string Last(string engine) => Path.Combine(Root(engine), "installed.json");
+    private static string Work(string engine, Journal journal) => Path.Combine(Root(engine), journal.Id.ToString("N"));
+
+    public bool Pending(GameSettings settings) => HasJournal(PendingPath(settings.EngineDirectory));
+    public bool CanRollback(GameSettings settings) => !Pending(settings) && HasJournal(Last(settings.EngineDirectory));
+
+    private static bool HasJournal(string path)
+    {
+        try { RejectLinks(path); return true; }
+        catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException) { return false; }
+    }
+
+    internal static void RequireIdle(string engine)
+    {
+        if (HasJournal(PendingPath(engine)))
+            throw new InvalidOperationException("Pending update. Recover it in Updates before continuing.");
+    }
+
+    private static string Hash(string path)
+    {
+        RejectLinks(path);
+        using var input = File.OpenRead(path);
+        return Convert.ToHexString(SHA256.HashData(input));
+    }
+
+    private static void Check(string path, string expected)
+    {
+        if (Hash(path) != expected) throw new InvalidDataException("SHA-256 mismatch: " + Path.GetFileName(path));
+    }
+
+    private static void Persist(string path, Journal value)
+    {
+        var temp = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
+        using (var file = new FileStream(temp, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+        {
+            JsonSerializer.Serialize(file, value);
+            file.Flush(true);
+        }
+        File.Move(temp, path, true);
+    }
+
+    private static Journal Read(string path)
+    {
+        RejectLinks(path);
+        var state = JsonSerializer.Deserialize<Journal>(File.ReadAllBytes(path));
+        if (state == null || state.Id == Guid.Empty || state.Files == null ||
+            state.Files.Any(f => f == null || !BinaryName(f.Name) || f.Before?.Length != 64 || f.After?.Length != 64) ||
+            state.Files.Select(f => f.Name).Distinct(StringComparer.OrdinalIgnoreCase).Count() != state.Files.Length)
+            throw new InvalidDataException("Invalid update journal. Manual inspection required.");
+        return state;
+    }
+
+    private void Record(string engine, Journal state, string phase, int position = 0)
+    {
+        Persist(PendingPath(engine), state with { Phase = phase, Position = position });
+        _checkpoint?.Invoke(phase);
+    }
+
+    public Task InstallAsync(GameSettings settings, EngineRelease release, Stream package, CancellationToken token) =>
+        Task.Run(() =>
+        {
+            using var lease = EngineProcessManager.AcquireOperation();
+            settings.Validate();
+            var engine = settings.EngineDirectory;
+            RequireIdle(engine);
+            if (SaveService.Interrupted(settings)) throw new IOException("Recover saves before updating.");
+            ReleaseCatalog.Validate(release);
+            RequireProfile(release);
+            var original = Inventory(engine);
+            var root = Root(engine);
+            Directory.CreateDirectory(root);
+            RejectLinks(root);
+            var state = new Journal(Guid.NewGuid(), release.Tag, release.Sha256.ToUpperInvariant(), [], "Starting", 0);
+            var work = Work(engine, state);
+            Directory.CreateDirectory(work);
+            RejectLinks(work);
+            Record(engine, state, "Downloading");
+            try
+            {
+                Stage(package, release, work, token);
+                Record(engine, state, "Downloaded");
+                var changes = Extract(work, state.PackageHash, original, token);
+                ValidateProfile(engine, release, changes);
+                state = state with { Files = changes };
+                Record(engine, state, "BackingUp");
+                Backup(engine, work, changes, token);
+                Record(engine, state, "Prepared");
+                ValidateProfile(engine, release, changes);
+                Switch(engine, state, false, token);
+                ValidateProfile(engine, release, changes);
+                // Commit point: recovery must now complete publication, never revert a committed version.
+                Record(engine, state, "Committed");
+                Publish(engine, state);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or OperationCanceledException)
+            {
+                if (Pending(settings)) Recover(engine);
+                throw;
+            }
+        }, token);
+
+    public Task RecoverAsync(GameSettings settings) => Task.Run(() =>
+    {
+        using var lease = EngineProcessManager.AcquireOperation();
+        if (Pending(settings)) Recover(settings.EngineDirectory);
+    });
+
+    public Task RollbackAsync(GameSettings settings) => Task.Run(() =>
+    {
+        using var lease = EngineProcessManager.AcquireOperation();
+        var engine = settings.EngineDirectory;
+        RequireIdle(engine);
+        if (SaveService.Interrupted(settings)) throw new IOException("Recover saves before rollback.");
+        if (!HasJournal(Last(engine))) return;
+        var state = Read(Last(engine));
+        RejectLinks(Work(engine, state));
+        if (state.Phase != "Committed") throw new InvalidDataException("Unexpected rollback record.");
+        ValidateSet(engine, state, false);
+        foreach (var file in state.Files) Check(Path.Combine(Work(engine, state), "original", file.Name), file.Before);
+        Record(engine, state, "RollbackRequested");
+        Recover(engine);
+    });
+
+    private void Recover(string engine)
+    {
+        var state = Read(PendingPath(engine));
+        RejectLinks(Work(engine, state));
+        switch (state.Phase)
+        {
+            case "Downloading": case "Downloaded": case "BackingUp": case "Prepared":
+                // These phases never change active files. Keep staging for inspection.
+                break;
+            case "Replacing": case "Replaced": case "Reverting": case "Reverted": case "RollbackRequested":
+                Switch(engine, state, true, CancellationToken.None);
+                if (HasJournal(Last(engine)) && Read(Last(engine)).Id == state.Id) File.Delete(Last(engine));
+                break;
+            case "Committed":
+                Publish(engine, state);
+                return;
+            default:
+                throw new InvalidDataException("Unknown update state. Manual inspection required.");
+        }
+        Persist(Path.Combine(Work(engine, state), "recovered.json"), state with { Phase = "Recovered" });
+        File.Delete(PendingPath(engine));
+    }
+
+    private static void Publish(string engine, Journal state)
+    {
+        ValidateSet(engine, state, false);
+        var committed = state with { Phase = "Committed" };
+        Persist(Path.Combine(Work(engine, state), "committed.json"), committed);
+        Persist(Last(engine), committed);
+        File.Delete(PendingPath(engine));
+    }
+
+    private static void ValidateSet(string engine, Journal state, bool original)
+    {
+        var current = Inventory(engine);
+        if (current.Count != state.Files.Length || state.Files.Any(f =>
+            !current.TryGetValue(f.Name, out var value) || value != (original ? f.Before : f.After)))
+            throw new InvalidDataException("Engine files differ from the verified inventory.");
+    }
+
+    private void Switch(string engine, Journal state, bool revert, CancellationToken token)
+    {
+        var work = Work(engine, state);
+        RejectLinks(work);
+        var current = Inventory(engine);
+        if (current.Count != state.Files.Length) throw new InvalidDataException("Engine file list changed.");
+        foreach (var file in state.Files)
+        {
+            if (!current.TryGetValue(file.Name, out var hash) || (hash != file.Before && hash != file.After))
+                throw new InvalidDataException("Unknown engine state. Preserving all copies.");
+            Check(Path.Combine(work, "original", file.Name), file.Before);
+        }
+        for (var i = 0; i < state.Files.Length; i++)
+        {
+            token.ThrowIfCancellationRequested();
+            var file = state.Files[i];
+            var target = Path.Combine(engine, "bin", file.Name);
+            var desired = revert ? file.Before : file.After;
+            var actual = Hash(target);
+            if (actual == desired) continue;
+            if (actual != (revert ? file.After : file.Before)) throw new IOException("Engine changed during update.");
+            var source = Path.Combine(work, revert ? "original" : "next", file.Name);
+            var temp = Path.Combine(work, Guid.NewGuid().ToString("N") + ".swap");
+            CopyVerified(source, temp, desired);
+            Record(engine, state, revert ? "Reverting" : "Replacing", i);
+            EngineProcessManager.EnsureEngineIsNotRunning();
+            Check(target, actual);
+            File.Replace(temp, target, null);
+            _checkpoint?.Invoke(revert ? "RollbackSwap" : "FileSwap");
+            Check(target, desired);
+            Record(engine, state, revert ? "Reverted" : "Replaced", i);
+        }
+        ValidateSet(engine, state, revert);
+    }
+}

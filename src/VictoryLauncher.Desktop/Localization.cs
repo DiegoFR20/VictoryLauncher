@@ -1,0 +1,81 @@
+using System.Globalization;
+using System.IO;
+using System.Windows;
+using System.Windows.Data;
+using System.Windows.Markup;
+
+namespace VictoryLauncher.Desktop;
+
+public sealed record UiLanguage(string Tag, string Name);
+
+public static class Localization
+{
+    public static UiLanguage[] Languages { get; } =
+    [
+        new("en-US", "English"), new("pt-BR", "Português (Brasil)"), new("es-ES", "Español"),
+        new("it-IT", "Italiano"), new("fr-FR", "Français"), new("de-DE", "Deutsch"),
+        new("zh-CN", "简体中文"), new("ru-RU", "Русский")
+    ];
+
+    private static readonly Dictionary<string, string[]> Rows = new(StringComparer.Ordinal);
+    private static readonly Dictionary<string, string> Keys = new(StringComparer.Ordinal);
+
+    static Localization()
+    {
+        using var reader = new StreamReader(typeof(Localization).Assembly
+            .GetManifestResourceStream("VictoryLauncher.Desktop.Languages.txt")!);
+        while (reader.ReadLine() is { } line)
+        {
+            if (string.IsNullOrWhiteSpace(line)) continue;
+            var columns = line.Split('|');
+            if (columns.Length != Languages.Length + 1 || columns.Any(string.IsNullOrWhiteSpace))
+                throw new InvalidDataException("Invalid translation: " + columns[0]);
+            Keys.Add(columns[0], columns[1]);
+            Rows.Add(columns[1], columns[1..]);
+        }
+    }
+
+    public static UiLanguage Resolve(string? tag) => Languages.FirstOrDefault(x =>
+        string.Equals(x.Tag, tag, StringComparison.OrdinalIgnoreCase)) ?? Languages[0];
+
+    internal static string Key(string key) => Keys[key];
+
+    public static string Translate(string value, string tag)
+    {
+        var index = Array.IndexOf(Languages, Resolve(tag));
+        if (index <= 0) return value == "default" ? "Automatic (game)" : value;
+        if (Rows.TryGetValue(value, out var row)) return row[index];
+        if (value.Contains(@":\") || value.StartsWith(@"\\")) return value;
+        var lineCount = System.Text.RegularExpressions.Regex.Match(value, @"^(\d+) of (\d+) lines");
+        if (lineCount.Success)
+            value = string.Format(Rows["{0} of {1} lines"][index], lineCount.Groups[1].Value, lineCount.Groups[2].Value)
+                + value[lineCount.Length..];
+        foreach (var fragment in new[] { "Version unavailable", "SDL3, FSR loader and D3D12 core found",
+            "MiB cached", "GiB free", "Cache directory not found", "Render scale", "Last session",
+            "Last modified", " files", "Applied. Previous settings saved as",
+            "SHA-256 verified", "Backup verified", "Restored", "Recent excerpt only", "Completed", "Failed", "Cancelled" })
+            value = value.Replace(fragment, (fragment.StartsWith(' ') ? " " : "") + Rows[fragment.Trim()][index], StringComparison.Ordinal);
+        return value;
+    }
+}
+
+// Bind to the window's language so templates and currently visible pages update in place.
+public sealed class TrExtension : MarkupExtension, IMultiValueConverter
+{
+    public string? Id { get; set; }
+    public string? Path { get; set; }
+
+    public override object ProvideValue(IServiceProvider serviceProvider)
+    {
+        var binding = new MultiBinding { Converter = this, Mode = BindingMode.OneWay };
+        binding.Bindings.Add(new Binding("Language") { RelativeSource = new RelativeSource(RelativeSourceMode.FindAncestor, typeof(Window), 1) });
+        binding.Bindings.Add(Id == null ? new Binding(Path ?? ".") : new Binding { Source = Localization.Key(Id) });
+        return binding.ProvideValue(serviceProvider);
+    }
+
+    public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture) =>
+        values[0] is XmlLanguage language && values[1] is string text ? Localization.Translate(text, language.IetfLanguageTag) : "";
+
+    public object[] ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture) =>
+        throw new NotSupportedException();
+}

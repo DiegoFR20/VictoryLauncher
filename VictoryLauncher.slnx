@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/VictoryLauncher.Application/VictoryLauncher.Application.csproj" />
+    <Project Path="src/VictoryLauncher.Desktop/VictoryLauncher.Desktop.csproj" />
+    <Project Path="src/VictoryLauncher.Domain/VictoryLauncher.Domain.csproj" />
+    <Project Path="src/VictoryLauncher.Infrastructure/VictoryLauncher.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/VictoryLauncher.IntegrationTests/VictoryLauncher.IntegrationTests.csproj" />
+    <Project Path="tests/VictoryLauncher.UnitTests/VictoryLauncher.UnitTests.csproj" />
+  </Folder>
+</Solution>
