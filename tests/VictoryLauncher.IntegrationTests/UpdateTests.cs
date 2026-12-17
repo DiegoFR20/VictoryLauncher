@@ -307,6 +307,57 @@ public partial class LauncherTests
     }
 
     [Fact]
+    public async Task CatalogToRollbackKeepsInspectionSeparateAndPreservesUserChanges()
+    {
+        var baseline = FakeInstallation();
+        var (fixture, body) = Package();
+        using var archive = body;
+        var json = JsonSerializer.Serialize(new
+        {
+            draft = false, prerelease = false, tag_name = fixture.Tag,
+            body = "SHA-256 (" + (char)96 + "vodka-rdna-win64.zip" + (char)96 + "): " + fixture.Sha256,
+            assets = new[] { new { name = "vodka-rdna-win64.zip", size = archive.Length,
+                browser_download_url = AssetUrl, digest = "sha256:" + fixture.Sha256 } }
+        });
+        using var catalog = new HttpClient(new FakeCatalog(json));
+        var release = await new ReleaseCatalog(catalog).LatestAsync(default);
+        var temp = Directory.CreateDirectory(Path.Combine(_root, "preview")).FullName;
+        using var client = new HttpClient(new AssetHandler(new MemoryStream(archive.ToArray()),
+            "https://release-assets.githubusercontent.com/test"));
+        var updater = new EngineUpdates(Profile);
+        var inspection = await updater.DownloadAndInspectAsync(Settings, release, client, temp, default);
+        Assert.Equal(PackageStatus.Verified, inspection.Status);
+        Assert.Empty(Directory.EnumerateFileSystemEntries(temp));
+        Assert.False(Directory.Exists(UpdateRoot));
+        foreach (var (path, hash) in baseline) Assert.Equal(hash, Digest(path));
+
+        // Only the isolated test installer receives a separate copy of the reviewed bytes.
+        await updater.InstallAsync(Settings, release, archive, default);
+        var restarted = new EngineUpdates(Profile);
+        Assert.False(restarted.Pending(Settings));
+        Assert.True(restarted.CanRollback(Settings));
+        foreach (var (path, hash) in baseline)
+        {
+            var expected = path == Bin("vodka.exe") ? Digest(SampleExe)
+                : path == Bin("SDL3.dll") ? Digest(SampleDll) : hash;
+            Assert.Equal(expected, Digest(path));
+        }
+        foreach (var file in new[] { "runtime/data/7952987A/settings.ini", "runtime/data/7952987A/saves/slot",
+            "runtime/cache/pipelines", "config/settings.json", "play.ps1" })
+        {
+            var path = Path.GetFullPath(Path.Combine(_root, file));
+            File.AppendAllText(path, " user edit");
+            baseline[path] = Digest(path);
+        }
+        await restarted.RollbackAsync(Settings);
+        var final = new EngineUpdates(Profile);
+        Assert.False(final.Pending(Settings));
+        Assert.False(final.CanRollback(Settings));
+        EngineUpdates.RequireIdle(_root);
+        foreach (var (path, hash) in baseline) Assert.Equal(hash, Digest(path));
+    }
+
+    [Fact]
     public async Task WriteFailureAfterOneSwapTriggersImmediateRollback()
     {
         var baseline = FakeInstallation();
