@@ -33,6 +33,35 @@ public partial class LauncherTests
         Assert.Equal(expected, choice);
     }
 
+    [Theory]
+    [InlineData(0, "low", "off", "off")]
+    [InlineData(4, "medium", "off", "on")]
+    [InlineData(8, "high", "on", "on")]
+    public async Task SuggestionsRoundTripAllSupportedFields(int vram, string quality, string shadows, string effects)
+    {
+        string[] qualities = ["directional_shadow_quality", "local_shadow_quality", "shadow_soft_shadows",
+            "shadow_grass_shadows", "lighting_quality", "global_illumination_quality", "volumetrics_lighting_quality",
+            "reflection_quality", "mirror_quality", "particle_quality", "texture_quality", "volumetrics_quality", "water_quality"];
+        string[] picture = ["motion_blur", "depth_of_field", "vignette", "dark_edges", "heat_haze"];
+        var input = "[untested]\n" + string.Concat(qualities.Select(k => $"{k}=default\n")) +
+            "shadow_long_shadows=default\n[picture]\n" + string.Concat(picture.Select(k => $"{k}=default\n"));
+        var path = WriteGraphics(input);
+        var editor = new GameGraphics();
+        var doc = await editor.LoadAsync(Settings);
+        Assert.Equal(19, doc.Options.Length);
+        var pc = new VictoryLauncher.Domain.Models.HardwareSnapshot("CPU", 16L << 30,
+            [new("GPU", (long)vram << 30, "test")]);
+        var changes = doc.Options.ToDictionary(o => o.Key, o => VictoryLauncher.Application.GraphicsSuggestion.Select(o, pc));
+        Assert.All(qualities, key => Assert.Equal(quality, changes[key]));
+        Assert.Equal(shadows, changes["shadow_long_shadows"]);
+        Assert.All(picture, key => Assert.Equal(key == "motion_blur" ? "off" : effects, changes[key]));
+        Assert.Equal(input, File.ReadAllText(path));
+        await editor.ApplyAsync(Settings, doc.Revision, changes);
+        var saved = await editor.LoadAsync(Settings);
+        Assert.Equal(19, saved.Options.Length);
+        Assert.All(saved.Options, o => Assert.Equal(changes[o.Key], o.Value));
+    }
+
     [Fact]
     public async Task GameEditorPreservesCommentsUnknownFieldsBomAndOriginalBackup()
     {
