@@ -73,11 +73,39 @@ public partial class LauncherTests
         Assert.Equal(new[] { 12, 100 }, values);
     }
 
+    [Fact]
+    public async Task CargoProgressUsesOnlyCompleteBuildCountsAcrossReads()
+    {
+        var values = new List<int>();
+        var output = new string('x', 4075) + "\r    Building [=> ] 2/10: crate\r" +
+            "Downloading [=> ] 9/10: ignored\rBuilding [=> ] 1/0\rBuilding [=> ] 1/10\r" +
+            "Building [=> ] 11/10\rBuilding [====] 10/10\r";
+        using var reader = new StringReader(output);
+        await PortSource.DrainAsync(reader, values.Add, cargo: true);
+        Assert.Equal(new[] { 20, 100 }, values);
+    }
+
+    [Fact]
+    public void OnlyCompletedStepsShowOneHundredPercent()
+    {
+        var step = new VictoryLauncher.Desktop.ViewModels.MainViewModel.UpdateStep(4, "Port build", "Waiting");
+        Assert.Equal(0, step.Percent);
+        Assert.Equal(67, (step with { State = "Interrupted", Measured = 67 }).Percent);
+        Assert.Equal(99, (step with { State = "In progress", Measured = 100 }).Percent);
+        Assert.Equal(100, (step with { State = "Completed" }).Percent);
+    }
+
     private sealed class StageLog : IProgress<SourceProgress>
     {
         internal readonly List<SourceStage> Stages = [];
+        internal readonly Dictionary<SourceStage, int> Percentages = [];
         public void Report(SourceProgress value)
         {
+            if (value.Percent is int percent)
+            {
+                Assert.InRange(percent, Percentages.GetValueOrDefault(value.Stage), 99);
+                Percentages[value.Stage] = percent;
+            }
             if (Stages.Count == 0 || Stages[^1] != value.Stage) Stages.Add(value.Stage);
         }
     }
@@ -132,6 +160,8 @@ public partial class LauncherTests
                 Assert.Equal(new[] { SourceStage.Prepare, SourceStage.Fetch, SourceStage.Validate,
                     SourceStage.Build, SourceStage.VerifyBuild, SourceStage.Backup, SourceStage.Install,
                     SourceStage.FinalizeUpdate }, log.Stages);
+                foreach (var stage in log.Stages.Except([SourceStage.Fetch, SourceStage.Build]))
+                    Assert.True(log.Percentages[stage] > 0);
             }
             else
             {

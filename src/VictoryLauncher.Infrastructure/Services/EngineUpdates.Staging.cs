@@ -89,8 +89,10 @@ public sealed partial class EngineUpdates
         Check(destination, hash);
     }
 
-    private void Backup(string engine, string work, Change[] changes, CancellationToken token)
+    private void Backup(string engine, string work, Change[] changes, CancellationToken token,
+        IProgress<SourceProgress>? progress)
     {
+        var completed = 0;
         var original = Path.Combine(work, "original");
         Directory.CreateDirectory(original);
         foreach (var file in changes)
@@ -98,6 +100,7 @@ public sealed partial class EngineUpdates
             token.ThrowIfCancellationRequested();
             CopyVerified(Path.Combine(engine, "bin", file.Name), Path.Combine(original, file.Name), file.Before);
             _checkpoint?.Invoke("BackupFile");
+            progress?.Report(new(SourceStage.Backup, ++completed * 100 / (changes.Length + 2)));
         }
 
         // User data is never a replacement target. Preserve an independent pre-update snapshot.

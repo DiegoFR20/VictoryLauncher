@@ -11,7 +11,7 @@ namespace VictoryLauncher.Infrastructure.Services;
 
 public sealed partial class EngineUpdates
 {
-    internal Func<string, string, CancellationToken, Task> Compile { get; init; } = PortSource.BuildAsync;
+    internal Func<string, string, CancellationToken, Task>? Compile { get; init; }
 
     public async Task<string> ResolveSourceAsync(string source, CancellationToken token)
     {
@@ -33,7 +33,9 @@ public sealed partial class EngineUpdates
             if (Path.IsPathFullyQualified(origin) &&
                 (Overlaps(Path.Combine(engine, "bin"), origin) || Overlaps(Root(engine), origin)))
                 throw new InvalidDataException("Keep the engine installation outside the selected Git clone.");
+            progress?.Report(new(SourceStage.Prepare, 33));
             var original = Inventory(engine);
+            progress?.Report(new(SourceStage.Prepare, 66));
             var root = Root(engine);
             Directory.CreateDirectory(root);
             RejectLinks(root);
@@ -51,16 +53,19 @@ public sealed partial class EngineUpdates
                 var target = Path.Combine(work, "target");
                 progress?.Report(new(SourceStage.Fetch));
                 await PortSource.CheckoutAsync(origin, revision, source, ct,
-                    percent => progress?.Report(new(SourceStage.Fetch, percent)));
+                    percent => progress?.Report(new(SourceStage.Fetch, Math.Min(percent, 99))));
                 progress?.Report(new(SourceStage.Validate));
                 void Validate() => ValidateSourceDependencies(engine, source);
-                Validate();
+                ValidateSourceDependencies(engine, source, percent => progress?.Report(new(SourceStage.Validate, percent)));
                 Record(engine, state, "Building");
                 progress?.Report(new(SourceStage.Build));
-                await Compile(source, target, ct);
+                if (Compile != null) await Compile(source, target, ct);
+                else await PortSource.BuildAsync(source, target, ct,
+                    percent => progress?.Report(new(SourceStage.Build, Math.Min(percent, 99))));
                 progress?.Report(new(SourceStage.VerifyBuild));
                 ct.ThrowIfCancellationRequested();
                 Validate();
+                progress?.Report(new(SourceStage.VerifyBuild, 25));
                 var exe = Path.Combine(target, "release", "vodka.exe");
                 RejectLinks(exe);
                 using (var stream = File.OpenRead(exe))
@@ -68,8 +73,10 @@ public sealed partial class EngineUpdates
                     if (stream.Length > 268435456) throw new InvalidDataException("Unexpected executable size.");
                     ValidateImage(stream, "vodka.exe");
                 }
+                progress?.Report(new(SourceStage.VerifyBuild, 50));
                 var digest = Hash(exe);
                 if (digest == original["vodka.exe"]) throw new InvalidDataException("Identical build. Nothing changed.");
+                progress?.Report(new(SourceStage.VerifyBuild, 75));
                 var next = Directory.CreateDirectory(Path.Combine(work, "next")).FullName;
                 CopyVerified(exe, Path.Combine(next, "vodka.exe"), digest);
                 // Keep every other installed binary in the integrity checks, but never replace it.
@@ -89,12 +96,17 @@ public sealed partial class EngineUpdates
             }
         }, token);
 
-    private void ValidateSourceDependencies(string engine, string source)
+    private void ValidateSourceDependencies(string engine, string source, Action<int>? report = null)
     {
         var bin = Path.Combine(engine, "bin");
         if (_profile != null)
         {
-            foreach (var (path, hash) in _profile.LocalDependencies) Check(Path.Combine(bin, path), hash);
+            var checkedCount = 0;
+            foreach (var (path, hash) in _profile.LocalDependencies)
+            {
+                Check(Path.Combine(bin, path), hash);
+                report?.Invoke(++checkedCount * 100 / (_profile.LocalDependencies.Count + 1));
+            }
             return;
         }
 
@@ -114,12 +126,15 @@ public sealed partial class EngineUpdates
         // The second revision only removes the alternate shader mirror. DLL pins below are unchanged.
         Manifest(Path.Combine(source, "scripts", "get-runtimes.ps1"), runtimes,
             "2D0BF8DBB60CAB0138B610B233AC75D46DE487AC7719B84E98F1E1BE60FB6C53");
+        report?.Invoke(25);
         var list = Manifest(Path.Combine(source, "scripts", "shader-pack.sha256"), shaders);
+        report?.Invoke(50);
         Check(Path.Combine(bin, "SDL3.dll"), "66844F10251CC1C10619ED5D8E4E3224F564900EE6D69BA87D63DE782ADDAE40");
         Check(Path.Combine(bin, "D3D12", "D3D12Core.dll"), "70A6D47D335B4A15180544C01A35B84474522A369DC582D85FE057313A3AEAA0");
         Check(Path.Combine(bin, "fsr", "amd_fidelityfx_loader_dx12.dll"), "E2191D3C0828BE45EB8AFFD4E3EC0378F2293ADC345B772A7170EDCF3B021ECB");
         Check(Path.Combine(bin, "fsr", "amd_fidelityfx_upscaler_dx12.dll"), "AAD4FCCCCB29084A655F9A4F9F613BD22C8C03FB4A0F8840148CC6543B4CCACE");
         Check(Path.Combine(bin, "fsr", "amd_fidelityfx_framegeneration_dx12.dll"), "E6843252F58B0341A0D80F6A20BC0D840643EE95BC48C22CAC08745344577BB6");
+        report?.Invoke(75);
         var manifest = Path.Combine(bin, "shader-pack-manifest.json");
         var folder = Path.Combine(bin, "shader-replace");
         RejectLinks(folder);

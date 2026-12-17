@@ -49,11 +49,11 @@ internal static class PortSource
         await RunAsync("git", directory, token, "checkout", "--quiet", "--detach", revision);
     }
 
-    internal static async Task BuildAsync(string directory, string output, CancellationToken token)
+    internal static async Task BuildAsync(string directory, string output, CancellationToken token, Action<int> report)
     {
         RejectLinks(Path.Combine(directory, "Cargo.toml"));
         RejectLinks(Path.Combine(directory, "Cargo.lock"));
-        await RunAsync("cargo", directory, token, "build", "--locked", "--release", "--bin", "vodka",
+        await RunAsync("cargo", directory, token, report, "build", "--locked", "--release", "--bin", "vodka",
             "--target-dir", output);
     }
 
@@ -87,6 +87,9 @@ internal static class PortSource
         }
         else
         {
+            info.Environment["CARGO_TERM_PROGRESS_WHEN"] = "always";
+            info.Environment["CARGO_TERM_PROGRESS_WIDTH"] = "120";
+            info.Environment["CARGO_TERM_COLOR"] = "never";
             info.Environment["RUSTFLAGS"] = "-C target-cpu=x86-64-v3";
             info.Environment.Remove("CARGO_ENCODED_RUSTFLAGS");
         }
@@ -94,7 +97,7 @@ internal static class PortSource
         using var process = Process.Start(info) ?? throw new IOException("Could not start " + tool);
         process.StandardInput.Close();
         var stdout = DrainAsync(process.StandardOutput);
-        var stderr = DrainAsync(process.StandardError, report);
+        var stderr = DrainAsync(process.StandardError, report, tool == "cargo");
         try
         {
             await process.WaitForExitAsync(token);
@@ -112,7 +115,7 @@ internal static class PortSource
         return stdout.Result;
     }
 
-    internal static async Task<string> DrainAsync(TextReader reader, Action<int>? report = null)
+    internal static async Task<string> DrainAsync(TextReader reader, Action<int>? report = null, bool cargo = false)
     {
         var last = -1;
         var tail = new System.Text.StringBuilder();
@@ -123,11 +126,19 @@ internal static class PortSource
             tail.Append(buffer, 0, n);
             if (report != null)
             {
-                // Git redraws progress using CR. Keep partial lines across reads.
-                foreach (Match match in Regex.Matches(tail.ToString(),
-                    @"(?:^|[\r\n])Receiving objects:\s*([0-9]{1,3})%"))
+                // Both tools redraw lines with CR. Require a delimiter after the total across reads.
+                var pattern = cargo
+                    ? @"(?:^|[\r\n])[ \t]*Building\s+\[[=> ]*\]\s+([0-9]{1,8})/([0-9]{1,8})(?=[:\s])"
+                    : @"(?:^|[\r\n])Receiving objects:\s*([0-9]{1,3})%";
+                foreach (Match match in Regex.Matches(tail.ToString(), pattern))
                 {
                     var percent = int.Parse(match.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture);
+                    if (cargo)
+                    {
+                        var total = int.Parse(match.Groups[2].Value, System.Globalization.CultureInfo.InvariantCulture);
+                        if (total == 0 || percent > total) continue;
+                        percent = (int)(100L * percent / total);
+                    }
                     if (percent <= last || percent > 100) continue;
                     last = percent;
                     report(percent);

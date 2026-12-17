@@ -34,7 +34,10 @@ public partial class MainViewModel
     [ObservableProperty] private int sourcePercent;
     [ObservableProperty] private string sourceDetail = "";
 
-    public sealed record UpdateStep(int Number, string Title, string State);
+    public sealed record UpdateStep(int Number, string Title, string State, int Measured = 0)
+    {
+        public int Percent => State == "Completed" ? 100 : Math.Clamp(Measured, 0, 99);
+    }
     [ObservableProperty] private UpdateStep[] updateSteps = [];
 
     private static readonly string[] StepTitles =
@@ -53,6 +56,7 @@ public partial class MainViewModel
         var stage = SourceStage.Prepare;
         var recoveringFrom = SourceStage.Prepare;
         var result = "Failed";
+        var measured = new int[StepTitles.Length];
         void ShowSteps(string state)
         {
             var count = stage == SourceStage.Recovery ? StepTitles.Length : StepTitles.Length - 1;
@@ -60,7 +64,7 @@ public partial class MainViewModel
                 new UpdateStep(index + 1, title, index == (int)stage ? state :
                     stage == SourceStage.Recovery && index == (int)recoveringFrom ? "Interrupted" :
                     index < (int)(stage == SourceStage.Recovery ? recoveringFrom : stage) ? "Completed" :
-                    state == "In progress" && stage != SourceStage.Recovery ? "Waiting" : "Not run")).ToArray();
+                    state == "In progress" && stage != SourceStage.Recovery ? "Waiting" : "Not run", measured[index])).ToArray();
         }
         UpdateSteps = [];
         SourceDetail = GitRevision = GitError = "";
@@ -83,9 +87,9 @@ public partial class MainViewModel
                     {
                         if (update.Stage == SourceStage.Recovery) recoveringFrom = stage;
                         stage = update.Stage;
-                        ShowSteps("In progress");
                     }
-                    SourcePercent = update.Percent ?? 0;
+                    SourcePercent = measured[(int)stage] = Math.Clamp(update.Percent ?? 0, 0, 99);
+                    ShowSteps("In progress");
                     SourceIndeterminate = update.Percent is null;
                     GitMessage = update.Stage switch
                     {

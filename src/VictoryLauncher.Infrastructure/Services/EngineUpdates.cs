@@ -121,15 +121,18 @@ public sealed partial class EngineUpdates : IEngineUpdates
         state = state with { Files = changes };
         progress?.Report(new(SourceStage.Backup));
         Record(engine, state, "BackingUp");
-        Backup(engine, work, changes, token);
+        Backup(engine, work, changes, token, progress);
         Record(engine, state, "Prepared");
+        progress?.Report(new(SourceStage.Backup, (changes.Length + 1) * 100 / (changes.Length + 2)));
         validate();
         progress?.Report(new(SourceStage.Install));
-        Switch(engine, state, false, token);
+        Switch(engine, state, false, token, progress);
         progress?.Report(new(SourceStage.FinalizeUpdate));
         validate();
+        progress?.Report(new(SourceStage.FinalizeUpdate, 33));
         // Commit point: recovery must now complete publication, never revert a committed version.
         Record(engine, state, "Committed");
+        progress?.Report(new(SourceStage.FinalizeUpdate, 66));
         Publish(engine, state);
     }
 
@@ -195,11 +198,12 @@ public sealed partial class EngineUpdates : IEngineUpdates
             throw new InvalidDataException("Engine files differ from the verified inventory.");
     }
 
-    private void Switch(string engine, Journal state, bool revert, CancellationToken token)
+    private void Switch(string engine, Journal state, bool revert, CancellationToken token, IProgress<SourceProgress>? progress = null)
     {
         var work = Work(engine, state);
         RejectLinks(work);
         var current = Inventory(engine);
+        progress?.Report(new(SourceStage.Install, 25));
         if (current.Count != state.Files.Length) throw new InvalidDataException("Engine file list changed.");
         foreach (var file in state.Files)
         {
@@ -207,6 +211,7 @@ public sealed partial class EngineUpdates : IEngineUpdates
                 throw new InvalidDataException("Unknown engine state. Preserving all copies.");
             Check(Path.Combine(work, "original", file.Name), file.Before);
         }
+        progress?.Report(new(SourceStage.Install, 50));
         for (var i = 0; i < state.Files.Length; i++)
         {
             token.ThrowIfCancellationRequested();
@@ -227,6 +232,7 @@ public sealed partial class EngineUpdates : IEngineUpdates
             Check(target, desired);
             Record(engine, state, revert ? "Reverted" : "Replaced", i);
         }
+        progress?.Report(new(SourceStage.Install, 75));
         ValidateSet(engine, state, revert);
     }
 }

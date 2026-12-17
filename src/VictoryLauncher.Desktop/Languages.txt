@@ -73,6 +73,7 @@ Quality|Quality|Qualidade|Calidad
 Balanced|Balanced|Equilibrado|Equilibrado
 Performance|Performance|Desempenho|Rendimiento
 Custom|Custom|Personalizado|Personalizado
+StagePercent|Stage progress (work completed, not elapsed time)|Progresso da etapa (trabalho concluído, sem estimativa de tempo)|Progreso de la etapa (trabajo completado, sin estimación de tiempo)
 StagePrepare|Installation check|Verificação da instalação|Revisión de la instalación
 StageFetch|Git download|Download pelo Git|Descarga de Git
 StageDependencies|Dependency verification|Validação das dependências|Validación de dependencias

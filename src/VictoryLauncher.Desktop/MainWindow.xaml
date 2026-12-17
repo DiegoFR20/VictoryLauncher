@@ -382,6 +382,9 @@
                                     </Style.Triggers></Style></Border.Style>
                                     <DockPanel>
                                         <TextBlock Width="32" Text="{Binding Number, StringFormat={}{0:00}}" Foreground="{StaticResource Muted}"/>
+                                        <TextBlock DockPanel.Dock="Right" Width="58" TextAlignment="Right" FontWeight="SemiBold"
+                                                   ToolTip="{ui:Tr Id=StagePercent}" AutomationProperties.Name="{ui:Tr Id=StagePercent}"
+                                                   Text="{Binding Percent, StringFormat={}{0}%}"/>
                                         <TextBlock DockPanel.Dock="Right" Margin="12,0,0,0" Text="{ui:Tr Path=State}">
                                             <TextBlock.Style><Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
                                                 <Setter Property="Foreground" Value="{StaticResource Muted}"/>

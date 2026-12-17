@@ -294,6 +294,12 @@ public partial class LauncherTests : IDisposable
                 var store = new JsonSettingsService(FilePath);
                 store.Save(Settings);
                 var model = new MainViewModel(new FakeGame(), store, new InstallationProbe(), new WarmHistory(_root), new FakeHardware(), Saves, new GameGraphics(), Diagnostics, new EngineUpdates(), OfflineCatalog);
+                model.UpdateSteps = [
+                    new(1, "Installation check", "Completed"),
+                    new(4, "Port build", "In progress", 67),
+                    new(7, "Executable replacement", "Waiting"),
+                    new(8, "Final integrity check", "Interrupted", 33)
+                ];
                 WriteSlot("WPF");
                 WriteGraphics("[untested]\nlighting_quality = high");
                 Saves.BackupAsync(Settings, "Test").GetAwaiter().GetResult();
