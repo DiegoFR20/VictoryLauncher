@@ -114,15 +114,19 @@ public sealed partial class EngineUpdates : IEngineUpdates
             }
         }, token);
 
-    private void CommitChanges(string engine, Journal state, Change[] changes, Action validate, CancellationToken token)
+    private void CommitChanges(string engine, Journal state, Change[] changes, Action validate, CancellationToken token,
+        IProgress<SourceProgress>? progress = null)
     {
         var work = Work(engine, state);
         state = state with { Files = changes };
+        progress?.Report(new(SourceStage.Backup));
         Record(engine, state, "BackingUp");
         Backup(engine, work, changes, token);
         Record(engine, state, "Prepared");
         validate();
+        progress?.Report(new(SourceStage.Install));
         Switch(engine, state, false, token);
+        progress?.Report(new(SourceStage.FinalizeUpdate));
         validate();
         // Commit point: recovery must now complete publication, never revert a committed version.
         Record(engine, state, "Committed");

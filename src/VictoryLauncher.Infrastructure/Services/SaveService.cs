@@ -22,8 +22,7 @@ public sealed partial class SaveService(string backupRoot) : ISaveService
         var source = SavePath(settings).ToUpperInvariant();
         var key = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(source)));
         var target = Path.GetFullPath(Path.Combine(backupRoot, key));
-        if ((target + "\\").StartsWith(source + "\\", StringComparison.OrdinalIgnoreCase) ||
-            (source + "\\").StartsWith(target + "\\", StringComparison.OrdinalIgnoreCase))
+        if (Overlaps(target, source))
             throw new InvalidOperationException("Backup and save directories must be separate.");
         return target;
     }
@@ -220,6 +219,16 @@ public sealed partial class SaveService(string backupRoot) : ISaveService
 
 internal static class LocalPath
 {
+    internal static bool Overlaps(string first, string second)
+    {
+        static string Prefix(string path) =>
+            Path.GetFullPath(path).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+        var a = Prefix(first);
+        var b = Prefix(second);
+        return a.StartsWith(b, StringComparison.OrdinalIgnoreCase) ||
+               b.StartsWith(a, StringComparison.OrdinalIgnoreCase);
+    }
+
     internal static void RejectLinks(string path)
     {
         var parent = Path.GetDirectoryName(path);

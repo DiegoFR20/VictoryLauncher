@@ -61,7 +61,7 @@ Há dois lugares para salvar alterações. Escolha conforme o que você quer aju
 | Resolução, limite de FPS, escala FSR e geração de quadros | **Graphics** | **Save display** grava no JSON do launcher |
 | Sombras, iluminação, materiais e pós-processamento | **Game graphics** | **Apply to game** confirma a edição do INI e cria um arquivo `.bak` |
 
-**Automático do jogo** indica que o INI contém `default` e o valor efetivo é desconhecido. Algumas opções gráficas são experimentais. O motor pode ignorá-las.
+Opções `default` recebem sugestões conforme a memória do PC. Revise o rascunho antes de aplicar. Algumas opções gráficas são experimentais. O motor pode ignorá-las.
 
 > [!IMPORTANT]
 > **Play** e **Save display** deixam o rascunho do INI pendente. Para aplicar essas alterações, use **Apply to game**.
@@ -71,7 +71,7 @@ Há dois lugares para salvar alterações. Escolha conforme o que você quer aju
 
 **Graphics** permite selecionar resolução, 30 ou 60 FPS, escala FSR e geração de quadros. Reset display recupera 4K, 60 FPS, FSR Quality e geração desligada. Save display grava em `config/settings.json` ao lado do executável. Debug e Release têm configurações separadas. Em caso de JSON inválido, preserve uma cópia e corrija o arquivo antes de reiniciar.
 
-**Overview → Game graphics** abre diretamente o editor, preservando edições pendentes. **Graphics → Game graphics** lê explicitamente `runtime/data/7952987A/settings.ini` pelo botão Load / discard edits. Edita somente chaves reconhecidas e existentes. O grupo [untested] inclui sombras, iluminação, materiais e efeitos que o motor pode ignorar. Os controles de pós-processamento incluem opções experimentais. Automático do jogo (Automatic (game)) representa `default` no INI quando o valor efetivo é desconhecido. Apply to game confirma as mudanças e substitui o INI com uma cópia .bak ao lado, preservando comentários e chaves desconhecidas. Se o arquivo mudar após a leitura, recarregue antes de editar. Play e Save display não aplicam o rascunho do INI.
+**Overview → Game graphics** abre diretamente o editor, preservando edições pendentes. **Graphics → Game graphics** lê explicitamente `runtime/data/7952987A/settings.ini` pelo botão Load / discard edits. Edita somente chaves reconhecidas e existentes. O grupo [untested] inclui sombras, iluminação, materiais e efeitos que o motor pode ignorar. Os controles de pós-processamento incluem opções experimentais. Com uma GPU e pelo menos 16 GiB de RAM e 8 GiB de VRAM, a sugestão de qualidade é alta. Com pelo menos 12 e 4 GiB é média. Nos demais casos é baixa, inclusive com dados insuficientes ou várias GPUs. A leitura mantém opções explícitas. **Suggest for this PC** refaz o rascunho completo com as sugestões. Apply to game confirma as mudanças e substitui o INI com uma cópia .bak ao lado, preservando comentários e chaves desconhecidas. Se o arquivo mudar após a leitura, recarregue antes de editar. Play e Save display não aplicam o rascunho do INI.
 
 </details>
 
@@ -129,6 +129,8 @@ Export report cria um TXT novo com hardware, estado da instalação e o trecho f
 
 ## Atualizações
 
+Consulte a versão estável sob demanda. O painel mostra também a versão instalada quando identificável e o último ZIP baixado e conferido na sessão. A transferência temporária exibe percentual, volume e velocidade média. Ao atualizar pelo Git, acompanhe oito etapas na tela. O launcher verifica a instalação, baixa a revisão, valida dependências, compila, confere o executável, verifica o backup, substitui o binário e valida a integridade final. As configurações são preservadas. Se houver interrupção, a lista mostra onde a operação parou e indica a recuperação quando acionada. A barra mostra o percentual de objetos recebidos quando informado pelo Git. Nas etapas sem percentual, a barra fica animada. O launcher não autentica o autor do commit. Revise a origem antes de compilar.
+
 ### Atualizar pelo Git
 
 1. Em **Atualizações**, cole a URL HTTPS pública do repositório ou clique em **Escolher clone local** e selecione a raiz com a pasta `.git`.
@@ -161,7 +163,7 @@ O mecanismo foi exercitado com repositórios Git temporários, programa Rust mí
 
 ## Benchmarks
 
-O launcher já inclui e seleciona o [PresentMon Console 2.6.1 x64](https://github.com/GameTechDev/PresentMon/releases/tag/v2.6.1). A captura pede confirmação. Se necessário, use **Select PresentMon** para escolher outro executável confiável. Inicie o jogo pelo launcher e capture 30 segundos em uma cena repetível. Para analisar uma captura anterior, importe um CSV de um único processo com ao menos 100 quadros válidos.
+O launcher já inclui e seleciona o [PresentMon Console 2.6.1 x64](https://github.com/GameTechDev/PresentMon/releases/tag/v2.6.1). A captura pede confirmação. O console incluído tem o SHA-256 conferido antes de iniciar. Se escolher outro arquivo, verifique sua procedência. Se necessário, use **Select PresentMon** para escolher outro executável confiável. Inicie o jogo pelo launcher e capture 30 segundos em uma cena repetível. Para analisar uma captura anterior, importe um CSV de um único processo com ao menos 100 quadros válidos.
 
 A página mostra FPS, tempo por quadro, CPU e RAM do processo, uso dos processadores lógicos do sistema e, quando disponíveis, GPU e VRAM pelos contadores do Windows. O 0,1% low exige mil quadros. Eventos do log próximos às quedas indicam coincidência temporal. Os possíveis gargalos são hipóteses.
 

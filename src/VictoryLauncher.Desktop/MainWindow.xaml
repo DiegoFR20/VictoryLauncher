@@ -4,6 +4,7 @@
         Title="Victory Launcher" Width="1120" Height="790" UseLayoutRounding="True" MinWidth="830" MinHeight="570"
         WindowStartupLocation="CenterScreen" Background="#10131B" Foreground="#F1F1F5" FontFamily="Segoe UI" FontSize="15">
     <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="ShowWhen"/>
         <DataTemplate x:Key="LocalizedChoice"><TextBlock Text="{ui:Tr}"/></DataTemplate>
     </Window.Resources>
     <Grid Background="#10131B">
@@ -39,8 +40,14 @@
             </DockPanel>
         </Border>
         <DockPanel Grid.Column="1" Margin="34,26">
-            <TextBlock DockPanel.Dock="Top" FontSize="30" FontWeight="SemiBold" Margin="0,0,0,20"
-                       Text="{Binding SelectedItem.Content, ElementName=Nav}"/>
+            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,20">
+                <Border Width="5" CornerRadius="3" Margin="0,7,14,7">
+                    <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#AD8BFF" Offset="0"/><GradientStop Color="#70E4CE" Offset="1"/>
+                    </LinearGradientBrush></Border.Background>
+                </Border>
+                <TextBlock FontSize="30" FontWeight="SemiBold" Text="{Binding SelectedItem.Content, ElementName=Nav}"/>
+            </DockPanel>
             <Border DockPanel.Dock="Bottom" Padding="0,10" Background="Transparent" CornerRadius="8">
                 <TextBlock Foreground="{StaticResource Muted}" FontSize="13" AutomationProperties.LiveSetting="Polite">
                     <TextBlock.Style>
@@ -115,7 +122,7 @@
                     <ItemsControl ItemsSource="{Binding HardwareRows}">
                         <ItemsControl.ItemTemplate><DataTemplate>
                             <DockPanel Margin="0,2">
-                                <TextBlock Text="{ui:Tr Path=Label}" Width="84" Foreground="{StaticResource Accent}" FontWeight="SemiBold"/>
+                                <TextBlock Text="{ui:Tr Path=Label}" Width="124" Foreground="{StaticResource Accent}" FontWeight="SemiBold"/>
                                 <TextBlock Text="{ui:Tr Path=Value}"/>
                             </DockPanel>
                         </DataTemplate></ItemsControl.ItemTemplate>
@@ -169,7 +176,7 @@
                                                     <Style.Triggers><DataTrigger Binding="{Binding DefaultHint}" Value=""><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers>
                                                 </Style></TextBlock.Style>
                                             </TextBlock>
-                                            <ListBox ItemTemplate="{StaticResource LocalizedChoice}" ItemsSource="{Binding Option.Choices}" SelectedItem="{Binding Selected, Mode=TwoWay}"/>
+                                            <ListBox ItemTemplate="{StaticResource LocalizedChoice}" ItemsSource="{Binding Values}" SelectedItem="{Binding Selected, Mode=TwoWay}"/>
                                         </StackPanel>
                                     </DataTemplate></ItemsControl.ItemTemplate>
                                 </ItemsControl>
@@ -242,14 +249,15 @@
                     <TextBlock Style="{StaticResource Label}" Text="{ui:Tr Id=ACTIVEFOLDERS}"/>
                     <ItemsControl ItemsSource="{Binding ActiveFolders}">
                         <ItemsControl.ItemTemplate><DataTemplate>
-                            <DockPanel Margin="0,3">
-                                <Button DockPanel.Dock="Right" Margin="8,0,0,0" Padding="12,4" Background="#30364B" Tag="{Binding Path}" Click="OpenFolder" Content="{ui:Tr Id=Open}"/>
-                                <TextBlock Width="74" VerticalAlignment="Center" Text="{ui:Tr Path=Label}"/>
-                                <TextBlock VerticalAlignment="Center" FontSize="13" Foreground="{StaticResource Muted}" Text="{Binding Path}"/>
-                            </DockPanel>
+                            <Border BorderBrush="#303A51" BorderThickness="0,0,0,1" Padding="0,7">
+                            <DockPanel>
+                                <Button DockPanel.Dock="Right" Margin="8,0,0,0" Padding="14,6" Background="#30364B" Tag="{Binding Path}" Click="OpenFolder" Content="{ui:Tr Id=Open}"/>
+                                <TextBlock Width="154" FontWeight="SemiBold" VerticalAlignment="Center" Text="{ui:Tr Path=Label}"/>
+                                <TextBlock VerticalAlignment="Center" FontSize="14" ToolTip="{Binding Path}" Foreground="{StaticResource Muted}" Text="{Binding Path}"/>
+                            </DockPanel></Border>
                         </DataTemplate></ItemsControl.ItemTemplate>
                     </ItemsControl>
-                    <TextBlock Margin="0,12,0,0" Text="{ui:Tr Path=Storage}" Foreground="{StaticResource Muted}"/>
+                    <TextBlock Margin="0,16,0,0" Text="{ui:Tr Path=Storage}" Foreground="#70E4CE" FontWeight="SemiBold"/>
                 </StackPanel></Border>
                 </StackPanel></TabItem>
                 <TabItem Foreground="#F1F1F5" x:Name="SavesPage">
@@ -345,6 +353,18 @@
                 </StackPanel></TabItem>
                 <TabItem Foreground="#F1F1F5"><StackPanel>
                     <Border Style="{StaticResource Card}"><StackPanel>
+                        <UniformGrid Columns="3" Margin="0,0,0,16">
+                            <StackPanel><TextBlock Style="{StaticResource Label}" Text="{ui:Tr Id=Installedversion}"/>
+                                <TextBlock Style="{StaticResource VersionValue}" Text="{Binding DetectedVersion}"/></StackPanel>
+                            <StackPanel><TextBlock Style="{StaticResource Label}" Text="{ui:Tr Id=NewestStable}"/>
+                                <TextBlock Style="{StaticResource VersionValue}" Foreground="#70E4CE" Text="{Binding LatestVersion}"/></StackPanel>
+                            <StackPanel><TextBlock Style="{StaticResource Label}" Text="{ui:Tr Id=LastZip}"/>
+                                <TextBlock Style="{StaticResource VersionValue}" Text="{Binding DownloadedVersion}"/></StackPanel>
+                        </UniformGrid>
+                        <Button Margin="0,0,0,12" Command="{Binding CheckReleaseCommand}" Content="{ui:Tr Id=Checkstableversion}"/>
+                        <TextBlock Text="{ui:Tr Path=ReleaseLabel}" Foreground="{StaticResource Muted}"/>
+                    </StackPanel></Border>
+                    <Border Style="{StaticResource Card}"><StackPanel>
                         <TextBlock Style="{StaticResource Label}" Text="{ui:Tr Id=PortSource}"/>
                         <TextBlock Text="{ui:Tr Id=SourceHint}" Foreground="{StaticResource Muted}"/>
                         <TextBox Margin="0,8,0,0" Style="{StaticResource Folder}" IsEnabled="{Binding CanManageUpdates}"
@@ -354,7 +374,42 @@
                             <Button Content="{ui:Tr Id=CheckSource}" Command="{Binding CheckSourceCommand}" IsEnabled="{Binding CanCheckSource}"/>
                             <Button Content="{ui:Tr Id=UpdatePort}" Click="ConfirmSource" IsEnabled="{Binding CanApplySource}"/>
                         </WrapPanel>
+                        <ItemsControl ItemsSource="{Binding UpdateSteps}" Margin="0,10,0,0">
+                            <ItemsControl.ItemTemplate><DataTemplate>
+                                <Border CornerRadius="6" Padding="10,5" Margin="0,1">
+                                    <Border.Style><Style TargetType="Border"><Style.Triggers>
+                                        <DataTrigger Binding="{Binding State}" Value="In progress"><Setter Property="Background" Value="#343052"/></DataTrigger>
+                                    </Style.Triggers></Style></Border.Style>
+                                    <DockPanel>
+                                        <TextBlock Width="32" Text="{Binding Number, StringFormat={}{0:00}}" Foreground="{StaticResource Muted}"/>
+                                        <TextBlock DockPanel.Dock="Right" Margin="12,0,0,0" Text="{ui:Tr Path=State}">
+                                            <TextBlock.Style><Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+                                                <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding State}" Value="In progress"><Setter Property="Foreground" Value="#D6C6FF"/></DataTrigger>
+                                                    <DataTrigger Binding="{Binding State}" Value="Completed"><Setter Property="Foreground" Value="#70E4CE"/></DataTrigger>
+                                                    <DataTrigger Binding="{Binding State}" Value="Failed"><Setter Property="Foreground" Value="#FFAB90"/></DataTrigger>
+                                                    <DataTrigger Binding="{Binding State}" Value="Interrupted"><Setter Property="Foreground" Value="#FFAB90"/></DataTrigger>
+                                                </Style.Triggers>
+                                            </Style></TextBlock.Style>
+                                        </TextBlock>
+                                        <TextBlock Text="{ui:Tr Path=Title}" FontWeight="SemiBold"/>
+                                    </DockPanel>
+                                </Border>
+                            </DataTemplate></ItemsControl.ItemTemplate>
+                        </ItemsControl>
                         <TextBlock Margin="0,12,0,0" Text="{ui:Tr Path=GitMessage}"/>
+                        <DockPanel Margin="0,8" Visibility="{Binding SourceActive, Converter={StaticResource ShowWhen}}">
+                            <TextBlock DockPanel.Dock="Right" Margin="12,0,0,0" FontWeight="SemiBold" Foreground="#70E4CE"
+                                       Text="{Binding SourcePercent, StringFormat={}{0}%}">
+                                <TextBlock.Style><Style TargetType="TextBlock"><Style.Triggers>
+                                    <DataTrigger Binding="{Binding SourceIndeterminate}" Value="True"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
+                                </Style.Triggers></Style></TextBlock.Style>
+                            </TextBlock>
+                            <ProgressBar Height="12" VerticalAlignment="Center" IsIndeterminate="{Binding SourceIndeterminate, Mode=OneWay}"
+                                         Value="{Binding SourcePercent, Mode=OneWay}" Maximum="100" Background="#343A52" Foreground="#70E4CE" BorderThickness="0"/>
+                        </DockPanel>
+                        <TextBlock Text="{Binding SourceDetail}" Foreground="{StaticResource Muted}" FontFamily="Consolas" FontSize="13"/>
                         <TextBlock Text="{Binding GitRevision}" Foreground="{StaticResource Accent}"/>
                         <TextBox Text="{ui:Tr Path=GitError}" Foreground="#FFC28A" IsReadOnly="True" TextWrapping="Wrap"
                                  MaxHeight="190" VerticalScrollBarVisibility="Auto" BorderThickness="0" Background="Transparent">
@@ -375,12 +430,12 @@
                         <TextBlock Text="{ui:Tr Id=Cachecompatibilityunknown}" Foreground="#FFC28A"/>
                     </StackPanel></Border>
                     <Border Style="{StaticResource Card}"><StackPanel>
-                        <Expander Header="VODKA RDNA · GitHub / ZIP" Foreground="#D1BFFF"><StackPanel TextElement.Foreground="#F1F1F5">
+                        <Expander IsExpanded="True" Header="VODKA RDNA · GitHub / ZIP" Foreground="#D1BFFF"><StackPanel TextElement.Foreground="#F1F1F5">
                         <TextBlock Text="{ui:Tr Path=Engine}"/>
                         <TextBlock Text="{ui:Tr Id=Cachecompatibilityunknown}" Foreground="#FFC28A"/>
                         <TextBlock Text="{ui:Tr Id=Previewonly}" Foreground="{StaticResource Muted}"/>
                         <WrapPanel IsEnabled="{Binding CanManageUpdates}">
-                            <Button Command="{Binding CheckReleaseCommand}" Content="{ui:Tr Id=Checkstableversion}"/>
+
                             <Button Command="{Binding LoadHistoryReleasesCommand}" Content="{ui:Tr Id=Releasehistory}" Background="#383353"/>
                             <Button Content="{ui:Tr Id=ChecklocalZIP}" Click="InspectPackage" IsEnabled="{Binding CanInspectPackage}" Background="#383353"/>
                         </WrapPanel>
@@ -388,6 +443,14 @@
                             <Button Content="{ui:Tr Id=DownloadCheck}" Click="DownloadPackage" IsEnabled="{Binding CanInspectPackage}"/>
                             <Button Content="{ui:Tr Id=Cancel}" Margin="8,0" Command="{Binding DownloadPackageCancelCommand}" Background="#383353"/>
                         </WrapPanel>
+                        <TextBlock Text="{ui:Tr Path=PackageMessage}" Foreground="{StaticResource Accent}" Margin="0,12,0,4"/>
+                        <StackPanel>
+                            <StackPanel.Style><Style TargetType="StackPanel"><Style.Triggers>
+                                <DataTrigger Binding="{Binding TransferDetails}" Value=""><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
+                            </Style.Triggers></Style></StackPanel.Style>
+                            <ProgressBar Height="12" Maximum="100" Value="{Binding TransferPercent, Mode=OneWay}" Background="#343A52" Foreground="#70E4CE" BorderThickness="0"/>
+                            <TextBlock Text="{Binding TransferDetails}" FontWeight="SemiBold" Margin="0,8,0,0"/>
+                        </StackPanel>
                         <Grid Margin="0,18,0,8" IsEnabled="{Binding CanManageUpdates}">
                             <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
                             <StackPanel Margin="0,0,10,0">
@@ -403,7 +466,7 @@
                             </StackPanel>
                         </Grid>
                         <TextBlock Foreground="{StaticResource Accent}"><Run Text="{ui:Tr Path=ReferenceSource}"/>   <Run Text="{ui:Tr Path=Comparison}"/></TextBlock>
-                        <TextBlock Text="{ui:Tr Path=PackageMessage}" Foreground="{StaticResource Accent}"/>
+
                         <TextBlock Text="{ui:Tr Path=ReleaseLabel}" Margin="0,12,0,0"/>
                         <TextBlock Text="{Binding ReleaseNotes}" TextWrapping="Wrap"/>
                         <Expander Header="{ui:Tr Id=Intermediateversions}" Foreground="#D1BFFF" Margin="0,12,0,0">

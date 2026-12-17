@@ -23,8 +23,7 @@ public sealed partial class SaveService
         Verify(source, manifest);
         var target = Path.GetFullPath(destination);
         if (!target.EndsWith(".zip", StringComparison.OrdinalIgnoreCase) ||
-            target.StartsWith(SavePath(settings) + "\\", StringComparison.OrdinalIgnoreCase) ||
-            target.StartsWith(Path.GetFullPath(backupRoot) + "\\", StringComparison.OrdinalIgnoreCase))
+            Overlaps(target, SavePath(settings)) || Overlaps(target, backupRoot))
             throw new IOException("Choose a new ZIP outside saves and managed backups.");
         RejectLinks(Path.GetDirectoryName(target)!);
         var temp = target + "." + Guid.NewGuid().ToString("N") + ".partial";
@@ -76,7 +75,10 @@ public sealed partial class SaveService
         var metadata = zip.GetEntry("manifest.json");
         if (metadata == null || metadata.Length > MaxManifest || zip.Entries.Count > MaxEntries + 1)
             throw new InvalidDataException("Missing or oversized Victory backup manifest.");
-        using var reader = new StreamReader(metadata.Open());
+        using var content = new MemoryStream((int)metadata.Length);
+        using (var input = metadata.Open()) CopyEntry(input, metadata.Length, content);
+        content.Position = 0;
+        using var reader = new StreamReader(content);
         var manifest = ParseManifest(reader.ReadToEnd(), null);
         var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var remaining = MaxBytes;
@@ -90,6 +92,7 @@ public sealed partial class SaveService
                 throw new InvalidDataException("Unexpected ZIP entry or link.");
             var directory = entry.FullName.EndsWith('/');
             var name = entry.FullName[6..];
+            if (name.Length == 0) throw new InvalidDataException("Unexpected ZIP entry or link.");
             if (directory) name = name[..^1];
             var parts = name.Split('/');
             var relative = string.Join('\\', parts);
@@ -115,13 +118,33 @@ public sealed partial class SaveService
             {
                 Directory.CreateDirectory(Path.GetDirectoryName(path)!);
                 using var output = new FileStream(path, FileMode.CreateNew, FileAccess.Write, FileShare.None);
-                input.CopyTo(output);
-                if (output.Length != entry.Length) throw new InvalidDataException("Truncated file.");
+                CopyEntry(input, entry.Length, output);
             }
-            else if (Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(input)) != hash)
+            else if (CopyEntry(input, entry.Length, null) != hash)
                 throw new InvalidDataException("ZIP verification failed.");
         }
         return manifest;
+    }
+
+    internal static string? CopyEntry(Stream input, long length, Stream? destination)
+    {
+        using var hash = destination == null ? System.Security.Cryptography.IncrementalHash.CreateHash(
+            System.Security.Cryptography.HashAlgorithmName.SHA256) : null;
+        var buffer = System.Buffers.ArrayPool<byte>.Shared.Rent(65536);
+        try
+        {
+            while (length > 0)
+            {
+                var count = input.Read(buffer, 0, (int)Math.Min(length, buffer.Length));
+                if (count == 0) throw new InvalidDataException("Truncated file.");
+                hash?.AppendData(buffer, 0, count);
+                destination?.Write(buffer, 0, count);
+                length -= count;
+            }
+            if (input.ReadByte() != -1) throw new InvalidDataException("Unexpected extra bytes.");
+            return hash == null ? null : Convert.ToHexString(hash.GetHashAndReset());
+        }
+        finally { System.Buffers.ArrayPool<byte>.Shared.Return(buffer, clearArray: true); }
     }
 
     private static bool InvalidPart(string part)

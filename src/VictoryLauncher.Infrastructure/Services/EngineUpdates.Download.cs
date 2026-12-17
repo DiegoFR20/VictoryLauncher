@@ -12,10 +12,10 @@ public sealed partial class EngineUpdates
     });
 
     public Task<PackageInspection> DownloadAndInspectAsync(GameSettings settings, EngineRelease release,
-        CancellationToken token) => DownloadAndInspectAsync(settings, release, Assets, Path.GetTempPath(), token);
+        CancellationToken token, IProgress<long>? progress = null) => DownloadAndInspectAsync(settings, release, Assets, Path.GetTempPath(), token, progress);
 
     internal async Task<PackageInspection> DownloadAndInspectAsync(GameSettings settings, EngineRelease release,
-        HttpClient client, string temp, CancellationToken token)
+        HttpClient client, string temp, CancellationToken token, IProgress<long>? progress = null)
     {
         settings.Validate();
         ReleaseCatalog.Validate(release);
@@ -42,11 +42,17 @@ public sealed partial class EngineUpdates
         await using var file = new FileStream(Path.Combine(temp, Path.GetRandomFileName()), FileMode.CreateNew,
             FileAccess.ReadWrite, FileShare.None, 81920, FileOptions.Asynchronous | FileOptions.DeleteOnClose);
         var buffer = new byte[81920];
+        var timer = System.Diagnostics.Stopwatch.StartNew();
         while (file.Position < release.Length)
         {
             var count = await source.ReadAsync(buffer.AsMemory(0, (int)Math.Min(buffer.Length, release.Length - file.Position)), ct).ConfigureAwait(false);
             if (count == 0) throw new InvalidDataException("Truncated download.");
             await file.WriteAsync(buffer.AsMemory(0, count), ct).ConfigureAwait(false);
+            if (timer.ElapsedMilliseconds >= 150 || file.Position == release.Length)
+            {
+                progress?.Report(file.Position);
+                timer.Restart();
+            }
         }
         if (await source.ReadAsync(buffer.AsMemory(0, 1), ct).ConfigureAwait(false) != 0)
             throw new InvalidDataException("Oversized download.");

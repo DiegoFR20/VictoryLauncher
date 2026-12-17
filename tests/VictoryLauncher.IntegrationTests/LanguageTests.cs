@@ -52,7 +52,7 @@ public class LanguageTests
             Assert.Equal(4, columns.Length);
             Assert.DoesNotContain(columns, string.IsNullOrWhiteSpace);
             for (var i = 0; i < 3; i++)
-                Assert.Equal(i == 0 && columns[1] == "default" ? "Automatic (game)" : columns[i + 1], Localization.Translate(columns[1], Localization.Languages[i].Tag));
+                Assert.Equal(columns[i + 1], Localization.Translate(columns[1], Localization.Languages[i].Tag));
         }
     }
 }

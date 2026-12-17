@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using VictoryLauncher.Application;
+using VictoryLauncher.Application.Interfaces;
 
 namespace VictoryLauncher.Desktop.ViewModels;
 
@@ -16,7 +17,8 @@ public partial class MainViewModel
 
     partial void OnGitSourceChanged(string value)
     {
-        GitRevision = GitMessage = GitError = "";
+        UpdateSteps = [];
+        SourceDetail = GitRevision = GitMessage = GitError = "";
         OnPropertyChanged(nameof(CanCheckSource));
         OnPropertyChanged(nameof(CanApplySource));
     }
@@ -27,12 +29,41 @@ public partial class MainViewModel
     [RelayCommand(IncludeCancelCommand = true)]
     private Task ApplySourceAsync(CancellationToken token) => SourceOperationAsync(true, token);
 
+    [ObservableProperty] private bool sourceActive;
+    [ObservableProperty] private bool sourceIndeterminate = true;
+    [ObservableProperty] private int sourcePercent;
+    [ObservableProperty] private string sourceDetail = "";
+
+    public sealed record UpdateStep(int Number, string Title, string State);
+    [ObservableProperty] private UpdateStep[] updateSteps = [];
+
+    private static readonly string[] StepTitles =
+    [
+        "Installation check", "Git download", "Dependency verification", "Port build",
+        "Build verification", "Verified backup", "Executable replacement", "Final integrity check",
+        "Update recovery"
+    ];
+
     private async Task SourceOperationAsync(bool apply, CancellationToken token)
     {
         if (apply ? !CanApplySource : !CanCheckSource) return;
         var source = GitSource;
         var revision = GitRevision;
-        GitRevision = GitError = "";
+        UpdateSteps = [];
+        var stage = SourceStage.Prepare;
+        var recoveringFrom = SourceStage.Prepare;
+        var result = "Failed";
+        void ShowSteps(string state)
+        {
+            var count = stage == SourceStage.Recovery ? StepTitles.Length : StepTitles.Length - 1;
+            UpdateSteps = StepTitles.Take(count).Select((title, index) =>
+                new UpdateStep(index + 1, title, index == (int)stage ? state :
+                    stage == SourceStage.Recovery && index == (int)recoveringFrom ? "Interrupted" :
+                    index < (int)(stage == SourceStage.Recovery ? recoveringFrom : stage) ? "Completed" :
+                    state == "In progress" && stage != SourceStage.Recovery ? "Waiting" : "Not run")).ToArray();
+        }
+        UpdateSteps = [];
+        SourceDetail = GitRevision = GitError = "";
         Updating = IsRunning = true;
         GitMessage = apply ? "Building and updating the port…" : "Checking Git revision…";
         UpdateCommands();
@@ -40,7 +71,32 @@ public partial class MainViewModel
         {
             if (apply)
             {
-                await _updates.UpdateSourceAsync(_settings, revision, token);
+                SourceIndeterminate = true;
+                SourcePercent = 0;
+                SourceActive = true;
+                SourceDetail = revision;
+                ShowSteps("In progress");
+                var progress = new Progress<SourceProgress>(update =>
+                {
+                    if (!SourceActive || SourceDetail != revision) return;
+                    if (stage != update.Stage)
+                    {
+                        if (update.Stage == SourceStage.Recovery) recoveringFrom = stage;
+                        stage = update.Stage;
+                        ShowSteps("In progress");
+                    }
+                    SourcePercent = update.Percent ?? 0;
+                    SourceIndeterminate = update.Percent is null;
+                    GitMessage = update.Stage switch
+                    {
+                        SourceStage.Fetch => "Fetching Git revision…",
+                        SourceStage.Validate => "Checking dependencies…",
+                        SourceStage.Build => "Compiling port…",
+                        _ => StepTitles[(int)stage]
+                    };
+                });
+                await _updates.UpdateSourceAsync(_settings, revision, token, progress);
+                result = "Completed";
                 GitMessage = "Port updated. Cache compatibility unknown.";
                 InstalledNumber = null;
                 Recommendation = null;
@@ -56,7 +112,7 @@ public partial class MainViewModel
                 GitMessage = "Review this commit before building.";
             }
         }
-        catch (OperationCanceledException) when (token.IsCancellationRequested) { GitMessage = "Cancelled"; }
+        catch (OperationCanceledException) when (token.IsCancellationRequested) { result = GitMessage = "Cancelled"; }
         catch (DependencyMismatch ex)
         {
             GitMessage = "Dependency check blocked the update. Use a reviewed revision or request a manifest review.";
@@ -71,9 +127,14 @@ public partial class MainViewModel
         }
         finally
         {
+            SourceActive = false;
             Updating = IsRunning = false;
             CheckJournal();
-            if (apply) await RefreshAsync();
+            if (apply)
+            {
+                ShowSteps(stage == SourceStage.Recovery ? (UpdatePending ? "Failed" : "Completed") : result);
+                await RefreshAsync();
+            }
         }
     }
 }

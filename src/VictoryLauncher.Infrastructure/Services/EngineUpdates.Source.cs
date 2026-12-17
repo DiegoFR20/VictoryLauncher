@@ -2,6 +2,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using VictoryLauncher.Application;
+using VictoryLauncher.Application.Interfaces;
 using VictoryLauncher.Domain.Models;
 using VictoryLauncher.Infrastructure.Engine;
 using static VictoryLauncher.Infrastructure.Services.LocalPath;
@@ -19,17 +20,18 @@ public sealed partial class EngineUpdates
         return await Task.Run(() => PortSource.ResolveAsync(source, timeout.Token), timeout.Token);
     }
 
-    public Task UpdateSourceAsync(GameSettings settings, string revision, CancellationToken token) =>
+    public Task UpdateSourceAsync(GameSettings settings, string revision, CancellationToken token, IProgress<SourceProgress>? progress = null) =>
         Task.Run(async () =>
         {
+            progress?.Report(new(SourceStage.Prepare));
             using var lease = EngineProcessManager.AcquireOperation();
             settings.Validate();
             var engine = settings.EngineDirectory;
             RequireIdle(engine);
             if (SaveService.Interrupted(settings)) throw new IOException("Recover saves before updating.");
             var origin = PortSource.Normalize(settings.PortSource);
-            if (Path.IsPathFullyQualified(origin) && (engine.Equals(origin, StringComparison.OrdinalIgnoreCase) ||
-                Path.GetFullPath(engine).StartsWith(origin + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)))
+            if (Path.IsPathFullyQualified(origin) &&
+                (Overlaps(Path.Combine(engine, "bin"), origin) || Overlaps(Root(engine), origin)))
                 throw new InvalidDataException("Keep the engine installation outside the selected Git clone.");
             var original = Inventory(engine);
             var root = Root(engine);
@@ -47,11 +49,16 @@ public sealed partial class EngineUpdates
                 var ct = timeout.Token;
                 var source = Directory.CreateDirectory(Path.Combine(work, "source")).FullName;
                 var target = Path.Combine(work, "target");
-                await PortSource.CheckoutAsync(origin, revision, source, ct);
+                progress?.Report(new(SourceStage.Fetch));
+                await PortSource.CheckoutAsync(origin, revision, source, ct,
+                    percent => progress?.Report(new(SourceStage.Fetch, percent)));
+                progress?.Report(new(SourceStage.Validate));
                 void Validate() => ValidateSourceDependencies(engine, source);
                 Validate();
                 Record(engine, state, "Building");
+                progress?.Report(new(SourceStage.Build));
                 await Compile(source, target, ct);
+                progress?.Report(new(SourceStage.VerifyBuild));
                 ct.ThrowIfCancellationRequested();
                 Validate();
                 var exe = Path.Combine(target, "release", "vodka.exe");
@@ -68,12 +75,16 @@ public sealed partial class EngineUpdates
                 // Keep every other installed binary in the integrity checks, but never replace it.
                 var changes = original.Select(p => new Change(p.Key, p.Value,
                     p.Key == "vodka.exe" ? digest : p.Value)).ToArray();
-                CommitChanges(engine, state with { PackageHash = digest }, changes, Validate, ct);
+                CommitChanges(engine, state with { PackageHash = digest }, changes, Validate, ct, progress);
             }
             catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException
                 or OperationCanceledException or System.ComponentModel.Win32Exception or InvalidOperationException)
             {
-                if (Pending(settings)) Recover(engine);
+                if (Pending(settings))
+                {
+                    progress?.Report(new(SourceStage.Recovery));
+                    Recover(engine);
+                }
                 throw;
             }
         }, token);

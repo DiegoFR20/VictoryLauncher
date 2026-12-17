@@ -74,6 +74,26 @@ public sealed class BenchmarkService(string database) : IBenchmarkService
         throw new InvalidOperationException("Start one game session first.");
     }
 
+    // Keep the bundled executable read-locked through process creation.
+    internal static FileStream? VerifyMonitor(string tool, string directory)
+    {
+        var path = Path.GetFullPath(tool);
+        if (!path.Equals(Path.Combine(directory, "PresentMon.exe"), StringComparison.OrdinalIgnoreCase))
+            return null; // Explicitly selected external tool, confirmed separately by the user.
+        LocalPath.RejectLinks(path);
+        var file = File.OpenRead(path);
+        try
+        {
+            var pin = typeof(BenchmarkService).Assembly
+                .GetCustomAttributes(typeof(System.Reflection.AssemblyMetadataAttribute), false)
+                .Cast<System.Reflection.AssemblyMetadataAttribute>().Single(a => a.Key == "PresentMonHash").Value;
+            if (Convert.ToHexString(SHA256.HashData(file)) != pin)
+                throw new InvalidDataException("SHA-256 mismatch: PresentMon.exe");
+            return file;
+        }
+        catch { file.Dispose(); throw; }
+    }
+
     internal static ProcessStartInfo Command(string tool, int pid)
     {
         if (!Path.IsPathFullyQualified(tool) || !Path.GetExtension(tool).Equals(".exe", StringComparison.OrdinalIgnoreCase)
@@ -104,7 +124,8 @@ public sealed class BenchmarkService(string database) : IBenchmarkService
         timeout.CancelAfter(TimeSpan.FromSeconds(60));
         using var monitor = new Process { StartInfo = Command(tool, game.Id) };
         token.ThrowIfCancellationRequested();
-        if (!monitor.Start()) throw new IOException("PresentMon could not start.");
+        using (VerifyMonitor(tool, AppContext.BaseDirectory))
+            if (!monitor.Start()) throw new IOException("PresentMon could not start.");
         try
         {
             var errors = monitor.StandardError.ReadToEndAsync();

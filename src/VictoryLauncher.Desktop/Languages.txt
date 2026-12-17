@@ -26,9 +26,9 @@ Validatedprofile4K60FPSQualityframe|Validated profile: 4K, 60 FPS, Quality, fram
 Savedisplay|Save display|Salvar ajustes de tela|Guardar ajustes de pantalla
 Resetdisplay|Reset display|Restaurar ajustes de tela|Restablecer ajustes de pantalla
 GAMEGRAPHICSRDNA|GAME GRAPHICS   /   RDNA|GRÁFICOS DO JOGO   /   RDNA|GRÁFICOS DEL JUEGO   /   RDNA
-DefaultkeepsthegamesownsettingUntes|Automatic (game) lets the game choose. Untested options may have no visible effect. Some effects require a restart and shader translation.|Em modo automático, o jogo define o valor. Opções não testadas podem não ter efeito. Alguns efeitos exigem reinício e tradução de shaders.|Automático del juego deja que el juego elija el valor. Las opciones sin probar podrían no funcionar. Algunos efectos requieren reiniciar y traducir sombreadores.
+DefaultkeepsthegamesownsettingUntes|Unset options use memory-based suggestions. Review before applying. Experimental effects may require a restart.|Opções sem valor definido recebem sugestões baseadas na memória do PC. Revise antes de aplicar. Efeitos experimentais podem exigir reinício.|Las opciones sin definir reciben sugerencias según la memoria del PC. Revísalas antes de aplicar. Los efectos experimentales pueden requerir reiniciar.
 Loaddiscardedits|Load / discard edits|Carregar / descartar edições|Cargar / descartar cambios
-Gamedefaults|Game defaults|Padrões do jogo|Valores del juego
+Gamedefaults|Suggest for this PC|Sugerir para este PC|Sugerir para este PC
 Applytogame|Apply to game|Aplicar ao jogo|Aplicar al juego
 PIPELINECACHE|PIPELINE CACHE|CACHE DE PIPELINES|CACHÉ DE PIPELINES
 Compilationjobs|Compilation jobs|Tarefas de compilação|Tareas de compilación
@@ -73,7 +73,26 @@ Quality|Quality|Qualidade|Calidad
 Balanced|Balanced|Equilibrado|Equilibrado
 Performance|Performance|Desempenho|Rendimiento
 Custom|Custom|Personalizado|Personalizado
-default|default|Automático do jogo|Automático del juego
+StagePrepare|Installation check|Verificação da instalação|Revisión de la instalación
+StageFetch|Git download|Download pelo Git|Descarga de Git
+StageDependencies|Dependency verification|Validação das dependências|Validación de dependencias
+StageCompile|Port build|Compilação do port|Compilación del port
+StageImage|Build verification|Verificação do executável|Verificación del ejecutable
+StageCopy|Verified backup|Backup e verificação|Copia y verificación
+StageInstall|Executable replacement|Substituição do executável|Sustitución del ejecutable
+StageFinal|Final integrity check|Verificação final de integridade|Comprobación final de integridad
+StageRecovery|Update recovery|Recuperação da atualização|Recuperación de la actualización
+StageRunning|In progress|Em andamento|En curso
+StageWaiting|Waiting|Aguardando|En espera
+StageSkipped|Not run|Não executado|Sin ejecutar
+StageInterrupted|Interrupted|Interrompido|Interrumpido
+FetchRevision|Fetching Git revision…|Baixando revisão do Git…|Descargando revisión de Git…
+ValidateRevision|Checking dependencies…|Verificando dependências…|Comprobando dependencias…
+BuildRevision|Compiling port…|Compilando o port…|Compilando el port…
+InstallRevision|Backing up and installing…|Criando backup e instalando…|Creando copia e instalando…
+NewestStable|Latest stable|Estável mais recente|Última estable
+LastZip|ZIP downloaded|ZIP baixado na sessão|ZIP descargado en la sesión
+SuggestedPC|Suggested for this PC|Sugestão para este PC|Sugerencia para este PC
 low|low|Baixo|Bajo
 medium|medium|Médio|Medio
 high|high|Alto|Alto

@@ -69,15 +69,23 @@ public partial class LauncherTests
         using var client = new HttpClient(new AssetHandler(scenario is "cancel" or "disconnect"
             ? new InterruptedAsset(data.ToArray(), scenario == "cancel" ? cancel : null) : data,
             scenario == "redirect" ? "https://example.org/bad" : "https://release-assets.githubusercontent.com/test"));
-        var task = new EngineUpdates().DownloadAndInspectAsync(Settings, release, client, temp, cancel.Token);
+        var bytes = new ByteProgress();
+        var task = new EngineUpdates().DownloadAndInspectAsync(Settings, release, client, temp, cancel.Token, bytes);
         if (scenario == "success") Assert.Equal(PackageStatus.UnverifiedDependencies, (await task).Status);
         else if (scenario == "cancel") await Assert.ThrowsAnyAsync<OperationCanceledException>(() => task);
         else if (scenario == "disconnect") await Assert.ThrowsAsync<IOException>(() => task);
         else await Assert.ThrowsAsync<InvalidDataException>(() => task);
+        if (scenario == "success") Assert.Equal(release.Length, bytes.Total);
         Assert.Empty(Directory.EnumerateFileSystemEntries(temp));
         Assert.False(Directory.Exists(UpdateRoot));
         foreach (var (path, hash) in baseline) Assert.Equal(hash, Digest(path));
     }
+    private sealed class ByteProgress : IProgress<long>
+    {
+        public long Total { get; private set; }
+        public void Report(long value) { Assert.True(value > Total); Total = value; }
+    }
+
     private const string AssetUrl = "https://github.com/VGLALALA/vodka-rdna/releases/download/v2.0.1/vodka-rdna-win64.zip";
     // Read local build/runtime outputs only as inert test bytes. No game or RDNA files.
     private static readonly string SampleExe = Path.Combine(AppContext.BaseDirectory, "VictoryLauncher.Desktop.exe");
@@ -227,9 +235,9 @@ public partial class LauncherTests
     }
 
     [Fact]
-    public void DefaultDisplaysGameAutomaticInPortuguese()
+    public void SuggestionsAreLocalized()
     {
-        Assert.Equal("Automático do jogo", VictoryLauncher.Desktop.Localization.Translate("default", "pt-BR"));
+        Assert.Equal("Sugestão para este PC", VictoryLauncher.Desktop.Localization.Translate("Suggested for this PC", "pt-BR"));
     }
 
     [Fact]
@@ -261,6 +269,7 @@ public partial class LauncherTests
         Assert.Equal("Same version", model.Comparison);
         Assert.Empty(model.RangeNotes);
         model.SelectedEntry = model.ReleaseHistory[1];
+        Assert.Equal("v1.10.0", model.LatestVersion);
         Assert.Equal("Older than reference", model.Comparison);
         model.ReferenceTag = "invalid";
         Assert.Equal("Invalid version", model.Comparison);

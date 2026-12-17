@@ -24,6 +24,13 @@ public partial class MainViewModel
     [ObservableProperty] private string rangeNotes = "";
     [ObservableProperty] private bool checkingReleases;
 
+    [ObservableProperty] private string downloadedVersion = "—";
+    [ObservableProperty] private string transferDetails = "";
+    [ObservableProperty] private double transferPercent;
+    [ObservableProperty] private bool transferring;
+    public string LatestVersion => ReleaseHistory.MaxBy(r => r.Number)?.Tag ?? "—";
+    partial void OnReleaseHistoryChanged(ReleaseEntry[] value) => OnPropertyChanged(nameof(LatestVersion));
+
     public string DetectedVersion => InstalledNumber?.ToString(InstalledNumber.Revision == 0 ? 3 : 4) ?? "—";
 
     partial void OnReferenceTagChanged(string value) => CompareVersions();
@@ -58,6 +65,7 @@ public partial class MainViewModel
     {
         _selectedRelease = value?.Package;
         OnPropertyChanged(nameof(CanInspectPackage));
+        TransferDetails = "";
         PackageMessage = value is { Package: null } ? "Notes only. ZIP unavailable." : "";
         ReleaseLabel = value?.Tag ?? "";
         ReleaseNotes = value?.Notes ?? "";
@@ -141,13 +149,31 @@ public partial class MainViewModel
         if (!CanInspectPackage || _selectedRelease is not { } release) return;
         IsRunning = Updating = true;
         UpdateCommands();
+        var timer = System.Diagnostics.Stopwatch.StartNew();
         PackageMessage = file == null ? "Downloading and checking ZIP…" : "Verifying ZIP…";
         try
         {
+            Transferring = file == null;
+            TransferDetails = "";
+            TransferPercent = 0;
+            void Report(long bytes)
+            {
+                if (!Transferring || release != _selectedRelease || !timer.IsRunning) return;
+                TransferPercent = bytes * 100d / release.Length;
+                var rate = bytes / 1048576d / Math.Max(timer.Elapsed.TotalSeconds, 0.001);
+                TransferDetails = $"{release.Tag}   ·   {bytes / 1048576d:N2} / {release.Length / 1048576d:N2} MiB   ·   {TransferPercent:N1}%   ·   {rate:N2} MiB/s";
+                if (bytes == release.Length) PackageMessage = "Verifying ZIP…";
+            }
+            Report(0);
             var report = file == null
-                ? await _updates.DownloadAndInspectAsync(_settings, release, token)
+                ? await _updates.DownloadAndInspectAsync(_settings, release, token, new Progress<long>(Report))
                 : await _updates.InspectAsync(_settings, release, file, token);
             if (release != _selectedRelease) return;
+            if (file == null)
+            {
+                Report(release.Length);
+                DownloadedVersion = release.Tag;
+            }
             PackageMessage = report.Status switch
             {
                 PackageStatus.IncompatibleLayout => "ZIP matches. Unsupported layout.",
@@ -170,6 +196,8 @@ public partial class MainViewModel
         }
         finally
         {
+            timer.Stop();
+            Transferring = false;
             IsRunning = Updating = false;
             UpdateCommands();
         }
@@ -178,6 +206,7 @@ public partial class MainViewModel
     public async Task RepairUpdateAsync(bool rollback)
     {
         if (!CanManageUpdates || (rollback ? !RollbackAvailable : !UpdatePending)) return;
+        TransferDetails = "";
         PackageMessage = "";
         IsRunning = Updating = true;
         UpdateCommands();

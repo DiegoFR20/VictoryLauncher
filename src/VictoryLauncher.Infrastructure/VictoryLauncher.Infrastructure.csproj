@@ -1,6 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
+  <Import Project="../PresentMon.props" />
   <ItemGroup>
+    <AssemblyMetadata Include="PresentMonHash" Value="$(PresentMonHash)" />
     <ProjectReference Include="..\VictoryLauncher.Application\VictoryLauncher.Application.csproj" />
     <ProjectReference Include="..\VictoryLauncher.Domain\VictoryLauncher.Domain.csproj" />
   </ItemGroup>

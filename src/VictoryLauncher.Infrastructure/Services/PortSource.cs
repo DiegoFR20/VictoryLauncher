@@ -20,7 +20,7 @@ internal static class PortSource
             return root;
         }
         if (!Uri.TryCreate(source, UriKind.Absolute, out var url) || url.Scheme != "https" ||
-            url.UserInfo != "" || url.Query != "" || url.Fragment != "" || url.AbsolutePath == "/" ||
+            url.Host.Length == 0 || url.UserInfo != "" || url.Query != "" || url.Fragment != "" || url.AbsolutePath == "/" ||
             source.Contains('\\') || source.Contains('@') || !source.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
             throw new InvalidDataException("Use an HTTPS Git URL without credentials or a local clone.");
         return url.AbsoluteUri;
@@ -39,10 +39,10 @@ internal static class PortSource
         return parts[0];
     }
 
-    internal static async Task CheckoutAsync(string source, string revision, string directory, CancellationToken token)
+    internal static async Task CheckoutAsync(string source, string revision, string directory, CancellationToken token, Action<int>? report = null)
     {
         await RunAsync("git", directory, token, "init", "--quiet", "--template=");
-        await RunAsync("git", directory, token, "fetch", "--quiet", "--no-tags", "--depth=1", "--", Normalize(source), "HEAD");
+        await RunAsync("git", directory, token, report, "fetch", "--progress", "--no-tags", "--depth=1", "--", Normalize(source), "HEAD");
         var fetched = await RunAsync("git", directory, token, "rev-parse", "--verify", "FETCH_HEAD^{commit}");
         if (fetched.Trim() != revision || !Regex.IsMatch(revision, @"\A[a-f0-9]{40}(?:[a-f0-9]{24})?\z"))
             throw new InvalidDataException("Source changed. Check the revision again.");
@@ -57,7 +57,10 @@ internal static class PortSource
             "--target-dir", output);
     }
 
-    private static async Task<string> RunAsync(string tool, string directory, CancellationToken token, params string[] args)
+    private static Task<string> RunAsync(string tool, string directory, CancellationToken token, params string[] args) =>
+        RunAsync(tool, directory, token, null, args);
+
+    private static async Task<string> RunAsync(string tool, string directory, CancellationToken token, Action<int>? report, params string[] args)
     {
         token.ThrowIfCancellationRequested();
         var info = new ProcessStartInfo(tool)
@@ -70,12 +73,13 @@ internal static class PortSource
             foreach (var key in info.Environment.Keys.Where(k => k.StartsWith("GIT_", StringComparison.OrdinalIgnoreCase)).ToArray())
                 info.Environment.Remove(key);
             info.Environment["GIT_CEILING_DIRECTORIES"] = Path.GetDirectoryName(directory);
+            if (report != null) info.Environment["LC_ALL"] = "C";
             info.Environment["GIT_CONFIG_NOSYSTEM"] = "1";
             info.Environment["GIT_CONFIG_GLOBAL"] = "NUL";
             info.Environment["GIT_TERMINAL_PROMPT"] = "0";
             info.Environment["GIT_ALLOW_PROTOCOL"] = "https:file";
             foreach (var option in new[] { "core.hooksPath=NUL", "core.symlinks=false", "core.autocrlf=false",
-                "http.followRedirects=false", "fetch.fsckObjects=true", "submodule.recurse=false" })
+                "http.sslVerify=true", "http.followRedirects=false", "fetch.fsckObjects=true", "submodule.recurse=false" })
             {
                 info.ArgumentList.Add("-c");
                 info.ArgumentList.Add(option);
@@ -90,7 +94,7 @@ internal static class PortSource
         using var process = Process.Start(info) ?? throw new IOException("Could not start " + tool);
         process.StandardInput.Close();
         var stdout = DrainAsync(process.StandardOutput);
-        var stderr = DrainAsync(process.StandardError);
+        var stderr = DrainAsync(process.StandardError, report);
         try
         {
             await process.WaitForExitAsync(token);
@@ -108,14 +112,27 @@ internal static class PortSource
         return stdout.Result;
     }
 
-    private static async Task<string> DrainAsync(StreamReader reader)
+    internal static async Task<string> DrainAsync(TextReader reader, Action<int>? report = null)
     {
+        var last = -1;
         var tail = new System.Text.StringBuilder();
         var buffer = new char[4096];
         int n;
         while ((n = await reader.ReadAsync(buffer)) > 0)
         {
             tail.Append(buffer, 0, n);
+            if (report != null)
+            {
+                // Git redraws progress using CR. Keep partial lines across reads.
+                foreach (Match match in Regex.Matches(tail.ToString(),
+                    @"(?:^|[\r\n])Receiving objects:\s*([0-9]{1,3})%"))
+                {
+                    var percent = int.Parse(match.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture);
+                    if (percent <= last || percent > 100) continue;
+                    last = percent;
+                    report(percent);
+                }
+            }
             if (tail.Length > 4096) tail.Remove(0, tail.Length - 4096);
         }
         return tail.ToString();

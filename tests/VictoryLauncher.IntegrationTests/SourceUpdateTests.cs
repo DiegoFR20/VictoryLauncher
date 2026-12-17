@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using VictoryLauncher.Application.Interfaces;
 using System.IO;
 using VictoryLauncher.Infrastructure.Services;
 
@@ -61,6 +62,26 @@ public partial class LauncherTests
         Assert.Equal(0, git.ExitCode);
     }
 
+    [Fact]
+    public async Task FetchReportsOnlyIncreasingLocalObjectPercentagesAcrossReads()
+    {
+        var values = new List<int>();
+        var output = new string('x', 4089) + "\rReceiving objects:  12%\rremote: Receiving objects: 99%\r" +
+            "Receiving objects: 12%\rReceiving objects: 8%\rReceiving objects: 101%\rReceiving objects: 100%";
+        using var reader = new System.IO.StringReader(output);
+        await VictoryLauncher.Infrastructure.Services.PortSource.DrainAsync(reader, values.Add);
+        Assert.Equal(new[] { 12, 100 }, values);
+    }
+
+    private sealed class StageLog : IProgress<SourceProgress>
+    {
+        internal readonly List<SourceStage> Stages = [];
+        public void Report(SourceProgress value)
+        {
+            if (Stages.Count == 0 || Stages[^1] != value.Stage) Stages.Add(value.Stage);
+        }
+    }
+
     private string CreateClone()
     {
         var root = Directory.CreateDirectory(Path.Combine(_root, "local clone")).FullName;
@@ -102,9 +123,16 @@ public partial class LauncherTests
             var updater = new EngineUpdates(Profile, step => { if (step == scenario) throw new SimulatedInterruption(); })
                 { Compile = FakeCompile };
             var revision = await updater.ResolveSourceAsync(settings.PortSource, default);
-            var task = updater.UpdateSourceAsync(settings, revision, default);
+            var log = new StageLog();
+            var task = updater.UpdateSourceAsync(settings, revision, default, log);
             var restarted = new EngineUpdates();
-            if (scenario == "success") await task;
+            if (scenario == "success")
+            {
+                await task;
+                Assert.Equal(new[] { SourceStage.Prepare, SourceStage.Fetch, SourceStage.Validate,
+                    SourceStage.Build, SourceStage.VerifyBuild, SourceStage.Backup, SourceStage.Install,
+                    SourceStage.FinalizeUpdate }, log.Stages);
+            }
             else
             {
                 await Assert.ThrowsAsync<SimulatedInterruption>(() => task);
@@ -158,8 +186,14 @@ public partial class LauncherTests
             var revision = await updater.ResolveSourceAsync(settings.PortSource, default);
             if (scenario == "changed") GitFixture(settings.PortSource, "-c", "user.name=Fixture", "-c",
                 "user.email=fixture@example.invalid", "commit", "-qam", "changed");
-            var task = updater.UpdateSourceAsync(settings, revision, cancel.Token);
-            if (scenario == "cancel") await Assert.ThrowsAnyAsync<OperationCanceledException>(() => task);
+            var log = new StageLog();
+            var task = updater.UpdateSourceAsync(settings, revision, cancel.Token, log);
+            if (scenario == "cancel")
+            {
+                await Assert.ThrowsAnyAsync<OperationCanceledException>(() => task);
+                Assert.Equal(SourceStage.Recovery, log.Stages.Last());
+                Assert.DoesNotContain(SourceStage.Install, log.Stages);
+            }
             else if (scenario is "compiler" or "missing") await Assert.ThrowsAnyAsync<IOException>(() => task);
             else await Assert.ThrowsAsync<InvalidDataException>(() => task);
             Assert.False(updater.Pending(settings));

@@ -16,6 +16,19 @@ public partial class LauncherTests
         return path;
     }
 
+    [Theory]
+    [InlineData(8, 2, "low")]
+    [InlineData(12, 4, "medium")]
+    [InlineData(16, 8, "high")]
+    public void MemoryBudgetSelectsAConcreteOption(int ram, int vram, string expected)
+    {
+        var pc = new VictoryLauncher.Domain.Models.HardwareSnapshot("CPU", (long)ram << 30,
+            [new("GPU", (long)vram << 30, "test")]);
+        var choice = VictoryLauncher.Application.GraphicsSuggestion.Select(
+            new("lighting_quality", "Lighting", "test", ["default", "low", "medium", "high"], "default"), pc);
+        Assert.Equal(expected, choice);
+    }
+
     [Fact]
     public async Task GameEditorPreservesCommentsUnknownFieldsBomAndOriginalBackup()
     {
@@ -30,6 +43,12 @@ public partial class LauncherTests
         await model.ReadGraphicsFileCommand.ExecuteAsync(null);
         var options = model.Groups.SelectMany(g => g.Items).ToArray();
         Assert.Equal(3, options.Length);
+        Assert.All(options, item =>
+        {
+            Assert.DoesNotContain("default", item.Values);
+            Assert.Contains(item.Selected, item.Values);
+        });
+        Assert.Equal("high", options.Single(x => x.Option.Key == "directional_shadow_quality").Selected);
         options.Single(x => x.Option.Key == "motion_blur").Selected = "off";
         options.Single(x => x.Option.Key == "lighting_quality").Selected = "ultra";
         model.SaveSettingsCommand.Execute(null);

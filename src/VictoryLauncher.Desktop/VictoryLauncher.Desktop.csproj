@@ -30,6 +30,7 @@
   <ItemGroup>
     <EmbeddedResource Include="Languages.txt" />
   </ItemGroup>
+  <Import Project="../PresentMon.props" />
   <Target Name="IncludePresentMon" AfterTargets="ComputeFilesToPublish">
     <PropertyGroup>
       <MonitorDir>$(IntermediateOutputPath)PresentMon/2.6.1/</MonitorDir>
@@ -39,7 +40,7 @@
                   DestinationFolder="$(MonitorDir)" DestinationFileName="PresentMon.exe"
                   Condition="!Exists('$(MonitorExe)')" />
     <VerifyFileHash File="$(MonitorExe)" Algorithm="SHA256"
-                    Hash="809C339627136CB618B1C702A330045614D90BED42A9A4C74F0D817D8142845A" />
+                    Hash="$(PresentMonHash)" />
     <ItemGroup>
       <ResolvedFileToPublish Include="$(MonitorExe)" RelativePath="PresentMon.exe" CopyToPublishDirectory="Always" />
       <ResolvedFileToPublish Include="PresentMon.LICENSE.txt" RelativePath="PresentMon.LICENSE.txt" CopyToPublishDirectory="Always" />

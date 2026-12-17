@@ -45,7 +45,7 @@ public static class Localization
     public static string Translate(string value, string tag)
     {
         var index = Array.IndexOf(Languages, Resolve(tag));
-        if (index <= 0) return value == "default" ? "Automatic (game)" : value;
+        if (index <= 0) return value;
         if (Rows.TryGetValue(value, out var row)) return row[index];
         var colon = value.IndexOf(": ", StringComparison.Ordinal);
         if (colon > 0 && Rows.TryGetValue(value[..(colon + 1)], out var prefixRow))

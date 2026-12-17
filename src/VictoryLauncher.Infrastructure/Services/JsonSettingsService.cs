@@ -30,11 +30,7 @@ public sealed class JsonSettingsService : ISettingsService
 
         var json = File.ReadAllText(_filePath);
 
-        var settings = JsonSerializer.Deserialize<GameSettings>(
-            json, Options)
-            ?? throw new InvalidDataException(
-                "Invalid settings file.");
-        settings.Validate();
+        var settings = Parse(json);
         var language = GameSettings.SupportedLanguage(settings.Language);
         if (language != settings.Language)
         {
@@ -42,6 +38,7 @@ public sealed class JsonSettingsService : ISettingsService
             var key = node.Select(pair => pair.Key).Last(k => k.Equals("Language", StringComparison.OrdinalIgnoreCase));
             node[key] = language;
             settings.Language = language;
+            using var lease = AcquireWriter();
             if (File.ReadAllText(_filePath) == json) Write(node.ToJsonString(Options));
         }
         return settings;
@@ -50,8 +47,29 @@ public sealed class JsonSettingsService : ISettingsService
     public void Save(GameSettings settings)
     {
         settings.Validate();
-        if (File.Exists(_filePath)) _ = Load(); // Preserve invalid files for manual recovery.
+        using var lease = AcquireWriter();
+        if (File.Exists(_filePath))
+            _ = Parse(File.ReadAllText(_filePath));
         Write(JsonSerializer.Serialize(settings with { Language = GameSettings.SupportedLanguage(settings.Language) }, Options));
+    }
+
+    private static GameSettings Parse(string json)
+    {
+        var settings = JsonSerializer.Deserialize<GameSettings>(json, Options)
+            ?? throw new InvalidDataException("Invalid settings file.");
+        settings.Validate();
+        return settings;
+    }
+
+    internal IDisposable AcquireWriter()
+    {
+        var key = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(
+            System.Text.Encoding.UTF8.GetBytes(_filePath.ToUpperInvariant())));
+        var lease = new EventWaitHandle(false, EventResetMode.ManualReset,
+            @"Local\VictoryLauncher.Settings." + key, out var acquired);
+        if (acquired) return lease;
+        lease.Dispose();
+        throw new IOException("Another launcher operation is in progress.");
     }
 
     private void Write(string json)
@@ -61,8 +79,6 @@ public sealed class JsonSettingsService : ISettingsService
         Directory.CreateDirectory(directory);
 
         var temporaryFile = _filePath + $".{Guid.NewGuid():N}.tmp";
-
-
 
         try
         {
