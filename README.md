@@ -5,11 +5,13 @@
 
 ### Seu jogo no PC, do primeiro ajuste ao próximo save.
 
-**Victory Launcher** reúne ajustes gráficos, preparação de shaders e backups em uma janela para Windows.
+**Victory Launcher** reúne configurações gráficas, preparação de shaders, gerenciamento de saves, atualizações do port, benchmarks e diagnóstico de desempenho em uma única interface para Windows.
+
+Projetado para a integração com o Vodka RDNA, com ajustes orientados pelo hardware do PC e controle explícito sobre operações que alteram a instalação.
 
 `Windows x64` &nbsp; `.NET 10` &nbsp; `WPF` &nbsp; `3 idiomas`
 
-[Começar](#primeiros-passos) · [Gráficos](#gráficos) · [Saves](#saves) · [Cache e diagnóstico](#cache-e-diagnóstico) · [Atualizações](#atualizações) · [Desenvolvimento](#desenvolvimento)
+[Começar](#primeiros-passos) · [Gráficos](#gráficos) · [Saves](#saves) · [Cache e diagnóstico](#cache-e-diagnóstico) · [Atualizações](#atualizações) · [Benchmarks](#benchmarks) · [Desenvolvimento](#desenvolvimento) · [Estado do projeto](#estado-do-projeto)
 
 </div>
 
@@ -17,14 +19,14 @@
 
 ## Primeiros passos
 
-Tenha à mão os arquivos do jogo e uma instalação local de um port compatível. Para executar o launcher, use o **.NET Desktop Runtime 10** para Windows x64. Se você baixou o código-fonte, comece pelo [guia de compilação](#desenvolvimento).
+Tenha à mão os arquivos do jogo e uma instalação local do Vodka RDNA. Para executar o launcher, use o **.NET Desktop Runtime 10** para Windows x64. Se você baixou o código-fonte, comece pelo [guia de compilação](#desenvolvimento).
 
 <details>
 <summary><strong>Compatibilidade atual e requisitos do port</strong></summary>
 
 A integração disponível hoje é o [Vodka RDNA](https://github.com/VGLALALA/vodka-rdna). O launcher usa `--console series-x` internamente.
 
-A inspeção do [pacote v1.4.1](https://github.com/VGLALALA/vodka-rdna/releases/tag/v1.4.1) reconhece 12 entradas e verifica os cabeçalhos de dois executáveis x64 sem executá-los. A validação independente das dependências externas ainda está pendente.
+A inspeção do [pacote v1.4.1](https://github.com/VGLALALA/vodka-rdna/releases/tag/v1.4.1) reconhece 12 entradas e verifica os cabeçalhos de dois executáveis x64 sem executá-los. O fluxo exige um perfil de dependências revisado independentemente do ZIP. A inspeção não comprova compatibilidade funcional nem autoriza a instalação do pacote.
 
 </details>
 
@@ -42,7 +44,7 @@ A inspeção do [pacote v1.4.1](https://github.com/VGLALALA/vodka-rdna/releases/
 <details>
 <summary><strong>Idiomas, pastas e detecção de hardware</strong></summary>
 
-Escolha o idioma no rodapé da barra lateral. O inglês (en-US) é padrão e fallback. Português brasileiro (pt-BR) e espanhol (es-ES) também estão disponíveis. O launcher mantém as preferências compatíveis e migra idiomas indisponíveis para inglês em config/settings.json. A mudança é imediata. Logs, caminhos, chaves INI e mensagens externas permanecem originais. A roda do mouse percorre 150 unidades por passo padrão, exceto em áreas com rolagem própria.
+Escolha o idioma no rodapé da barra lateral. O inglês (en-US) é padrão e fallback. Português brasileiro (pt-BR) e espanhol (es-ES) também estão disponíveis. O launcher mantém as preferências compatíveis e migra idiomas indisponíveis para inglês em config/settings.json. A mudança é imediata. A redução para `en-US` e `pt-BR` está planejada para a etapa final de interface. Logs, caminhos, chaves INI e mensagens externas permanecem originais. A roda do mouse percorre 150 unidades por passo padrão, exceto em áreas com rolagem própria.
 
 **Paths** permite escolher as pastas locais do jogo e da raiz do port. Selecione apenas instalações confiáveis. A validação verifica a presença dos executáveis, sem autenticar sua origem. Save paths grava as pastas sem aplicar edições gráficas pendentes. Discard changes restaura as pastas ativas. Enquanto houver edições de caminho, Play e Prepare offline ficam indisponíveis. Os atalhos Open usam as pastas ativas e não criam diretórios. Cache, logs, saves do perfil 7952987A e temporários seguem a estrutura da raiz do port.
 
@@ -157,7 +159,7 @@ O launcher compara o tamanho e o SHA-256 do ZIP com os dados publicados. A corre
 
 O histórico filtra versões estáveis entre os 30 primeiros registros. Se faltar a versão do executável, informe uma referência manual. As notas intermediárias abrangem apenas as versões carregadas. Releases sem pacote verificável permitem apenas leitura das notas.
 
-O mecanismo foi exercitado com repositórios Git temporários, programa Rust mínimo e ZIPs fictícios. O journal em .victory-updates bloqueia operações incompatíveis enquanto houver atualização pendente. Recuperar atualização verifica os hashes antes de reverter trocas incompletas ou concluir uma operação confirmada. Voltar à versão anterior exige originais verificados. Se a verificação falhar, preserve a pasta de operação para diagnóstico.
+O mecanismo foi exercitado com repositórios Git temporários, programa Rust mínimo e ZIPs fictícios. A consulta e o download simulados, a instalação fictícia e o rollback com preservação de alterações posteriores foram validados. A atualização real do motor permanece pendente de validação autorizada. O journal em `.victory-updates` bloqueia operações incompatíveis enquanto houver atualização pendente. Recuperar atualização verifica os hashes antes de reverter trocas incompletas ou concluir uma operação confirmada. Voltar à versão anterior exige originais verificados. Se a verificação falhar, preserve a pasta de operação para diagnóstico.
 
 </details>
 
@@ -168,6 +170,8 @@ O launcher já inclui e seleciona o [PresentMon Console 2.6.1 x64](https://githu
 A página mostra FPS, tempo por quadro, CPU e RAM do processo, uso dos processadores lógicos do sistema e, quando disponíveis, GPU e VRAM pelos contadores do Windows. O 0,1% low exige mil quadros. Eventos do log próximos às quedas indicam coincidência temporal. Os possíveis gargalos são hipóteses.
 
 Compare sessões no histórico SQLite local ou exporte JSON. A recomendação exige duas capturas comparáveis, uma GPU identificada e geração de quadros desligada. Revise a sugestão antes de aplicar. É possível restaurar os ajustes manuais.
+
+A disponibilidade do PresentMon e a leitura dos sensores foram verificadas no Windows com o compositor da área de trabalho. O armazenamento SQLite, a comparação e a exportação JSON foram validados com medições sintéticas. A precisão das capturas em jogo, as correlações e as recomendações ainda precisam de validação real.
 
 ## Desenvolvimento
 
@@ -205,9 +209,36 @@ O perfil informado como validado é o padrão. Outras escalas e geração de qua
 
 </details>
 
-## Próximos passos
+## Estado do projeto
 
-Auditar a arquitetura e a recuperação após falhas. Validar em hardware real os gráficos, as recomendações e o custo da coleta de métricas.
+O Victory Launcher está em desenvolvimento, na etapa de validação e preparação para a versão 1.0.0. A implementação das funcionalidades principais, a auditoria arquitetural e a revisão de segurança foram concluídas. Isso não significa que todas as operações tenham sido homologadas em uma instalação real.
+
+| Área | Estado |
+| --- | --- |
+| Arquitetura, segurança e integridade | Revisões concluídas |
+| Backups, atualizações e rollback | Validados em instalações fictícias |
+| PresentMon, sensores e persistência | Disponibilidade verificada no Windows e persistência validada com medições sintéticas |
+| Resiliência e recuperação | Validação complementar pendente |
+| Motor, gráficos, shaders e caches | Validação real pendente |
+| Benchmarks e diagnóstico em jogo | Validação real pendente |
+| Distribuição e versão 1.0.0 | Homologação pendente |
+
+### Evolução da interface
+
+A interface WPF será modernizada progressivamente durante as próximas etapas, com tema escuro, destaques em roxo, hierarquia visual mais clara e melhor aproveitamento do espaço. O planejamento inclui estilos compartilhados, tipografia, navegação, cards, indicadores de progresso e gráficos de desempenho.
+
+A evolução preservará as funcionalidades existentes, a arquitetura MVVM e a compatibilidade com diferentes resoluções, escalas de DPI e idiomas. Não está prevista migração de tecnologia, inclusão de bibliotecas visuais pesadas ou ampliação do escopo funcional. Os refinamentos serão avaliados também pelo impacto no consumo de recursos. A harmonização final incluirá acessibilidade, navegação por teclado e validação em monitores físicos.
+
+### Próximos passos
+
+1. Complementar os testes de resiliência e recuperação, reutilizando evidências existentes.
+2. Validar a atualização real do RDNA, as configurações gráficas e a preparação de shaders e caches.
+3. Validar capturas em jogo, diagnósticos e recomendações de desempenho.
+4. Medir o consumo do launcher e corrigir somente gargalos comprovados.
+5. Harmonizar a interface, revisar traduções e acessibilidade e reduzir os idiomas para en-US e pt-BR.
+6. Validar o pacote portátil Windows x64 com runtime incluído em ambiente limpo, concluir a documentação e homologar a versão 1.0.0.
+
+As validações reais são distintas dos testes automatizados e exigem autorização específica durante o desenvolvimento. Após a publicação da versão 1.0.0, o foco será manutenção, correções de bugs, segurança e compatibilidade com o Vodka RDNA.
 
 <img src="docs/images/horizon.png" width="100%" alt="Uma mesa de PC diante da cidade iluminada e da linha de trem ao anoitecer">
 
