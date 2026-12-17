@@ -84,6 +84,57 @@ public partial class LauncherTests
     }
 
     [Fact]
+    public async Task ReopenedMeasurementsExportExactDeltasAndCompatibility()
+    {
+        var db = Path.Combine(_root, "measurements.sqlite");
+        var history = new BenchmarkHistory(db);
+        var hardware = new HardwareSnapshot("CPU", 16L << 30, [new("GPU", 8L << 30, "1")]);
+        var baseline = new BenchmarkRun(Guid.NewGuid(), DateTimeOffset.UtcNow,
+            new(1500, 30, 50, 35, 25, 29, null, 0, "FrameTime", 24),
+            new("1920x1080", 60, 1, false), hardware, "engine", 30, 2048);
+        var current = baseline with
+        {
+            Id = Guid.NewGuid(), At = baseline.At.AddMinutes(1),
+            Metrics = new(1650, 30, 55, 33, 24, 31, null, 0, "FrameTime", 21)
+        };
+        history.Save(baseline);
+        history.Save(current);
+        Assert.Throws<IOException>(() => history.Save(current with { EngineHash = "other" }));
+
+        var service = new BenchmarkService(db);
+        var runs = await service.HistoryAsync();
+        Assert.Equal(new[] { current.Id, baseline.Id }, runs.Select(r => r.Id));
+        var selected = runs[0];
+        var reference = runs[1];
+        Assert.Equal(current.Metrics, selected.Metrics);
+        Assert.Equal(current.Display, selected.Display);
+        Assert.Equal(current.PeakRamMiB, selected.PeakRamMiB);
+        Assert.True(selected.ComparableTo(baseline));
+        Assert.False(selected.ComparableTo(reference with { EngineHash = "other" }));
+        Assert.False(selected.ComparableTo(reference with { Hardware = hardware with { Processor = "other" } }));
+        Assert.False(selected.ComparableTo(reference with { Metrics = reference.Metrics with { Timing = "other" } }));
+
+        var report = Path.Combine(_root, "comparison.json");
+        await service.ExportAsync(report, selected, reference);
+        using var json = JsonDocument.Parse(File.ReadAllBytes(report));
+        var root = json.RootElement;
+        Assert.Equal(1, root.GetProperty("Schema").GetInt32());
+        Assert.True(root.GetProperty("SameHardwareAndEngine").GetBoolean());
+        Assert.Equal(current.Id, root.GetProperty("Selected").GetProperty("Id").GetGuid());
+        Assert.Equal(baseline.Id, root.GetProperty("Reference").GetProperty("Id").GetGuid());
+        Assert.Equal(5d, root.GetProperty("DeltaFps").GetDouble());
+        Assert.Equal(-2d, root.GetProperty("DeltaLow1").GetDouble());
+        Assert.Equal(-3d, root.GetProperty("DeltaLowPoint1").GetDouble());
+
+        var single = Path.Combine(_root, "single.json");
+        await service.ExportAsync(single, selected, null);
+        using var standalone = JsonDocument.Parse(File.ReadAllBytes(single));
+        Assert.False(standalone.RootElement.GetProperty("SameHardwareAndEngine").GetBoolean());
+        foreach (var key in new[] { "Reference", "DeltaFps", "DeltaLow1", "DeltaLowPoint1" })
+            Assert.Equal(JsonValueKind.Null, standalone.RootElement.GetProperty(key).ValueKind);
+    }
+
+    [Fact]
     public void PresentMonDoesNotLaunchTheGameOrRequestElevation()
     {
         var command = BenchmarkService.Command(SampleExe, 987);
