@@ -10,6 +10,49 @@ public partial class LauncherTests
     private SaveService Saves => new(Path.Combine(_root, "Backups"));
 
     [Fact]
+    public async Task TransferBetweenInstallationsPreservesBothHistories()
+    {
+        var source = WriteSlot("source");
+        var relative = Path.Combine("perfil á", "二.dat");
+        var binary = Path.Combine(Saves.SavePath(Settings), relative);
+        Directory.CreateDirectory(Path.GetDirectoryName(binary)!);
+        byte[] bytes = [0, 255, 13, 10, 0];
+        File.WriteAllBytes(binary, bytes);
+        var original = await Saves.BackupAsync(Settings, "transfer");
+        var zip = Path.Combine(_root, "transfer.zip");
+        await Saves.ExportAsync(Settings, original.Id, zip);
+        var package = File.ReadAllBytes(zip);
+        File.WriteAllText(source, "later");
+        var newer = await Saves.BackupAsync(Settings, "later");
+        await Assert.ThrowsAsync<IOException>(() => Saves.ExportAsync(Settings, newer.Id, zip));
+        Assert.Equal(package, File.ReadAllBytes(zip));
+        Assert.Empty(Directory.GetFiles(_root, "*.partial"));
+
+        var target = Settings with { EngineDirectory = Path.Combine(_root, "target") };
+        var live = Saves.SavePath(target);
+        Directory.CreateDirectory(live);
+        var current = Path.Combine(live, "current.dat");
+        File.WriteAllText(current, "local");
+        var imported = await Saves.ImportAsync(target, zip);
+        Assert.NotEqual(original.Id, imported.Id);
+        Assert.Equal("local", File.ReadAllText(current));
+        File.Delete(zip);
+        await Saves.VerifyAsync(target, imported.Id);
+        await Saves.RestoreAsync(target, imported.Id);
+        Assert.Equal(bytes, File.ReadAllBytes(Path.Combine(live, relative)));
+        Assert.Equal("source", File.ReadAllText(Path.Combine(live, "profile", "slot.dat")));
+        Assert.False(File.Exists(current));
+        var safety = Assert.Single((await Saves.InspectAsync(target)).Backups, b => b.Id != imported.Id);
+        await Saves.RestoreAsync(target, safety.Id);
+        Assert.Equal("local", File.ReadAllText(current));
+        Assert.False(File.Exists(Path.Combine(live, relative)));
+        Assert.Equal("later", File.ReadAllText(source));
+        Assert.Equal(2, (await Saves.InspectAsync(Settings)).Backups.Length);
+        await Saves.VerifyAsync(Settings, original.Id);
+        await Saves.VerifyAsync(Settings, newer.Id);
+    }
+
+    [Fact]
     public async Task RetentionIsAdvisoryAndPreservesEveryBackup()
     {
         WriteSlot("original");
