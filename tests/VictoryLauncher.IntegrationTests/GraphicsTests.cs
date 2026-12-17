@@ -18,6 +18,10 @@ public partial class LauncherTests
 
     [Theory]
     [InlineData(8, 2, "low")]
+    [InlineData(11, 8, "low")]
+    [InlineData(16, 3, "low")]
+    [InlineData(15, 8, "medium")]
+    [InlineData(16, 7, "medium")]
     [InlineData(12, 4, "medium")]
     [InlineData(16, 8, "high")]
     public void MemoryBudgetSelectsAConcreteOption(int ram, int vram, string expected)
