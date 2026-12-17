@@ -292,16 +292,16 @@
                             <TextBlock Text="{ui:Tr Path=HistoryWarning}"/>
                             <ItemsControl ItemsSource="{Binding SaveBackups}">
                                 <ItemsControl.ItemTemplate><DataTemplate>
-                                    <DockPanel Margin="0,12,0,0">
-                                        <Button DockPanel.Dock="Right" Margin="8,0,0,0" Content="{ui:Tr Id=Restore}" Click="RestoreSave" Background="#584273"/>
-                                        <Button DockPanel.Dock="Right" Margin="8,0,0,0" Content="{ui:Tr Id=ExportZIP}" Click="ExportSave" Background="#30364B"/>
-                                        <Button DockPanel.Dock="Right" Margin="8,0,0,0" Content="{ui:Tr Id=Verify}" Background="#30364B"
-                                            Command="{Binding DataContext.VerifyBackupCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}"/>
-                                        <StackPanel>
-                                            <TextBlock FontWeight="SemiBold" Text="{Binding Name}"/>
-                                            <TextBlock Foreground="{StaticResource Muted}"><Run Text="{Binding Created.LocalDateTime, StringFormat={}{0:g}, Mode=OneWay}"/>   •   <Run Text="{Binding FileCount, Mode=OneWay}"/> <Run Text="{ui:Tr Id=files}"/></TextBlock>
-                                        </StackPanel>
-                                    </DockPanel>
+                                    <StackPanel Margin="0,16,0,0">
+                                        <TextBlock FontWeight="SemiBold" Text="{Binding Name}"/>
+                                        <TextBlock Foreground="{StaticResource Muted}"><Run Text="{Binding Created.LocalDateTime, StringFormat={}{0:g}, Mode=OneWay}"/>   •   <Run Text="{Binding FileCount, Mode=OneWay}"/> <Run Text="{ui:Tr Id=files}"/></TextBlock>
+                                        <WrapPanel>
+                                            <Button Content="{ui:Tr Id=Verify}" Background="#30364B"
+                                                Command="{Binding DataContext.VerifyBackupCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}"/>
+                                            <Button Content="{ui:Tr Id=ExportZIP}" Click="ExportSave" Background="#30364B"/>
+                                            <Button Content="{ui:Tr Id=Restore}" Click="RestoreSave" Background="#584273"/>
+                                        </WrapPanel>
+                                    </StackPanel>
                                 </DataTemplate></ItemsControl.ItemTemplate>
                             </ItemsControl>
                         </StackPanel></Border>
@@ -338,7 +338,32 @@
                 </StackPanel></TabItem>
                 <TabItem Foreground="#F1F1F5"><StackPanel>
                     <Border Style="{StaticResource Card}"><StackPanel>
-                        <TextBlock Style="{StaticResource Label}" Text="VODKA RDNA"/>
+                        <TextBlock Style="{StaticResource Label}" Text="{ui:Tr Id=PortSource}"/>
+                        <TextBlock Text="{ui:Tr Id=SourceHint}" Foreground="{StaticResource Muted}"/>
+                        <TextBox Margin="0,8,0,0" Style="{StaticResource Folder}" IsEnabled="{Binding CanManageUpdates}"
+                            AutomationProperties.Name="{ui:Tr Id=PortSource}" Text="{Binding GitSource, UpdateSourceTrigger=PropertyChanged}"/>
+                        <WrapPanel>
+                            <Button Content="{ui:Tr Id=ChooseClone}" Click="ChooseClone" IsEnabled="{Binding CanManageUpdates}" Background="#383353"/>
+                            <Button Content="{ui:Tr Id=CheckSource}" Command="{Binding CheckSourceCommand}" IsEnabled="{Binding CanCheckSource}"/>
+                            <Button Content="{ui:Tr Id=UpdatePort}" Click="ConfirmSource" IsEnabled="{Binding CanApplySource}"/>
+                        </WrapPanel>
+                        <TextBlock Margin="0,12,0,0" Text="{ui:Tr Path=GitMessage}"/>
+                        <TextBlock Text="{Binding GitRevision}" Foreground="{StaticResource Accent}"/>
+                        <TextBlock Text="{Binding GitError}" Foreground="#FFC28A"/>
+                        <Button Content="{ui:Tr Id=Cancel}" Command="{Binding CheckSourceCancelCommand}">
+                            <Button.Style><Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                                <Style.Triggers><Trigger Property="IsEnabled" Value="False"><Setter Property="Visibility" Value="Collapsed"/></Trigger></Style.Triggers>
+                            </Style></Button.Style>
+                        </Button>
+                        <Button Content="{ui:Tr Id=Cancel}" Command="{Binding ApplySourceCancelCommand}">
+                            <Button.Style><Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                                <Style.Triggers><Trigger Property="IsEnabled" Value="False"><Setter Property="Visibility" Value="Collapsed"/></Trigger></Style.Triggers>
+                            </Style></Button.Style>
+                        </Button>
+                        <TextBlock Text="{ui:Tr Id=Cachecompatibilityunknown}" Foreground="#FFC28A"/>
+                    </StackPanel></Border>
+                    <Border Style="{StaticResource Card}"><StackPanel>
+                        <Expander Header="VODKA RDNA · GitHub / ZIP" Foreground="#D1BFFF"><StackPanel TextElement.Foreground="#F1F1F5">
                         <TextBlock Text="{ui:Tr Path=Engine}"/>
                         <TextBlock Text="{ui:Tr Id=Cachecompatibilityunknown}" Foreground="#FFC28A"/>
                         <TextBlock Text="{ui:Tr Id=Previewonly}" Foreground="{StaticResource Muted}"/>
@@ -375,6 +400,7 @@
                             </Style.Triggers></Style></Expander.Style>
                             <TextBlock Margin="0,10" Text="{Binding RangeNotes}" Foreground="#F1F1F5"/>
                         </Expander>
+                        </StackPanel></Expander>
                     </StackPanel></Border>
                     <Border Style="{StaticResource Card}"><StackPanel IsEnabled="{Binding CanManageUpdates}">
                         <TextBlock Style="{StaticResource Label}" Text="{ui:Tr Id=Recovery}"/>

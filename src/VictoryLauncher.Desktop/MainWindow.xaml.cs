@@ -31,6 +31,11 @@ public partial class MainWindow : Window
     public MainWindow(MainViewModel model)
     {
         InitializeComponent();
+        var workArea = SystemParameters.WorkArea;
+        MinWidth = Math.Min(MinWidth, workArea.Width);
+        MinHeight = Math.Min(MinHeight, workArea.Height);
+        Width = Math.Min(Width, workArea.Width);
+        Height = Math.Min(Height, workArea.Height);
         DataContext = model;
         Languages.ItemsSource = Localization.Languages;
         Languages.SelectedItem = model.CurrentLanguage;
@@ -71,6 +76,25 @@ public partial class MainWindow : Window
         if (page.ScrollableHeight <= 0) return;
         page.ScrollToVerticalOffset(page.VerticalOffset - e.Delta * 1.25);
         e.Handled = true;
+    }
+
+    private void ChooseClone(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is not MainViewModel model || !model.CanManageUpdates) return;
+        var dialog = new Microsoft.Win32.OpenFolderDialog { Title = T("Choose local clone") };
+        if (dialog.ShowDialog(this) == true) model.GitSource = dialog.FolderName;
+    }
+
+    private async void ConfirmSource(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is not MainViewModel model || !model.CanApplySource) return;
+        var revision = model.GitRevision;
+        var prompt = $"{model.GitSource}\n{revision}\n\n{model.EngineFolder}\\bin\\vodka.exe\n\n" +
+            T("Building runs code from this source and may download dependencies. Trust this revision and replace the executable?") +
+            "\n\n" + T("Cache compatibility unknown");
+        if (MessageBox.Show(this, prompt, T("Update port"), MessageBoxButton.YesNo, MessageBoxImage.Warning,
+                MessageBoxResult.No) == MessageBoxResult.Yes && model.CanApplySource && model.GitRevision == revision)
+            await model.ApplySourceCommand.ExecuteAsync(null);
     }
 
     private async void DownloadPackage(object sender, RoutedEventArgs e)

@@ -3,9 +3,11 @@ using System.Globalization;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 using System.Windows.Threading;
 using VictoryLauncher.Application.Interfaces;
 using VictoryLauncher.Desktop;
+using Localization = VictoryLauncher.Desktop.Localization;
 using VictoryLauncher.Desktop.ViewModels;
 using VictoryLauncher.Domain.Models;
 using VictoryLauncher.Infrastructure.Engine;
@@ -304,6 +306,7 @@ public partial class LauncherTests : IDisposable
                 var window = new MainWindow(model);
                 var nav = (ListBox)window.FindName("Nav");
                 var pages = (TabControl)window.FindName("Pages");
+                var languages = (ComboBox)window.FindName("Languages");
                 foreach (var index in new[] { 0, 3, 2, 1, 4, 5, 6, 1 })
                 {
                     nav.SelectedIndex = index;
@@ -311,6 +314,15 @@ public partial class LauncherTests : IDisposable
                     window.Arrange(new Rect(0, 0, 1080, 770));
                     window.Dispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle);
                     Assert.Equal(index, pages.SelectedIndex);
+                    if (index == 4)
+                    {
+                        var wait = new DispatcherFrame();
+                        model.ScanSavesCommand.ExecutionTask!.ContinueWith(_ =>
+                            window.Dispatcher.BeginInvoke(() => wait.Continue = false), TaskScheduler.Default);
+                        Dispatcher.PushFrame(wait);
+                        Assert.Single(model.SaveBackups);
+                    }
+                    CheckLocalizedLayout(window, pages, nav, languages);
                     if (index == 0)
                     {
                         var edit = (Button)window.FindName("EditGame");
@@ -319,21 +331,12 @@ public partial class LauncherTests : IDisposable
                         Assert.Equal(1, pages.SelectedIndex);
                         Assert.True(model.HasDocument);
                     }
-                    if (index == 4)
-                    {
-                        var frame = new DispatcherFrame();
-                        model.ScanSavesCommand.ExecutionTask!.ContinueWith(_ =>
-                            window.Dispatcher.BeginInvoke(() => frame.Continue = false), TaskScheduler.Default);
-                        Dispatcher.PushFrame(frame);
-                        Assert.Single(model.SaveBackups);
-                    }
                     if (index == 3)
                     {
                         Assert.Equal(6, model.ActiveFolders.Count());
                         Assert.True(model.PathsEditable);
                     }
                 }
-                var languages = (ComboBox)window.FindName("Languages");
                 var translations = new[] { "Graphics", "Gráficos", "Gráficos", "Grafica", "Graphismes", "Grafik", "图形", "Графика" };
                 Assert.Equal(translations.Length, languages.Items.Count);
                 model.FrameRate = 30;
@@ -388,6 +391,73 @@ public partial class LauncherTests : IDisposable
         }) { IsBackground = true };
         thread.SetApartmentState(ApartmentState.STA);
         thread.Start();
-        await result.Task.WaitAsync(TimeSpan.FromSeconds(15));
+        await result.Task.WaitAsync(TimeSpan.FromSeconds(45));
+    }
+
+    [Fact]
+    public void TechnicalMessagesKeepNumbersAndUserNamesInEveryLanguage()
+    {
+        foreach (var language in Localization.Languages)
+        {
+            foreach (var message in new[] { "Preparation exited with code -37", "Game exited with code -37",
+                "37 unreadable backups skipped.", "Imported 37 files into backup history. Active saves unchanged.",
+                "Skipped 37 unreadable records.", "Checking SHA-256…", "Preparation stopped. Cache may be incomplete." })
+            {
+                var translated = Localization.Translate(message, language.Tag);
+                if (language.Tag != "en-US") Assert.NotEqual(message, translated);
+                if (message.Contains("37")) Assert.Contains(message.Contains("-37") ? "-37" : "37", translated);
+            }
+            Assert.EndsWith(" • Completed files", Localization.Translate("Restored • Completed files", language.Tag));
+        }
+    }
+
+    private static void CheckLocalizedLayout(MainWindow window, TabControl pages, ListBox nav, ComboBox languages)
+    {
+        var root = (FrameworkElement)window.Content;
+        foreach (var scale in new[] { 1.0, 1.25, 1.5, 2.0 })
+        {
+            VisualTreeHelper.SetRootDpi(root, new DpiScale(scale, scale));
+            var size = new Size(Math.Min(1100, 1640 / scale), Math.Min(720, 920 / scale));
+            for (int i = 0; i < languages.Items.Count; i++)
+            {
+                languages.SelectedIndex = i;
+                window.Dispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle);
+                root.Measure(size);
+                root.Arrange(new Rect(size));
+                root.UpdateLayout();
+                var scroll = (ScrollViewer)pages.Template.FindName("PageScroll", pages);
+                Assert.Equal(i, languages.SelectedIndex);
+                Assert.Equal(scale, VisualTreeHelper.GetDpi(root).DpiScaleX, 2);
+                Assert.Equal(scale, VisualTreeHelper.GetDpi(nav).DpiScaleX, 2);
+                foreach (var label in VisualChildren<TextBlock>(nav))
+                {
+                    var pos = label.TransformToAncestor(nav).Transform(new Point());
+                    Assert.True(pos.X >= -1 && pos.X + label.ActualWidth <= nav.ActualWidth + 1,
+                        $"{window.Language} {label.Text} extends beyond navigation");
+                }
+                Assert.True(nav.ActualHeight > 0 && scroll.ViewportHeight > 80, $"page {pages.SelectedIndex} scale {scale} nav {nav.ActualHeight} viewport {scroll.ViewportHeight} root {root.RenderSize} pages {pages.RenderSize}");
+                Assert.True(scroll.ExtentWidth <= scroll.ViewportWidth + 1);
+                var buttons = VisualChildren<Button>(scroll).Where(b => b.Visibility == Visibility.Visible).ToArray();
+                Assert.NotEmpty(buttons);
+                foreach (var button in buttons)
+                {
+                    var bounds = button.TransformToAncestor(scroll).TransformBounds(new Rect(button.RenderSize));
+                    Assert.True(bounds.Left >= -1 && bounds.Right <= scroll.ViewportWidth + 1 && bounds.Width > 0,
+                        $"{scale}x {window.Language} {pages.SelectedIndex} {button.Content} {bounds} / {scroll.ViewportWidth}");
+                }
+            }
+        }
+        languages.SelectedIndex = 0;
+        VisualTreeHelper.SetRootDpi(root, new DpiScale(1, 1));
+    }
+
+    private static IEnumerable<T> VisualChildren<T>(DependencyObject parent) where T : DependencyObject
+    {
+        for (var i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
+        {
+            var child = VisualTreeHelper.GetChild(parent, i);
+            if (child is T item) yield return item;
+            foreach (var nested in VisualChildren<T>(child)) yield return nested;
+        }
     }
 }

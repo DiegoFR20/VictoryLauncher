@@ -3,6 +3,7 @@ namespace VictoryLauncher.Domain.Models;
 public sealed record GameSettings
 {
     public string Language { get; set; } = "en-US";
+    public string PortSource { get; set; } = "";
     public int BackupRetention { get; set; }
 
     public string GameDirectory { get; set; } =

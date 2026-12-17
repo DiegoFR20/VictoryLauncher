@@ -19,6 +19,7 @@ public static class Localization
 
     private static readonly Dictionary<string, string[]> Rows = new(StringComparer.Ordinal);
     private static readonly Dictionary<string, string> Keys = new(StringComparer.Ordinal);
+    private static readonly List<(string Prefix, string Suffix, string[] Formats)> NumericMessages = [];
 
     static Localization()
     {
@@ -32,6 +33,9 @@ public static class Localization
                 throw new InvalidDataException("Invalid translation: " + columns[0]);
             Keys.Add(columns[0], columns[1]);
             Rows.Add(columns[1], columns[1..]);
+            var parts = columns[1].Split("{0}");
+            if (parts.Length == 2 && !columns[1].Contains("{1}"))
+                NumericMessages.Add((parts[0], parts[1], Rows[columns[1]]));
         }
     }
 
@@ -45,6 +49,18 @@ public static class Localization
         var index = Array.IndexOf(Languages, Resolve(tag));
         if (index <= 0) return value == "default" ? "Automatic (game)" : value;
         if (Rows.TryGetValue(value, out var row)) return row[index];
+        foreach (var (prefix, suffix, formats) in NumericMessages)
+        {
+            if (value.Length <= prefix.Length + suffix.Length ||
+                !value.StartsWith(prefix, StringComparison.Ordinal) || !value.EndsWith(suffix, StringComparison.Ordinal)) continue;
+            var number = value[prefix.Length..^suffix.Length];
+            if (int.TryParse(number, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out _))
+                return string.Format(CultureInfo.InvariantCulture, formats[index], number);
+        }
+        // The text after the separator is a user-supplied backup name.
+        foreach (var action in new[] { "Restored", "SHA-256 verified" })
+            if (value.StartsWith(action + " • ", StringComparison.Ordinal))
+                return Rows[action][index] + value[action.Length..];
         if (value.Contains(@":\") || value.StartsWith(@"\\")) return value;
         var lineCount = System.Text.RegularExpressions.Regex.Match(value, @"^(\d+) of (\d+) lines");
         if (lineCount.Success)

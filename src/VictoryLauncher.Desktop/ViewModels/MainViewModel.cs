@@ -79,6 +79,7 @@ public partial class MainViewModel : ObservableObject
             _valid = false;
             Status = "Check config/settings.json and restart. File preserved. " + ex.Message;
         }
+        GitSource = _settings.PortSource ?? "";
         _originalScale = _settings.UpscalerScale;
         CheckJournal();
         RestorePaths();
@@ -118,6 +119,8 @@ public partial class MainViewModel : ObservableObject
 
     private void UpdateCommands()
     {
+        OnPropertyChanged(nameof(CanCheckSource));
+        OnPropertyChanged(nameof(CanApplySource));
         OnPropertyChanged(nameof(CanManageUpdates));
         OnPropertyChanged(nameof(CanInspectPackage));
         OnPropertyChanged(nameof(CanManageFiles));

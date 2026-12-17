@@ -33,7 +33,7 @@
                 <ControlTemplate TargetType="Button">
                     <Border x:Name="Box" Background="{TemplateBinding Background}" CornerRadius="8"
                             BorderThickness="2" BorderBrush="Transparent" Padding="{TemplateBinding Padding}">
-                        <ContentPresenter HorizontalAlignment="Center"/>
+                        <TextBlock Text="{TemplateBinding Content}" TextAlignment="Center" TextWrapping="Wrap" Margin="0"/>
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="Background" Value="#8264DA"/></Trigger>
@@ -84,11 +84,11 @@
         <Setter Property="Margin" Value="0,2"/>
         <Setter Property="ContentTemplate">
             <Setter.Value><DataTemplate>
-                <StackPanel Orientation="Horizontal">
+                <DockPanel>
                     <TextBlock FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,13,0"
                         Text="{Binding Tag, RelativeSource={RelativeSource AncestorType=ListBoxItem}}"/>
                     <TextBlock Text="{Binding}" FontWeight="SemiBold"/>
-                </StackPanel>
+                </DockPanel>
             </DataTemplate></Setter.Value>
         </Setter>
     </Style>

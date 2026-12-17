@@ -16,6 +16,8 @@ public sealed record PackageInspection(PackageStatus Status, int CheckedFiles);
 
 public interface IEngineUpdates
 {
+    Task<string> ResolveSourceAsync(string source, CancellationToken token);
+    Task UpdateSourceAsync(GameSettings settings, string revision, CancellationToken token);
     Task<PackageInspection> DownloadAndInspectAsync(GameSettings settings, EngineRelease release, CancellationToken token);
     Task<PackageInspection> InspectAsync(GameSettings settings, EngineRelease release, string archive, CancellationToken token);
     Task InstallAsync(GameSettings settings, EngineRelease release, Stream package, CancellationToken token);

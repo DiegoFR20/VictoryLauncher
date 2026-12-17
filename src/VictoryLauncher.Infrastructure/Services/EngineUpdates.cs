@@ -105,16 +105,7 @@ public sealed partial class EngineUpdates : IEngineUpdates
                 Record(engine, state, "Downloaded");
                 var changes = Extract(work, state.PackageHash, original, token);
                 ValidateProfile(engine, release, changes);
-                state = state with { Files = changes };
-                Record(engine, state, "BackingUp");
-                Backup(engine, work, changes, token);
-                Record(engine, state, "Prepared");
-                ValidateProfile(engine, release, changes);
-                Switch(engine, state, false, token);
-                ValidateProfile(engine, release, changes);
-                // Commit point: recovery must now complete publication, never revert a committed version.
-                Record(engine, state, "Committed");
-                Publish(engine, state);
+                CommitChanges(engine, state, changes, () => ValidateProfile(engine, release, changes), token);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or OperationCanceledException)
             {
@@ -122,6 +113,21 @@ public sealed partial class EngineUpdates : IEngineUpdates
                 throw;
             }
         }, token);
+
+    private void CommitChanges(string engine, Journal state, Change[] changes, Action validate, CancellationToken token)
+    {
+        var work = Work(engine, state);
+        state = state with { Files = changes };
+        Record(engine, state, "BackingUp");
+        Backup(engine, work, changes, token);
+        Record(engine, state, "Prepared");
+        validate();
+        Switch(engine, state, false, token);
+        validate();
+        // Commit point: recovery must now complete publication, never revert a committed version.
+        Record(engine, state, "Committed");
+        Publish(engine, state);
+    }
 
     public Task RecoverAsync(GameSettings settings) => Task.Run(() =>
     {
@@ -151,7 +157,7 @@ public sealed partial class EngineUpdates : IEngineUpdates
         RejectLinks(Work(engine, state));
         switch (state.Phase)
         {
-            case "Downloading": case "Downloaded": case "BackingUp": case "Prepared":
+            case "Fetching": case "Building": case "Downloading": case "Downloaded": case "BackingUp": case "Prepared":
                 // These phases never change active files. Keep staging for inspection.
                 break;
             case "Replacing": case "Replaced": case "Reverting": case "Reverted": case "RollbackRequested":

@@ -129,10 +129,21 @@ Export report cria um TXT novo com hardware, estado da instalação e o trecho f
 
 ## Atualizações
 
-> [!WARNING]
-> **A instalação automática do motor está desativada.** A compatibilidade do cache é desconhecida. O launcher preserva o cache existente.
+### Atualizar pelo Git
 
-Em **Updates**, consulte as versões disponíveis, compare as notas e escolha uma forma de verificar o pacote.
+1. Em **Atualizações**, cole a URL HTTPS pública do repositório ou clique em **Escolher clone local** e selecione a raiz com a pasta `.git`.
+2. Clique em **Verificar e salvar origem**. Confira a origem e o commit. Uma URL consulta o HEAD remoto. Um clone usa o HEAD local sem fazer pull nem incluir edições pendentes.
+3. Clique em **Atualizar port** e confira o destino antes de confirmar. Se a revisão mudar, verifique de novo. O launcher baixa a revisão para uma pasta separada e compila com Cargo.
+4. Se precisar desfazer a última troca, use **Voltar à versão anterior**. Após interrupção, use **Recuperar atualização** se a página indicar pendência.
+
+> [!WARNING]
+> Escolha uma fonte de confiança. O build pode baixar dependências e executar código com suas permissões. A pasta separada não é uma sandbox. A confirmação do commit não autentica o autor. A compatibilidade do cache é desconhecida.
+
+O fluxo atual espera a estrutura do port suportado, Git, Rust x64 MSVC, ferramentas de C++ x64, Windows SDK e DXC. Confere os manifestos, as DLLs e os shaders reconhecidos, valida o formato PE x64 e substitui apenas `bin/vodka.exe`. Os hashes de referência verificam consistência com a instalação revisada, sem garantir compatibilidade funcional. Reserve espaço para fontes, compilação e backups em `.victory-updates`. Não há limpeza automática. O limite da operação é de 60 minutos. O jogo deve permanecer fechado.
+
+### Inspeção opcional de ZIP
+
+A seção **GitHub / ZIP** serve apenas para comparar versões e inspecionar pacotes. O fluxo Git dispensa ZIP.
 
 - **Verificar ZIP local** lê um arquivo que você já possui.
 - **Baixar e verificar ZIP** pede confirmação e descarta o arquivo temporário ao concluir, falhar ou cancelar.
@@ -144,7 +155,7 @@ O launcher compara o tamanho e o SHA-256 do ZIP com os dados publicados. A corre
 
 O histórico filtra versões estáveis entre os 30 primeiros registros. Se faltar a versão do executável, informe uma referência manual. As notas intermediárias abrangem apenas as versões carregadas. Releases sem pacote verificável permitem apenas leitura das notas.
 
-O mecanismo foi exercitado com ZIPs fictícios e streams locais. O journal em .victory-updates bloqueia operações incompatíveis enquanto houver atualização pendente. Recuperar atualização verifica os hashes antes de reverter trocas incompletas ou concluir uma operação confirmada. Voltar à versão anterior exige originais verificados. Se a verificação falhar, preserve a pasta de operação para diagnóstico.
+O mecanismo foi exercitado com repositórios Git temporários, programa Rust mínimo e ZIPs fictícios. O journal em .victory-updates bloqueia operações incompatíveis enquanto houver atualização pendente. Recuperar atualização verifica os hashes antes de reverter trocas incompletas ou concluir uma operação confirmada. Voltar à versão anterior exige originais verificados. Se a verificação falhar, preserve a pasta de operação para diagnóstico.
 
 </details>
 
@@ -158,7 +169,7 @@ dotnet test -c Release --no-build
 dotnet run --project src/VictoryLauncher.Desktop -c Release --no-build
 ```
 
-Use uma pasta temporária existente e gravável. Os testes usam arquivos temporários, uma janela WPF em memória e processos auxiliares do Windows. Feche o motor antes dos testes de exclusão mútua, pois o gerenciador verifica processos externos.
+A suíte de integração requer Git, Cargo e o compilador Rust com linker para Windows x64. Use uma pasta temporária existente e gravável. Os testes usam arquivos temporários, uma janela WPF em memória e processos auxiliares do Windows. Feche o motor antes dos testes de exclusão mútua, pois o gerenciador verifica processos externos.
 
 ### Arquitetura
 

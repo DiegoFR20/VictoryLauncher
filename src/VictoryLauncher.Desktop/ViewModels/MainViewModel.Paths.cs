@@ -78,6 +78,7 @@ public partial class MainViewModel
                 GameDirectory = Normalize(GameFolder),
                 EngineDirectory = Normalize(EngineFolder)
             };
+            if (candidate.EngineDirectory != _settings.EngineDirectory) candidate.PortSource = "";
             candidate.Validate();
             Status = "Checking installation folders…";
             await Task.Run(() =>
@@ -87,6 +88,8 @@ public partial class MainViewModel
                 _store.Save(candidate);
             });
             _settings = candidate;
+            GitSource = candidate.PortSource;
+            GitRevision = "";
             InstalledNumber = null;
             ReferenceTag = "";
             PackageMessage = "";

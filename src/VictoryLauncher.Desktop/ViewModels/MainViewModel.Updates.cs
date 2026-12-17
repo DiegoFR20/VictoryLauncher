@@ -103,6 +103,8 @@ public partial class MainViewModel
     {
         if (CheckingReleases || !CanManageUpdates) return;
         CheckingReleases = true;
+        OnPropertyChanged(nameof(CanCheckSource));
+        OnPropertyChanged(nameof(CanApplySource));
         OnPropertyChanged(nameof(CanManageUpdates));
         SelectedEntry = null;
         ReleaseHistory = [];
@@ -124,6 +126,8 @@ public partial class MainViewModel
         finally
         {
             CheckingReleases = false;
+            OnPropertyChanged(nameof(CanCheckSource));
+            OnPropertyChanged(nameof(CanApplySource));
             OnPropertyChanged(nameof(CanManageUpdates));
             OnPropertyChanged(nameof(CanInspectPackage));
         }
@@ -181,6 +185,7 @@ public partial class MainViewModel
         {
             if (rollback) await _updates.RollbackAsync(_settings);
             else await _updates.RecoverAsync(_settings);
+            GitRevision = GitMessage = GitError = "";
             Status = "Recovery complete";
         }
         catch (Exception ex) { Status = ex.Message; }
