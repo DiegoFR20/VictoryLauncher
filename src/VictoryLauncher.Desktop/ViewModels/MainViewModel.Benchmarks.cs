@@ -9,7 +9,13 @@ public partial class MainViewModel
     private readonly IBenchmarkService? _benchmarks;
     [ObservableProperty] private bool gameSession;
     [ObservableProperty] private bool measuring;
-    [ObservableProperty] private string monitorPath = "";
+    [ObservableProperty] private string monitorPath = BundledMonitor(AppContext.BaseDirectory);
+
+    private static string BundledMonitor(string directory)
+    {
+        var path = System.IO.Path.Combine(directory, "PresentMon.exe");
+        return System.IO.File.Exists(path) ? path : "";
+    }
     [ObservableProperty] private string benchmarkStatus = "";
     [ObservableProperty] private BenchmarkRun[] measurements = [];
     [ObservableProperty] private BenchmarkRun? selectedRun;

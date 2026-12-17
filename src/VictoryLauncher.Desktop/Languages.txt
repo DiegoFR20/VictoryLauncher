@@ -225,7 +225,7 @@ FoundDigest|Detected SHA-256|SHA-256 encontrado|SHA-256 detectado
 KnownDigest|Accepted SHA-256|SHA-256 aceitos|SHA-256 aceptados
 ReadHead|Cannot read Git HEAD. Check the URL, connection or clone.|Falha ao consultar o HEAD do Git. Confira a URL, a conexão ou a pasta do clone.|No se pudo leer HEAD. Revisa URL, conexión o clon.
 Benchmarks|Benchmarks|Benchmarks|Rendimiento
-CaptureHint|Select PresentMon Console. Start the game with Play, then return here to capture. You can also import a CSV.|Escolha o PresentMon Console. Inicie o jogo em Jogar e volte aqui para medir. Também é possível importar um CSV.|Selecciona PresentMon Console. Inicia el juego y vuelve aquí para medir o importa un CSV.
+CaptureHint|Start the game with Play, then return here to capture. You can also import a CSV.|Inicie o jogo em Jogar e volte aqui para medir. Também é possível importar um CSV.|Inicia el juego y vuelve aquí para medir o importa un CSV.
 SelectMonitor|Select PresentMon|Escolher PresentMon|Elegir PresentMon
 CaptureRun|Capture 30 s|Medir por 30 s|Medir 30 s
 CaptureQuestion|Run this trusted PresentMon executable for 30 seconds?|Executar este PresentMon de confiança por 30 segundos?|¿Ejecutar este PresentMon de confianza durante 30 segundos?

@@ -188,6 +188,7 @@
                                     <TextBlock DockPanel.Dock="Right" Foreground="#BAA4FF" Text="⌄"/>
                                     <ContentPresenter Content="{Binding SelectionBoxItem, RelativeSource={RelativeSource AncestorType=ComboBox}}"
                                         ContentTemplate="{Binding SelectionBoxItemTemplate, RelativeSource={RelativeSource AncestorType=ComboBox}}"
+                                        ContentTemplateSelector="{Binding ItemTemplateSelector, RelativeSource={RelativeSource AncestorType=ComboBox}}"
                                         TextElement.Foreground="White"/>
                                 </DockPanel>
                             </Border>

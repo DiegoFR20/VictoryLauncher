@@ -161,13 +161,15 @@ O mecanismo foi exercitado com repositórios Git temporários, programa Rust mí
 
 ## Benchmarks
 
-Selecione o executável confiável do [PresentMon Console](https://github.com/GameTechDev/PresentMon/blob/main/README-ConsoleApplication.md). Inicie o jogo pelo launcher e capture 30 segundos em uma cena repetível. Para analisar uma captura anterior, importe um CSV de um único processo com ao menos 100 quadros válidos.
+O launcher já inclui e seleciona o [PresentMon Console 2.6.1 x64](https://github.com/GameTechDev/PresentMon/releases/tag/v2.6.1). A captura pede confirmação. Se necessário, use **Select PresentMon** para escolher outro executável confiável. Inicie o jogo pelo launcher e capture 30 segundos em uma cena repetível. Para analisar uma captura anterior, importe um CSV de um único processo com ao menos 100 quadros válidos.
 
 A página mostra FPS, tempo por quadro, CPU e RAM do processo, uso dos processadores lógicos do sistema e, quando disponíveis, GPU e VRAM pelos contadores do Windows. O 0,1% low exige mil quadros. Eventos do log próximos às quedas indicam coincidência temporal. Os possíveis gargalos são hipóteses.
 
 Compare sessões no histórico SQLite local ou exporte JSON. A recomendação exige duas capturas comparáveis, uma GPU identificada e geração de quadros desligada. Revise a sugestão antes de aplicar. É possível restaurar os ajustes manuais.
 
 ## Desenvolvimento
+
+A primeira publicação com `dotnet publish` baixa o console oficial e verifica o SHA-256. As seguintes reutilizam o arquivo verificado em `obj`. Em caso de falha de integridade, descarte a cópia em `obj/.../PresentMon/2.6.1` e publique novamente. Distribua `PresentMon.exe` e `PresentMon.LICENSE.txt` juntos. Build e testes dispensam esse download.
 
 Trabalhe na main e ative as verificações locais com `git config core.hooksPath .githooks`. Antes de publicar, revise o diff, compile em Release e execute os testes.
 

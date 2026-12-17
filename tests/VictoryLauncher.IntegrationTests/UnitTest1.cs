@@ -427,6 +427,8 @@ public partial class LauncherTests : IDisposable
                 root.UpdateLayout();
                 var scroll = (ScrollViewer)pages.Template.FindName("PageScroll", pages);
                 Assert.Equal(i, languages.SelectedIndex);
+                Assert.Contains(VisualChildren<TextBlock>(languages),
+                    label => label.Text == Localization.Languages[i].Name);
                 Assert.Equal(scale, VisualTreeHelper.GetDpi(root).DpiScaleX, 2);
                 Assert.Equal(scale, VisualTreeHelper.GetDpi(nav).DpiScaleX, 2);
                 foreach (var label in VisualChildren<TextBlock>(nav))
