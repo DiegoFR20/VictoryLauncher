@@ -15,7 +15,8 @@ public partial class MainViewModel
     public sealed partial class Choice(GameOption option) : ObservableObject
     {
         public GameOption Option { get; } = option;
-        [ObservableProperty] private string selected = option.Value;
+        [ObservableProperty, NotifyPropertyChangedFor(nameof(DefaultHint))] private string selected = option.Value;
+        public string DefaultHint => Selected == "default" && Option.KnownDefault == "on" ? "Port default: on" : "";
     }
 
     public sealed record OptionGroup(string Title, Choice[] Items);

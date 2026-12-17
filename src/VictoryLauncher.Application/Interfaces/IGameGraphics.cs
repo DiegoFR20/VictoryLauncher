@@ -2,7 +2,7 @@ using VictoryLauncher.Domain.Models;
 
 namespace VictoryLauncher.Application.Interfaces;
 
-public sealed record GameOption(string Key, string Label, string Group, string[] Choices, string Value);
+public sealed record GameOption(string Key, string Label, string Group, string[] Choices, string Value, string? KnownDefault = null);
 public sealed record GraphicsDocument(string Path, string Revision, GameOption[] Options);
 
 public interface IGameGraphics

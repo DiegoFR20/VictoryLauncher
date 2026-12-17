@@ -74,12 +74,29 @@ public sealed class GameGraphics : IGameGraphics
         return (path, text, Convert.ToHexString(SHA256.HashData(Encoding.GetBytes(text))));
     }
 
+    internal static string? DefaultFor(string key, string build) =>
+        build == "E1D68F76CAA5A56AF31EA7D83C397016ECC397D05855A3F8009ABA0FA95278D5" &&
+        key is "depth_of_field" or "vignette" or "dark_edges" or "heat_haze" ? "on" : null;
+
+    private static string IdentifyBuild(string engine)
+    {
+        try
+        {
+            var path = Path.Combine(engine, "bin", "vodka.exe");
+            LocalPath.RejectLinks(path);
+            using var stream = File.OpenRead(path);
+            return Convert.ToHexString(SHA256.HashData(stream));
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException) { return ""; }
+    }
+
     public Task<GraphicsDocument> LoadAsync(GameSettings settings) => Task.Run(() =>
     {
         var (path, text, revision) = Read(settings);
         var fields = Parse(text);
+        var build = IdentifyBuild(settings.EngineDirectory);
         return new GraphicsDocument(path, revision,
-            Fields.Keys.Where(fields.ContainsKey).Select(k => fields[k].Option).ToArray());
+            Fields.Keys.Where(fields.ContainsKey).Select(k => fields[k].Option with { KnownDefault = DefaultFor(k, build) }).ToArray());
     });
 
     public Task<string> ApplyAsync(GameSettings settings, string revision, IReadOnlyDictionary<string, string> changes)

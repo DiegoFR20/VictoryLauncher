@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+while read -r ref sha remote old; do
+  test "$ref" = refs/heads/main && test "$remote" = refs/heads/main || exit 1
+  git merge-base --is-ancestor 1102a903c3a97ba52ada68e9c212e8a4cc5ca325 "$sha" || exit 1
+  if git rev-parse --verify -q refs/heads/master >/dev/null && git merge-base "$sha" master >/dev/null; then exit 1; fi
+  for id in $(git rev-list "$sha" ^1102a903c3a97ba52ada68e9c212e8a4cc5ca325); do
+    git show -s --format='%ae%n%ce' "$id" | grep -iv '@users.noreply.github.com$' && exit 1
+    sh .githooks/privacy "$id"
+  done
+done
+exit 0

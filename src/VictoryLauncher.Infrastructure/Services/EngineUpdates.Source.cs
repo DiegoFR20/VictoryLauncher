@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using VictoryLauncher.Application;
 using VictoryLauncher.Domain.Models;
 using VictoryLauncher.Infrastructure.Engine;
 using static VictoryLauncher.Infrastructure.Services.LocalPath;
@@ -87,18 +88,21 @@ public sealed partial class EngineUpdates
         }
 
         // Reviewed local runtime baseline. Never execute repository scripts or adopt new hashes from a checkout.
-        static string Manifest(string path, string expected)
+        static string Manifest(string path, params string[] expected)
         {
             RejectLinks(path);
             if (new FileInfo(path).Length > 1048576) throw new InvalidDataException("Oversized manifest.");
             var text = File.ReadAllText(path).Replace("\r\n", "\n");
-            if (Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(text))) != expected)
-                throw new InvalidDataException("Dependency manifest changed. Review required.");
+            var actual = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(text)));
+            if (!expected.Contains(actual, StringComparer.Ordinal))
+                throw new DependencyMismatch(Path.GetFileName(path), actual, expected);
             return text;
         }
         const string runtimes = "5DF58D39DF23EBA4B08F8EE7A9263E53A54F6662BB6856D01DFF96A3CBADE9FF";
         const string shaders = "E4BECB26A3FE8F632E33B5E61602B581046D4074FDCF7587BBEB36ED94E9E099";
-        Manifest(Path.Combine(source, "scripts", "get-runtimes.ps1"), runtimes);
+        // The second revision only removes the alternate shader mirror. DLL pins below are unchanged.
+        Manifest(Path.Combine(source, "scripts", "get-runtimes.ps1"), runtimes,
+            "2D0BF8DBB60CAB0138B610B233AC75D46DE487AC7719B84E98F1E1BE60FB6C53");
         var list = Manifest(Path.Combine(source, "scripts", "shader-pack.sha256"), shaders);
         Check(Path.Combine(bin, "SDL3.dll"), "66844F10251CC1C10619ED5D8E4E3224F564900EE6D69BA87D63DE782ADDAE40");
         Check(Path.Combine(bin, "D3D12", "D3D12Core.dll"), "70A6D47D335B4A15180544C01A35B84474522A369DC582D85FE057313A3AEAA0");
@@ -112,8 +116,9 @@ public sealed partial class EngineUpdates
         {
             // Installed v0.7.6 has its own file list, distinct from the bundled fallback.
             using var stream = File.OpenRead(manifest);
-            if (Convert.ToHexString(SHA256.HashData(stream)) != "67BF726E8BAE7235179EDA23B8C84DC5056081A915A50034754FDD8E76B086EA")
-                throw new InvalidDataException("Unrecognized shader pack. Review required.");
+            const string knownPack = "67BF726E8BAE7235179EDA23B8C84DC5056081A915A50034754FDD8E76B086EA";
+            var actual = Convert.ToHexString(SHA256.HashData(stream));
+            if (actual != knownPack) throw new DependencyMismatch(Path.GetFileName(manifest), actual, knownPack);
             stream.Position = 0;
             using var pack = JsonDocument.Parse(stream);
             var files = pack.RootElement.GetProperty("files");

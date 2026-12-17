@@ -307,7 +307,7 @@ public partial class LauncherTests : IDisposable
                 var nav = (ListBox)window.FindName("Nav");
                 var pages = (TabControl)window.FindName("Pages");
                 var languages = (ComboBox)window.FindName("Languages");
-                foreach (var index in new[] { 0, 3, 2, 1, 4, 5, 6, 1 })
+                foreach (var index in new[] { 0, 3, 2, 1, 4, 5, 6, 7, 1 })
                 {
                     nav.SelectedIndex = index;
                     window.Measure(new Size(1080, 770));
@@ -337,7 +337,7 @@ public partial class LauncherTests : IDisposable
                         Assert.True(model.PathsEditable);
                     }
                 }
-                var translations = new[] { "Graphics", "Gráficos", "Gráficos", "Grafica", "Graphismes", "Grafik", "图形", "Графика" };
+                var translations = new[] { "Graphics", "Gráficos", "Gráficos" };
                 Assert.Equal(translations.Length, languages.Items.Count);
                 model.FrameRate = 30;
                 for (var i = 0; i < translations.Length; i++)

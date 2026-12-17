@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using VictoryLauncher.Application;
 
 namespace VictoryLauncher.Desktop.ViewModels;
 
@@ -42,6 +43,7 @@ public partial class MainViewModel
                 await _updates.UpdateSourceAsync(_settings, revision, token);
                 GitMessage = "Port updated. Cache compatibility unknown.";
                 InstalledNumber = null;
+                Recommendation = null;
             }
             else
             {
@@ -55,9 +57,16 @@ public partial class MainViewModel
             }
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested) { GitMessage = "Cancelled"; }
+        catch (DependencyMismatch ex)
+        {
+            GitMessage = "Dependency check blocked the update. Use a reviewed revision or request a manifest review.";
+            string T(string s) => Localization.Translate(s, CurrentLanguage.Tag);
+            GitError = $"{ex.FileName}  ·  {revision}\n{T("Detected SHA-256")}\n{ex.Actual}\n" +
+                $"{T("Accepted SHA-256")}\n{string.Join("\n", ex.Expected)}";
+        }
         catch (Exception ex)
         {
-            GitMessage = "Source operation failed. Check recovery status.";
+            GitMessage = apply ? "Source operation failed. Check recovery status." : "Cannot read Git HEAD. Check the URL, connection or clone.";
             GitError = ex.Message;
         }
         finally

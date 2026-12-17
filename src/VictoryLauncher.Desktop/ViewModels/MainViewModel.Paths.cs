@@ -79,6 +79,7 @@ public partial class MainViewModel
                 EngineDirectory = Normalize(EngineFolder)
             };
             if (candidate.EngineDirectory != _settings.EngineDirectory) candidate.PortSource = "";
+            candidate.PreviousDisplay = null;
             candidate.Validate();
             Status = "Checking installation folders…";
             await Task.Run(() =>
@@ -91,6 +92,8 @@ public partial class MainViewModel
             GitSource = candidate.PortSource;
             GitRevision = "";
             InstalledNumber = null;
+            Recommendation = null;
+            _manual = null;
             ReferenceTag = "";
             PackageMessage = "";
             ResetDiagnostics();

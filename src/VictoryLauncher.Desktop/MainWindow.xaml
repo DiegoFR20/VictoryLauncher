@@ -12,6 +12,7 @@
             <DockPanel>
                 <StackPanel DockPanel.Dock="Top" Margin="12,0,0,24">
                     <StackPanel Orientation="Horizontal">
+                        <Image x:Name="BrandIcon" Visibility="Collapsed" Width="46" Height="46" Margin="0,0,10,0"/>
                         <StackPanel>
                             <TextBlock FontWeight="Black" FontSize="22" Text="VICTORY" Margin="0"/>
                             <TextBlock FontSize="10" Foreground="{StaticResource Muted}" Text="L A U N C H E R" Margin="1,0"/>
@@ -33,6 +34,7 @@
                     <ListBoxItem Tag="&#xE74E;" Content="{ui:Tr Id=Saves}"/>
                     <ListBoxItem Tag="&#xE9D9;" Content="{ui:Tr Id=Diagnostics}"/>
                     <ListBoxItem Tag="&#xE895;" Content="{ui:Tr Id=Updates}"/>
+                    <ListBoxItem Tag="&#xE9D2;" Content="{ui:Tr Id=Benchmarks}"/>
                 </ListBox>
             </DockPanel>
         </Border>
@@ -74,7 +76,7 @@
                 <Border Background="{StaticResource Sunset}" Padding="28,22" CornerRadius="16" Margin="0,0,0,18">
                     <StackPanel>
                         <TextBlock Text="VODKA RDNA" Foreground="#D9C4FF" FontSize="12" FontWeight="SemiBold"/>
-                        <TextBlock Text="Victory Launcher" FontSize="30" FontWeight="Bold" Margin="0,8,0,2"/>
+                        <TextBlock x:Name="GameTitle" Text="Victory Launcher" FontSize="30" FontWeight="Bold" Margin="0,8,0,2"/>
                         <TextBlock Text="{ui:Tr Path=Installation}" Foreground="#E5E0F7" Margin="0,4,0,8"/>
                         <WrapPanel>
                             <Button Content="{ui:Tr Id=PlayGame}" Padding="30,12" Command="{Binding PlayCommand}"/>
@@ -162,6 +164,11 @@
                                     <ItemsControl.ItemTemplate><DataTemplate>
                                         <StackPanel Margin="0,10,0,0">
                                             <TextBlock Foreground="#F1F1F5" Text="{ui:Tr Path=Option.Label}" ToolTip="{Binding Option.Key}"/>
+                                            <TextBlock Text="{ui:Tr Path=DefaultHint}" FontSize="12" Foreground="{StaticResource Accent}">
+                                                <TextBlock.Style><Style TargetType="TextBlock">
+                                                    <Style.Triggers><DataTrigger Binding="{Binding DefaultHint}" Value=""><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers>
+                                                </Style></TextBlock.Style>
+                                            </TextBlock>
                                             <ListBox ItemTemplate="{StaticResource LocalizedChoice}" ItemsSource="{Binding Option.Choices}" SelectedItem="{Binding Selected, Mode=TwoWay}"/>
                                         </StackPanel>
                                     </DataTemplate></ItemsControl.ItemTemplate>
@@ -174,7 +181,7 @@
                 <TabItem Foreground="#F1F1F5"><StackPanel>
                 <Border Style="{StaticResource Card}"><StackPanel>
                     <TextBlock Style="{StaticResource Label}" Text="{ui:Tr Id=PIPELINECACHE}"/>
-                    <TextBlock Text="{Binding CachePath}" Foreground="{StaticResource Muted}"/>
+                    <TextBlock Text="{ui:Tr Path=CachePath}" Foreground="{StaticResource Muted}"/>
                     <TextBlock Text="{ui:Tr Path=Storage}"/>
                     <StackPanel Style="{StaticResource Editor}"><TextBlock Text="{ui:Tr Id=Compilationjobs}" Margin="0,14,0,6"/>
                     <ListBox ItemsSource="{Binding JobOptions}" SelectedItem="{Binding Jobs, Mode=TwoWay}"/></StackPanel>
@@ -205,7 +212,7 @@
                                         Background="#33394E" Padding="12,6" Margin="10,0,0,0" VerticalAlignment="Center"/>
                                 <StackPanel>
                                     <TextBlock Text="{ui:Tr Path=Summary}"/>
-                                    <TextBlock FontSize="12" Foreground="{StaticResource Muted}" Text="{Binding CachePath}"/>
+                                    <TextBlock FontSize="12" Foreground="{StaticResource Muted}" Text="{ui:Tr Path=CachePath}"/>
                                 </StackPanel>
                             </DockPanel>
                         </DataTemplate></ItemsControl.ItemTemplate>
@@ -255,7 +262,7 @@
                                     <TextBlock Text="{ui:Tr Path=SaveSummary}" FontWeight="SemiBold"/>
                                 </StackPanel>
                             </DockPanel>
-                            <TextBlock Text="{Binding SaveDirectory}" Foreground="{StaticResource Muted}"/>
+                            <TextBlock Text="{ui:Tr Path=SaveDirectory}" Foreground="{StaticResource Muted}"/>
                             <TextBlock Text="{ui:Tr Id=Backupnameoptional}" Margin="0,18,0,6"/>
                             <DockPanel>
                                 <Button DockPanel.Dock="Right" Margin="10,0,0,0" Content="{ui:Tr Id=Createbackup}" Command="{Binding BackupSavesCommand}"/>
@@ -281,7 +288,7 @@
                                     </DataTrigger></Style.Triggers>
                                 </Style></ContentControl.Style>
                             </ContentControl>
-                            <TextBlock Text="{Binding BackupDirectory}" Foreground="{StaticResource Muted}" FontSize="12"/>
+                            <TextBlock Text="{ui:Tr Path=BackupDirectory}" Foreground="{StaticResource Muted}" FontSize="12"/>
                             <WrapPanel Margin="0,12,0,4">
                                 <TextBlock Text="{ui:Tr Id=RetentionTarget}" VerticalAlignment="Center"/>
                                 <ComboBox Margin="10,0" Width="86" ItemsSource="{Binding RetentionOptions}" SelectedItem="{Binding RetentionTarget, Mode=TwoWay}" IsEnabled="{Binding CanManageFiles}"/>
@@ -315,7 +322,7 @@
                         </DockPanel>
                         <ListBox ItemsSource="{Binding LogFiles}" SelectedItem="{Binding SelectedLog, Mode=TwoWay}"
                                  MaxHeight="152" ScrollViewer.VerticalScrollBarVisibility="Auto"
-                                 AutomationProperties.Name="Log sources">
+                                 AutomationProperties.Name="{ui:Tr Id=LOGSOURCES}">
                             <ListBox.ItemTemplate><DataTemplate><TextBlock Text="{ui:Tr Path=Caption}"/></DataTemplate></ListBox.ItemTemplate>
                             <ListBox.ItemsPanel><ItemsPanelTemplate><VirtualizingStackPanel/></ItemsPanelTemplate></ListBox.ItemsPanel>
                         </ListBox>
@@ -323,9 +330,9 @@
                     </StackPanel></Border>
                     <Border Style="{StaticResource Card}"><StackPanel>
                         <TextBlock Style="{StaticResource Label}" Text="{ui:Tr Id=SEARCHOUTPUT}"/>
-                        <TextBox Style="{StaticResource Folder}" AutomationProperties.Name="Search log" Margin="0,0,0,10"
+                        <TextBox Style="{StaticResource Folder}" AutomationProperties.Name="{ui:Tr Id=SEARCHOUTPUT}" Margin="0,0,0,10"
                                  Text="{Binding LogFilter, UpdateSourceTrigger=PropertyChanged, Delay=180}"/>
-                        <ListBox ItemTemplate="{StaticResource LocalizedChoice}" ItemsSource="{Binding Levels}" SelectedItem="{Binding LogLevel, Mode=TwoWay}" AutomationProperties.Name="Severity"/>
+                        <ListBox ItemTemplate="{StaticResource LocalizedChoice}" ItemsSource="{Binding Levels}" SelectedItem="{Binding LogLevel, Mode=TwoWay}" AutomationProperties.Name="{ui:Tr Id=Severity}"/>
                         <TextBlock Text="{ui:Tr Path=LogNotice}" Foreground="{StaticResource Muted}"/>
                         <TextBox Height="248" IsReadOnly="True" Text="{Binding LogPreview, Mode=OneWay}" FontFamily="Consolas"
                                  FontSize="13" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Padding="10"
@@ -349,7 +356,12 @@
                         </WrapPanel>
                         <TextBlock Margin="0,12,0,0" Text="{ui:Tr Path=GitMessage}"/>
                         <TextBlock Text="{Binding GitRevision}" Foreground="{StaticResource Accent}"/>
-                        <TextBlock Text="{Binding GitError}" Foreground="#FFC28A"/>
+                        <TextBox Text="{ui:Tr Path=GitError}" Foreground="#FFC28A" IsReadOnly="True" TextWrapping="Wrap"
+                                 MaxHeight="190" VerticalScrollBarVisibility="Auto" BorderThickness="0" Background="Transparent">
+                            <TextBox.Style><Style TargetType="TextBox"><Style.Triggers>
+                                <DataTrigger Binding="{Binding GitError}" Value=""><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
+                            </Style.Triggers></Style></TextBox.Style>
+                        </TextBox>
                         <Button Content="{ui:Tr Id=Cancel}" Command="{Binding CheckSourceCancelCommand}">
                             <Button.Style><Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
                                 <Style.Triggers><Trigger Property="IsEnabled" Value="False"><Setter Property="Visibility" Value="Collapsed"/></Trigger></Style.Triggers>
@@ -408,6 +420,59 @@
                         <WrapPanel>
                             <Button Content="{ui:Tr Id=Recoverupdate}" Click="RepairUpdate" IsEnabled="{Binding UpdatePending}"/>
                             <Button Content="{ui:Tr Id=Rollback}" Click="RepairUpdate" Tag="rollback" IsEnabled="{Binding RollbackAvailable}" Background="#383353"/>
+                        </WrapPanel>
+                    </StackPanel></Border>
+                </StackPanel></TabItem>
+                <TabItem x:Name="BenchmarksPage" Foreground="#F1F1F5"><StackPanel>
+                    <Border Style="{StaticResource Card}"><StackPanel>
+                        <TextBlock Style="{StaticResource Label}" Text="PRESENTMON  /  30 s"/>
+                        <TextBlock Text="{ui:Tr Id=CaptureHint}"/>
+                        <WrapPanel>
+                            <Button Content="{ui:Tr Id=SelectMonitor}" Click="ChooseMonitor" Background="#383353" IsEnabled="{Binding CanMeasure}"/>
+                            <Button Content="{ui:Tr Id=CaptureRun}" Click="StartCapture" IsEnabled="{Binding CanCapture}"/>
+                            <Button Content="{ui:Tr Id=Cancel}" Command="{Binding CaptureCancelCommand}" Background="#383353"/>
+                            <Button Content="{ui:Tr Id=ImportFrames}" Click="ImportFrames" IsEnabled="{Binding CanMeasure}" Background="#383353"/>
+                        </WrapPanel>
+                        <TextBlock FontSize="12" Foreground="{StaticResource Muted}" Text="{Binding MonitorPath}"/>
+                        <TextBlock Foreground="#FFC28A" Text="{ui:Tr Path=BenchmarkStatus}"/>
+                    </StackPanel></Border>
+                    <Border Style="{StaticResource Card}"><StackPanel>
+                        <TextBlock Text="{Binding LiveSummary}" FontSize="16" FontWeight="SemiBold"/>
+                        <TextBlock Foreground="{StaticResource Muted}" Text="{Binding AxisSummary}"/>
+                        <TextBlock><Run Foreground="Turquoise" Text="● FPS"/>     <Run Foreground="SandyBrown" Text="● ms"/></TextBlock>
+                        <ui:TraceChart Samples="{Binding Samples}" Height="88" Margin="0,4,0,10"/>
+                        <TextBlock><Run Foreground="Turquoise" Text="● CPU"/>     <Run Foreground="Plum" Text="● GPU"/>     0–100%</TextBlock>
+                        <ui:TraceChart Samples="{Binding Samples}" Loads="True" Height="72" Margin="0,4,0,10"/>
+                        <Expander Header="{ui:Tr Id=LogicalCores}" Foreground="#D1BFFF">
+                            <ItemsControl ItemsSource="{Binding CoreLoads}">
+                                <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate><DataTemplate>
+                                    <TextBlock Text="{Binding}" Width="128" Foreground="#F1F1F5"/>
+                                </DataTemplate></ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </Expander>
+                    </StackPanel></Border>
+                    <Border Style="{StaticResource Card}"><StackPanel IsEnabled="{Binding CanMeasure}">
+                        <TextBlock Style="{StaticResource Label}" Text="{ui:Tr Id=RunHistory}"/>
+                        <ComboBox ItemsSource="{Binding Measurements}" DisplayMemberPath="Name" SelectedItem="{Binding SelectedRun, Mode=TwoWay}"
+                            IsSynchronizedWithCurrentItem="False" AutomationProperties.Name="{ui:Tr Id=RunHistory}"/>
+                        <TextBlock Text="{Binding ResultSummary}" Margin="0,14" FontSize="16"/>
+                        <TextBlock Text="{Binding PerformanceEvents}" Foreground="#FFC28A"/>
+                        <TextBlock Foreground="{StaticResource Muted}" Text="{ui:Tr Id=TraceHint}" Margin="0,4,0,14"/>
+                        <TextBlock Style="{StaticResource Label}" Text="{ui:Tr Id=CompareWith}"/>
+                        <ComboBox ItemsSource="{Binding Measurements}" DisplayMemberPath="Name" SelectedItem="{Binding ReferenceRun, Mode=TwoWay}"
+                            IsSynchronizedWithCurrentItem="False" AutomationProperties.Name="{ui:Tr Id=CompareWith}"/>
+                        <TextBlock Text="{Binding ComparisonSummary}" Margin="0,10,0,0"/>
+                        <Button Click="ExportFrames" Content="{ui:Tr Id=ExportJson}" IsEnabled="{Binding CanExportRun}" Background="#383353"/>
+                    </StackPanel></Border>
+                    <Border Style="{StaticResource Card}"><StackPanel>
+                        <TextBlock Style="{StaticResource Label}" Text="{ui:Tr Id=TuneHeader}"/>
+                        <TextBlock Text="{ui:Tr Id=TuneHint}"/>
+                        <TextBlock Text="{Binding AdjustmentSummary}" Foreground="{StaticResource Accent}" FontWeight="SemiBold"/>
+                        <WrapPanel>
+                            <Button Command="{Binding SuggestCommand}" IsEnabled="{Binding CanTune}" Content="{ui:Tr Id=EstimateProfile}"/>
+                            <Button Command="{Binding PreviewTuningCommand}" IsEnabled="{Binding CanPreview}" Content="{ui:Tr Id=PreviewTuning}"/>
+                            <Button Command="{Binding UndoTuningCommand}" IsEnabled="{Binding CanUndoPreview}" Content="{ui:Tr Id=UndoTuning}" Background="#383353"/>
                         </WrapPanel>
                     </StackPanel></Border>
                 </StackPanel></TabItem>

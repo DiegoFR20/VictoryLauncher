@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+test "$(git branch --show-current)" != master || { echo "Private archive is read only" >&2; exit 1; }
+sh .githooks/privacy "$(git write-tree)"

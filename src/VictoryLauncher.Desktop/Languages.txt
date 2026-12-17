@@ -1,223 +1,383 @@
-WORKSPACE|WORKSPACE|ESPAÇO DE TRABALHO|ESPACIO DE TRABAJO|AREA DI LAVORO|ESPACE DE TRAVAIL|ARBEITSBEREICH|工作区|РАБОЧАЯ ОБЛАСТЬ
-Overview|Overview|Visão geral|Resumen|Panoramica|Aperçu|Übersicht|概览|Обзор
-Graphics|Graphics|Gráficos|Gráficos|Grafica|Graphismes|Grafik|图形|Графика
-CacheWarm|Cache & Warm|Cache e preparação|Caché y preparación|Cache e preparazione|Cache et préparation|Cache und Vorbereitung|缓存与预编译|Кэш и подготовка
-Paths|Paths|Pastas|Carpetas|Cartelle|Dossiers|Verzeichnisse|目录|Папки
-Saves|Saves|Jogos salvos|Partidas guardadas|Salvataggi|Sauvegardes|Spielstände|存档|Сохранения
-Diagnostics|Diagnostics|Diagnóstico|Diagnóstico|Diagnostica|Diagnostic|Diagnose|诊断|Диагностика
-PlayGame|▶    Play Game|▶    Jogar|▶    Jugar|▶    Gioca|▶    Jouer|▶    Spielen|▶    开始游戏|▶    Играть
-Gamegraphics|Game graphics|Gráficos do jogo|Gráficos del juego|Grafica del gioco|Graphismes du jeu|Spielgrafik|游戏画质|Графика игры
-RESOLUTION|RESOLUTION|RESOLUÇÃO|RESOLUCIÓN|RISOLUZIONE|RÉSOLUTION|AUFLÖSUNG|分辨率|РАЗРЕШЕНИЕ
-FPSLIMIT|FPS LIMIT|LIMITE DE FPS|LÍMITE DE FPS|LIMITE FPS|LIMITE D’IPS|FPS-LIMIT|帧率上限|ЛИМИТ FPS
-FSRPROFILE|FSR PROFILE|PERFIL FSR|PERFIL FSR|PROFILO FSR|PROFIL FSR|FSR-PROFIL|FSR 模式|ПРОФИЛЬ FSR
-Refresh|Refresh|Atualizar|Actualizar|Aggiorna|Actualiser|Aktualisieren|刷新|Обновить
-Installation|Installation|Instalação|Instalación|Installazione|Installation|Installation|安装|Установка
-Hardware|Hardware|Hardware|Hardware|Hardware|Matériel|Hardware|硬件|Оборудование
-InstalledRAManddriverreportedvideom|Installed RAM and driver-reported video memory. Refresh checks all devices again.|RAM instalada e memória de vídeo informada pelo driver.|RAM instalada y memoria de vídeo indicada por el controlador.|RAM installata e memoria video indicata dal driver.|RAM installée et mémoire vidéo indiquée par le pilote.|Installierter RAM und vom Treiber gemeldeter Videospeicher.|已安装的内存和驱动程序报告的显存。|Установленная ОЗУ и видеопамять по данным драйвера.
-PlaysavesdisplaysettingsApplygameef|Play saves display settings. Apply game effects separately in Graphics.|Jogar salva os ajustes de tela. Aplique os efeitos em Gráficos.|Jugar guarda la pantalla. Aplica los efectos en Gráficos.|Gioca salva le impostazioni video. Applica gli effetti in Grafica.|Jouer enregistre l’affichage. Appliquez les effets dans Graphismes.|Spielen speichert die Anzeige. Effekte unter Grafik anwenden.|启动时保存显示设置。请在图形中单独应用特效。|При запуске сохраняются параметры экрана. Эффекты применяются в разделе графики.
-Shadowslightingeffects|Shadows, lighting & effects|Sombras, iluminação e efeitos|Sombras, iluminación y efectos|Ombre, luci ed effetti|Ombres, éclairage et effets|Schatten, Licht und Effekte|阴影、光照和特效|Тени, освещение и эффекты
-DISPLAYFSR|DISPLAY   /   FSR|TELA   /   FSR|PANTALLA   /   FSR|SCHERMO   /   FSR|AFFICHAGE   /   FSR|ANZEIGE   /   FSR|显示   /   FSR|ЭКРАН   /   FSR
-Changestakeeffectonthenextlaunch|Changes take effect on the next launch.|As alterações valem na próxima inicialização.|Los cambios se aplicarán al iniciar de nuevo.|Modifiche attive al prossimo avvio.|Modifications au prochain lancement.|Änderungen gelten ab dem nächsten Start.|下次启动时生效。|Изменения вступят в силу при следующем запуске.
-Outputresolution|Output resolution|Resolução de saída|Resolución de salida|Risoluzione di uscita|Résolution de sortie|Ausgabeauflösung|输出分辨率|Выходное разрешение
-FrameratelimitFPS|Frame rate limit  ·  FPS|Limite de quadros  ·  FPS|Límite de fotogramas  ·  FPS|Limite fotogrammi  ·  FPS|Limite d’images  ·  IPS|Bildratenlimit  ·  FPS|帧率上限  ·  FPS|Частота кадров  ·  FPS
-FSRrenderscale|FSR render scale|Escala de renderização FSR|Escala de renderizado FSR|Scala di rendering FSR|Échelle de rendu FSR|FSR-Renderauflösung|FSR 渲染比例|Масштаб рендеринга FSR
-Framegeneration|Frame generation|Geração de quadros|Generación de fotogramas|Generazione fotogrammi|Génération d’images|Frame-Generierung|帧生成|Генерация кадров
-Validatedprofile4K60FPSQualityframe|Validated profile: 4K, 60 FPS, Quality, frame generation off. Other scales and frame generation are experimental.|Perfil validado em 4K, 60 FPS, Qualidade e geração de quadros desligada. Outras escalas e geração de quadros são experimentais.|Perfil probado en 4K, 60 FPS, Calidad, sin generación. Otras escalas y la generación son experimentales.|Profilo testato in 4K, 60 FPS, Qualità, senza generazione. Altre scale e generazione sono sperimentali.|Profil testé en 4K, 60 IPS, Qualité, sans génération. Autres échelles et génération expérimentales.|Getestet mit 4K, 60 FPS, Qualität, ohne Frame-Generierung. Andere Skalierungen und Frame-Generierung sind experimentell.|已验证 4K、60 FPS、质量模式、关闭帧生成。其他比例和帧生成为实验性选项。|Проверено при 4K, 60 FPS, Качество, без генерации. Другие масштабы и генерация экспериментальны.
-Savedisplay|Save display|Salvar ajustes de tela|Guardar ajustes de pantalla|Salva impostazioni video|Enregistrer l’affichage|Anzeige speichern|保存显示设置|Сохранить настройки экрана
-Resetdisplay|Reset display|Restaurar ajustes de tela|Restablecer ajustes de pantalla|Ripristina impostazioni video|Réinitialiser l’affichage|Anzeige zurücksetzen|重置显示|Сбросить настройки экрана
-GAMEGRAPHICSRDNA|GAME GRAPHICS   /   RDNA|GRÁFICOS DO JOGO   /   RDNA|GRÁFICOS DEL JUEGO   /   RDNA|GRAFICA DI GIOCO   /   RDNA|GRAPHISMES DU JEU   /   RDNA|SPIELGRAFIK   /   RDNA|游戏画质   /   RDNA|ГРАФИКА ИГРЫ   /   RDNA
-DefaultkeepsthegamesownsettingUntes|Automatic (game) lets the game choose. Untested options may have no visible effect. Some effects require a restart and shader translation.|Em modo automático, o jogo define o valor. Opções não testadas podem não ter efeito. Alguns efeitos exigem reinício e tradução de shaders.|Automático del juego deja que el juego elija el valor. Las opciones sin probar podrían no funcionar. Algunos efectos requieren reiniciar y traducir sombreadores.|Automatico del gioco lascia la scelta al gioco. Le opzioni non testate potrebbero non funzionare. Alcuni effetti richiedono riavvio e traduzione shader.|Automatique (jeu) laisse le jeu choisir. Les options non testées peuvent être sans effet. Certains effets exigent un redémarrage et une traduction des shaders.|Bei Automatisch (Spiel) wählt das Spiel den Wert. Ungetestete Optionen können wirkungslos sein. Manche Effekte erfordern Neustart und Shader-Übersetzung.|游戏自动设置由游戏选择。未测试选项可能无效。部分特效需重启并转换着色器。|Автоматически (игра) позволяет игре выбрать значение. Непроверенные параметры могут не работать. Иногда нужны перезапуск и перевод шейдеров.
-Loaddiscardedits|Load / discard edits|Carregar / descartar edições|Cargar / descartar cambios|Carica / annulla modifiche|Charger / annuler|Laden / verwerfen|加载或放弃修改|Загрузить / отменить правки
-Gamedefaults|Game defaults|Padrões do jogo|Valores del juego|Predefiniti del gioco|Valeurs du jeu|Spielstandard|游戏默认值|По умолчанию
-Applytogame|Apply to game|Aplicar ao jogo|Aplicar al juego|Applica al gioco|Appliquer au jeu|Im Spiel anwenden|应用到游戏|Применить к игре
-PIPELINECACHE|PIPELINE CACHE|CACHE DE PIPELINES|CACHÉ DE PIPELINES|CACHE PIPELINE|CACHE DES PIPELINES|PIPELINE-CACHE|管线缓存|КЭШ КОНВЕЙЕРОВ
-Compilationjobs|Compilation jobs|Tarefas de compilação|Tareas de compilación|Processi di compilazione|Tâches de compilation|Kompilieraufgaben|编译任务|Задачи компиляции
-Somepipelinesmaystillcompileduringg|Some pipelines may still compile during gameplay.|Alguns pipelines ainda podem ser compilados durante o jogo.|Algunos pipelines aún pueden compilarse durante el juego.|Alcune pipeline potrebbero compilarsi durante il gioco.|Certains pipelines peuvent encore être compilés en jeu.|Einige Pipelines werden eventuell noch im Spiel kompiliert.|部分管线仍可能在游戏中编译。|Некоторые конвейеры могут компилироваться во время игры.
-Prepareoffline|Prepare offline|Preparar offline|Preparar sin conexión|Prepara offline|Préparer hors ligne|Offline vorbereiten|离线预编译|Подготовить офлайн
-Cancel|Cancel|Cancelar|Cancelar|Annulla|Annuler|Abbrechen|取消|Отмена
-PREPARATION|PREPARATION|PREPARAÇÃO|PREPARACIÓN|PREPARAZIONE|PRÉPARATION|VORBEREITUNG|预编译|ПОДГОТОВКА
-Recentoutputstdoutstderr|Recent output   /   stdout + stderr|Saída recente   /   stdout + stderr|Salida reciente   /   stdout + stderr|Output recente   /   stdout + stderr|Sortie récente   /   stdout + stderr|Letzte Ausgabe   /   stdout + stderr|近期输出   /   stdout + stderr|Последний вывод   /   stdout + stderr
-PREPARATIONHISTORY|PREPARATION HISTORY|HISTÓRICO DE PREPARAÇÕES|HISTORIAL DE PREPARACIÓN|CRONOLOGIA PREPARAZIONI|HISTORIQUE DE PRÉPARATION|VORBEREITUNGSVERLAUF|预编译历史|ИСТОРИЯ ПОДГОТОВКИ
-Exportlog|Export log|Exportar log|Exportar registro|Esporta registro|Exporter le journal|Protokoll exportieren|导出日志|Экспорт журнала
-INSTALLATIONFOLDERS|INSTALLATION FOLDERS|PASTAS DE INSTALAÇÃO|CARPETAS DE INSTALACIÓN|CARTELLE DI INSTALLAZIONE|DOSSIERS D’INSTALLATION|INSTALLATIONSORDNER|安装目录|ПАПКИ УСТАНОВКИ
-Gamefolder|Game folder   ·   game_scarlett_master.exe|Pasta do jogo   ·   game_scarlett_master.exe|Carpeta del juego   ·   game_scarlett_master.exe|Cartella del gioco   ·   game_scarlett_master.exe|Dossier du jeu   ·   game_scarlett_master.exe|Spielordner   ·   game_scarlett_master.exe|游戏目录   ·   game_scarlett_master.exe|Папка игры   ·   game_scarlett_master.exe
-RDNAroot|RDNA root   ·   bin\vodka.exe|Raiz do RDNA   ·   bin\vodka.exe|Raíz de RDNA   ·   bin\vodka.exe|Radice RDNA   ·   bin\vodka.exe|Racine RDNA   ·   bin\vodka.exe|RDNA-Stammordner   ·   bin\vodka.exe|RDNA 根目录   ·   bin\vodka.exe|Корневая папка RDNA   ·   bin\vodka.exe
-Browse|Browse|Procurar|Examinar|Sfoglia|Parcourir|Durchsuchen|浏览|Обзор
-Savepaths|Save paths|Salvar pastas|Guardar rutas|Salva percorsi|Enregistrer|Pfade speichern|保存路径|Сохранить пути
-Discardchanges|Discard changes|Descartar alterações|Descartar cambios|Annulla modifiche|Annuler|Verwerfen|放弃修改|Отменить изменения
-ACTIVEFOLDERS|ACTIVE FOLDERS|PASTAS ATIVAS|CARPETAS ACTIVAS|CARTELLE ATTIVE|DOSSIERS ACTIFS|AKTIVE ORDNER|当前目录|АКТИВНЫЕ ПАПКИ
-Open|Open|Abrir|Abrir|Apri|Ouvrir|Öffnen|打开|Открыть
-ACTIVESAVES7952987A|ACTIVE SAVES   /   7952987A|SAVES ATIVOS   /   7952987A|PARTIDAS ACTIVAS   /   7952987A|SALVATAGGI ATTIVI   /   7952987A|SAUVEGARDES ACTIVES   /   7952987A|AKTIVE SPIELSTÄNDE   /   7952987A|当前存档   /   7952987A|АКТИВНЫЕ СОХРАНЕНИЯ   /   7952987A
-Backupnameoptional|Backup name (optional)|Nome do backup (opcional)|Nombre de la copia (opcional)|Nome backup (facoltativo)|Nom de la copie (facultatif)|Sicherungsname (optional)|备份名称（可选）|Название копии (необязательно)
-Createbackup|Create backup|Criar backup|Crear copia|Crea backup|Créer une copie|Sichern|创建备份|Создать копию
-ImportZIP|Import ZIP|Importar ZIP|Importar ZIP|Importa ZIP|Importer ZIP|ZIP importieren|导入 ZIP|Импорт ZIP
-BACKUPHISTORY|BACKUP HISTORY|HISTÓRICO DE BACKUPS|HISTORIAL DE COPIAS|CRONOLOGIA BACKUP|HISTORIQUE DES COPIES|SICHERUNGSVERLAUF|备份历史|ИСТОРИЯ КОПИЙ
-ImportaddsaverifiedVictorybackupOnl|Import adds a verified Victory backup. Only Restore changes active saves.|Importar adiciona um backup verificado. Só Restaurar altera os saves ativos.|Importar añade una copia verificada. Solo Restaurar cambia las partidas activas.|Importa aggiunge una copia verificata. Solo Ripristina modifica i salvataggi attivi.|L’import ajoute une copie vérifiée. Seule la restauration modifie les sauvegardes actives.|Import fügt eine geprüfte Sicherung hinzu. Nur Wiederherstellen ändert aktive Spielstände.|导入只添加已验证的备份。仅恢复会更改当前存档。|Импорт добавляет проверенную копию. Только восстановление меняет активные сохранения.
-InterruptedrestoredetectedTheactive|Interrupted restore detected. The active folder is missing. Recover the last verified save before playing.|Restauração interrompida. A pasta ativa está ausente. Recupere o último save verificado antes de jogar.|Restauración interrumpida. Falta la carpeta activa. Recupera la última copia verificada antes de jugar.|Ripristino interrotto. Cartella attiva mancante. Recupera la copia verificata prima di giocare.|Restauration interrompue. Dossier actif absent. Récupérez la copie vérifiée avant de jouer.|Wiederherstellung unterbrochen. Aktiver Ordner fehlt. Vor dem Spielen letzte geprüfte Kopie wiederherstellen.|恢复中断，当前目录缺失。请先恢复上次验证的存档。|Восстановление прервано. Активная папка отсутствует. До игры восстановите проверенную копию.
-Recoverprevioussaves|Recover previous saves|Recuperar saves anteriores|Recuperar partidas anteriores|Recupera salvataggi precedenti|Récupérer les sauvegardes|Vorige Spielstände retten|恢复之前的存档|Вернуть сохранения
-Restore|Restore|Restaurar|Restaurar|Ripristina|Restaurer|Wiederherstellen|恢复|Восстановить
-ExportZIP|Export ZIP|Exportar ZIP|Exportar ZIP|Esporta ZIP|Exporter ZIP|ZIP exportieren|导出 ZIP|Экспорт ZIP
-Verify|Verify|Verificar|Verificar|Verifica|Vérifier|Prüfen|验证|Проверить
-LOGSOURCES|LOG SOURCES|FONTES DE LOG|FUENTES DE REGISTRO|ORIGINI DEI LOG|SOURCES DES JOURNAUX|PROTOKOLLQUELLEN|日志来源|ИСТОЧНИКИ ЖУРНАЛОВ
-SEARCHOUTPUT|SEARCH OUTPUT|PESQUISAR NA SAÍDA|BUSCAR EN LA SALIDA|CERCA NELL’OUTPUT|RECHERCHER|AUSGABE DURCHSUCHEN|搜索输出|ПОИСК В ВЫВОДЕ
-Reportincludeshardwareinstallations|Report includes hardware, installation status and visible lines. Windows paths are masked. Review before sharing.|O relatório inclui hardware, instalação e linhas visíveis. Caminhos do Windows são ocultados. Revise antes de compartilhar.|Incluye hardware, instalación y líneas visibles. Se ocultan rutas de Windows. Revisa antes de compartir.|Include hardware, installazione e righe visibili. Percorsi Windows nascosti. Controlla prima di condividere.|Matériel, installation et lignes visibles inclus. Chemins Windows masqués. Vérifiez avant partage.|Enthält Hardware, Installation und sichtbare Zeilen. Windows-Pfade maskiert. Vor dem Teilen prüfen.|报告包含硬件、安装状态和可见行。已隐藏 Windows 路径。分享前请检查。|В отчёте указаны оборудование, установка и видимые строки. Пути Windows скрыты. Проверьте перед отправкой.
-Exportreport|Export report|Exportar relatório|Exportar informe|Esporta rapporto|Exporter le rapport|Bericht exportieren|导出报告|Экспорт отчёта
-All|All|Todos|Todos|Tutti|Tous|Alle|全部|Все
-Warning|Warning|Aviso|Advertencia|Avviso|Avertissement|Warnung|警告|Предупреждение
-Error|Error|Erro|Error|Errore|Erreur|Fehler|错误|Ошибка
-Info|Info|Informação|Información|Info|Info|Info|信息|Сведения
-Debug|Debug|Depuração|Depuración|Debug|Débogage|Debug|调试|Отладка
-Other|Other|Outros|Otros|Altro|Autres|Sonstige|其他|Другие
-Native|Native|Nativo|Nativo|Nativo|Natif|Nativ|原生|Исходное
-Quality|Quality|Qualidade|Calidad|Qualità|Qualité|Qualität|质量|Качество
-Balanced|Balanced|Equilibrado|Equilibrado|Bilanciato|Équilibré|Ausgeglichen|平衡|Баланс
-Performance|Performance|Desempenho|Rendimiento|Prestazioni|Performance|Leistung|性能|Производительность
-Custom|Custom|Personalizado|Personalizado|Personalizzato|Personnalisé|Benutzerdefiniert|自定义|Свой вариант
-default|default|Automático do jogo|Automático del juego|Automatico del gioco|Automatique (jeu)|Automatisch (Spiel)|游戏自动设置|Автоматически (игра)
-low|low|Baixo|Bajo|Basso|Faible|Niedrig|低|Низкое
-medium|medium|Médio|Medio|Medio|Moyen|Mittel|中|Среднее
-high|high|Alto|Alto|Alto|Élevé|Hoch|高|Высокое
-ultra|ultra|Ultra|Ultra|Ultra|Ultra|Ultra|极高|Ультра
-off|off|Desligado|Desactivado|Disattivato|Désactivé|Aus|关闭|Выкл.
-on|on|Ligado|Activado|Attivato|Activé|Ein|开启|Вкл.
-Lightingshadowsuntested|Lighting & shadows  ·  untested|Iluminação e sombras · não testado|Iluminación y sombras · sin probar|Luci e ombre · non testato|Éclairage et ombres · non testé|Licht und Schatten · ungetestet|光照与阴影 · 未测试|Освещение и тени · не проверено
-Materialseffectsuntested|Materials & effects  ·  untested|Materiais e efeitos · não testado|Materiales y efectos · sin probar|Materiali ed effetti · non testato|Matériaux et effets · non testé|Materialien und Effekte · ungetestet|材质与特效 · 未测试|Материалы и эффекты · не проверено
-Postprocessing|Post-processing|Pós-processamento|Posprocesado|Post-elaborazione|Post-traitement|Nachbearbeitung|后期处理|Постобработка
-Sunshadows|Sun shadows|Sombras do sol|Sombras solares|Ombre solari|Ombres du soleil|Sonnenschatten|阳光阴影|Тени от солнца
-Locallightshadows|Local light shadows|Sombras de luzes locais|Sombras de luces locales|Ombre luci locali|Ombres locales|Lokale Schatten|局部光源阴影|Локальные тени
-Softshadows|Soft shadows|Sombras suaves|Sombras suaves|Ombre morbide|Ombres douces|Weiche Schatten|柔和阴影|Мягкие тени
-Grassshadows|Grass shadows|Sombras da grama|Sombras de hierba|Ombre erba|Ombres de l’herbe|Grasschatten|草地阴影|Тени травы
-Longshadows|Long shadows|Sombras longas|Sombras largas|Ombre lunghe|Ombres longues|Lange Schatten|长阴影|Длинные тени
-Lighting|Lighting|Iluminação|Iluminación|Illuminazione|Éclairage|Beleuchtung|光照|Освещение
-Globalillumination|Global illumination|Iluminação global|Iluminación global|Illuminazione globale|Illumination globale|Globale Beleuchtung|全局光照|Глобальное освещение
-Volumetriclighting|Volumetric lighting|Iluminação volumétrica|Iluminación volumétrica|Illuminazione volumetrica|Éclairage volumétrique|Volumetrisches Licht|体积光照|Объёмное освещение
-Reflections|Reflections|Reflexos|Reflejos|Riflessi|Reflets|Reflexionen|反射|Отражения
-Mirrors|Mirrors|Espelhos|Espejos|Specchi|Rétroviseurs|Spiegel|镜面|Зеркала
-Particles|Particles|Partículas|Partículas|Particelle|Particules|Partikel|粒子|Частицы
-Textures|Textures|Texturas|Texturas|Texture|Textures|Texturen|纹理|Текстуры
-Fogandlightshafts|Fog and light shafts|Neblina e raios de luz|Niebla y rayos de luz|Nebbia e raggi di luce|Brouillard et rayons lumineux|Nebel und Lichtstrahlen|雾与光束|Туман и лучи света
-Water|Water|Água|Agua|Acqua|Eau|Wasser|水体|Вода
-Motionblur|Motion blur|Desfoque de movimento|Desenfoque de movimiento|Sfocatura di movimento|Flou de mouvement|Bewegungsunschärfe|动态模糊|Размытие в движении
-Depthoffield|Depth of field|Profundidade de campo|Profundidad de campo|Profondità di campo|Profondeur de champ|Tiefenschärfe|景深|Глубина резкости
-Vignette|Vignette|Vinheta|Viñeta|Vignettatura|Vignettage|Vignettierung|暗角|Виньетка
-Darkscreenedges|Dark screen edges|Bordas escuras|Bordes oscuros|Bordi scuri|Bords sombres|Dunkle Ränder|暗边|Затемнение краёв
-Heathaze|Heat haze|Distorção pelo calor|Distorsión térmica|Distorsione da calore|Brume de chaleur|Hitzeflimmern|热浪扭曲|Марево
-Ready|Ready|Pronto|Listo|Pronto|Prêt|Bereit|就绪|Готово
-GameandRDNAfound|Game and RDNA found|Jogo e RDNA encontrados|Juego y RDNA detectados|Gioco e RDNA trovati|Jeu et RDNA détectés|Spiel und RDNA gefunden|已找到游戏和 RDNA|Игра и RDNA найдены
-GameorRDNAmissing|Game or RDNA missing|Jogo ou RDNA não encontrado|Falta el juego o RDNA|Gioco o RDNA mancante|Jeu ou RDNA introuvable|Spiel oder RDNA fehlt|未找到游戏或 RDNA|Игра или RDNA не найдены
-Nosessionthislaunch|No session this launch|Nenhuma sessão nesta execução|Sin sesiones en este inicio|Nessuna sessione|Aucune session|Noch keine Sitzung|本次尚未运行游戏|Сеансов пока нет
-Lastsession|Last session|Última sessão|Última sesión|Ultima sessione|Dernière session|Letzte Sitzung|上次会话|Последний сеанс
-Unavailable|Unavailable|Indisponível|No disponible|Non disponibile|Indisponible|Nicht verfügbar|不可用|Недоступно
-Versionunavailable|Version unavailable|Versão indisponível|Versión no disponible|Versione non disponibile|Version indisponible|Version unbekannt|版本不可用|Версия недоступна
-SDL3FSRloaderandD3D12corefound|SDL3, FSR loader and D3D12 core found|SDL3, carregador FSR e núcleo D3D12 encontrados|SDL3, cargador FSR y núcleo D3D12 detectados|SDL3, loader FSR e core D3D12 trovati|SDL3, chargeur FSR et noyau D3D12 détectés|SDL3, FSR-Loader und D3D12-Kern gefunden|已找到 SDL3、FSR 加载器和 D3D12 核心|Найдены SDL3, загрузчик FSR и ядро D3D12
-MiBcached|MiB cached|MiB em cache|MiB en caché|MiB in cache|Mio en cache|MiB im Cache|MiB 缓存|МиБ в кэше
-GiBfree|GiB free|GiB livres|GiB libres|GiB liberi|Gio libres|GiB frei|GiB 可用|ГиБ свободно
-Cachedirectorynotfound|Cache directory not found|Pasta de cache não encontrada|No se encontró la caché|Cache non trovata|Cache introuvable|Cache nicht gefunden|未找到缓存目录|Папка кэша не найдена
-Renderscale|Render scale|Escala de renderização|Escala de renderizado|Scala di rendering|Échelle de rendu|Renderskalierung|渲染比例|Масштаб рендеринга
-Settingssavedforthenextlaunch|Settings saved for the next launch.|Ajustes salvos para a próxima execução.|Ajustes guardados para el próximo inicio.|Impostazioni salvate per il prossimo avvio.|Réglages enregistrés pour le prochain lancement.|Einstellungen für nächsten Start gespeichert.|设置已保存，下次启动时生效。|Настройки сохранены для следующего запуска.
-Gamesettingsloaded|Game settings loaded.|Configurações do jogo carregadas.|Ajustes del juego cargados.|Impostazioni caricate.|Réglages du jeu chargés.|Spieleinstellungen geladen.|已加载游戏设置。|Настройки игры загружены.
-LoadtheinstalledRDNAsettingstoeditg|Load the installed RDNA settings to edit game effects.|Carregue os ajustes do RDNA para editar os efeitos.|Carga los ajustes de RDNA para editar efectos.|Carica RDNA per modificare gli effetti.|Chargez les réglages RDNA pour modifier les effets.|RDNA-Einstellungen laden, um Effekte zu ändern.|加载 RDNA 设置以编辑特效。|Загрузите настройки RDNA для изменения эффектов.
-Nochangestoapply|No changes to apply.|Nenhuma alteração para aplicar.|Sin cambios.|Nessuna modifica.|Aucune modification.|Keine Änderungen.|没有更改。|Нет изменений.
-Nopreparationsrecorded|No preparations recorded.|Nenhuma preparação registrada.|Sin preparaciones registradas.|Nessuna preparazione.|Aucune préparation.|Keine Vorbereitung erfasst.|暂无预编译记录。|Нет записей о подготовке.
-Nopipelinecountreported|No pipeline count reported|Contagem de pipelines indisponível|Sin recuento de pipelines|Conteggio pipeline non disponibile|Nombre de pipelines inconnu|Pipeline-Anzahl unbekannt|暂无管线计数|Нет данных о конвейерах
-ChoosetrustedfoldersSavingchangeson|Choose trusted folders. Saving changes only the launcher configuration.|Escolha pastas confiáveis. Salvar altera apenas a configuração do launcher.|Usa carpetas de confianza. Solo cambia la configuración del lanzador.|Scegli cartelle affidabili. Cambia solo la configurazione del launcher.|Choisissez des dossiers fiables. Seule la configuration du lanceur change.|Nur vertrauenswürdige Ordner wählen. Nur der Launcher wird konfiguriert.|请选择可信目录。保存只更改启动器配置。|Выберите надёжные папки. Меняются только настройки лаунчера.
-Saveordiscardfolderchangesbeforesta|Save or discard folder changes before starting the game or preparation.|Salve ou descarte as mudanças de pasta antes de jogar ou preparar.|Guarda o descarta los cambios antes de jugar o preparar.|Salva o annulla i percorsi prima di giocare o preparare.|Enregistrez ou annulez les chemins avant le lancement.|Vor dem Start Pfade speichern oder verwerfen.|启动前请保存或放弃目录更改。|Сохраните или отмените изменение путей до запуска.
-Game|Game|Jogo|Juego|Gioco|Jeu|Spiel|游戏|Игра
-Engine|Engine|Motor|Motor|Motore|Moteur|Engine|引擎|Движок
-Logs|Logs|Registros|Registros|Log|Journaux|Protokolle|日志|Журналы
-Temp|Temp|Temporários|Temporales|Temporanei|Temporaires|Temporär|临时文件|Временные
-Cache|Cache|Cache|Caché|Cache|Cache|Cache|缓存|Кэш
-Nosavefilesfound|No save files found.|Nenhum save encontrado.|No hay partidas guardadas.|Nessun salvataggio.|Aucune sauvegarde.|Keine Spielstände gefunden.|未找到存档。|Сохранений нет.
-Nobackupsforthisinstallation|No backups for this installation.|Nenhum backup desta instalação.|No hay copias de esta instalación.|Nessuna copia per questa installazione.|Aucune copie pour cette installation.|Keine Sicherungen für diese Installation.|该安装没有备份。|Нет копий этой установки.
-Savescancomplete|Save scan complete|Busca de saves concluída|Búsqueda completada|Ricerca completata|Recherche terminée|Suche abgeschlossen|存档扫描完成|Поиск завершён
-files|files|arquivos|archivos|file|fichiers|Dateien|个文件|файлов
-Lastmodified|Last modified|Última alteração|Última modificación|Ultima modifica|Dernière modification|Zuletzt geändert|上次修改|Изменено
-LauncherCurrentsession|Launcher   •   Current session|Launcher   •   Sessão atual|Lanzador   •   Sesión actual|Launcher   •   Sessione attuale|Lanceur   •   Session actuelle|Launcher   •   Aktuelle Sitzung|启动器   •   当前会话|Лаунчер   •   Текущий сеанс
-Language|Language|Idioma|Idioma|Lingua|Langue|Sprache|语言|Язык
-Restoresaves|Restore saves|Restaurar saves|Restaurar partidas|Ripristina salvataggi|Restaurer les sauvegardes|Spielstände wiederherstellen|恢复存档|Восстановление
-ThisreplacestheactivesavesExistingf|This replaces the active saves. Existing files will be backed up and verified first.|Isso substitui os saves ativos. Os arquivos existentes serão copiados e verificados antes.|Reemplazará las partidas activas. Primero se copiarán y verificarán los archivos actuales.|I salvataggi attivi verranno sostituiti dopo una copia verificata.|Les sauvegardes actives seront remplacées après une copie vérifiée.|Aktive Spielstände werden nach einer geprüften Sicherung ersetzt.|将先备份并验证现有文件，再替换当前存档。|Активные сохранения будут заменены после создания проверенной копии.
-AbakcopywillbekeptbesidetheINIUntes|A .bak copy will be kept beside the INI. Untested options may have no effect.|Uma cópia .bak ficará ao lado do INI. Opções não testadas podem não ter efeito.|Se guardará una copia .bak junto al INI. Las opciones sin probar podrían no funcionar.|Copia .bak accanto al file INI. Le opzioni non testate potrebbero non funzionare.|Copie .bak à côté du fichier INI. Les options non testées peuvent être sans effet.|Eine .bak-Kopie bleibt neben der INI. Ungetestete Optionen können wirkungslos sein.|将在 INI 旁保留 .bak 副本。未测试选项可能无效。|Рядом с INI останется копия .bak. Непроверенные параметры могут не работать.
-StoppingpreparationmayforceRDNAtoex|Stopping preparation may force RDNA to exit and leave an incomplete cache. Continue?|Interromper pode forçar o encerramento do RDNA e deixar o cache incompleto. Continuar?|Detener puede forzar el cierre de RDNA y dejar la caché incompleta. ¿Continuar?|L’arresto può forzare la chiusura di RDNA lasciando la cache incompleta. Continuare?|L’arrêt peut forcer la fermeture de RDNA et laisser le cache incomplet. Continuer ?|Abbrechen kann RDNA beenden und den Cache unvollständig lassen. Fortfahren?|停止可能强制关闭 RDNA 并导致缓存不完整。继续吗？|Остановка может принудительно закрыть RDNA и оставить кэш неполным. Продолжить?
-Runninggame|Running game…|Jogo em execução…|Juego en ejecución…|Gioco in corso…|Jeu en cours…|Spiel läuft…|游戏运行中…|Игра запущена…
-Gameclosed|Game closed|Jogo encerrado|Juego cerrado|Gioco chiuso|Jeu fermé|Spiel beendet|游戏已关闭|Игра закрыта
-Preparingshadersandpipelines|Preparing shaders and pipelines…|Preparando shaders e pipelines…|Preparando sombreadores…|Preparazione shader…|Préparation des shaders…|Shader werden vorbereitet…|正在预编译…|Подготовка шейдеров…
-Offlinepreparationcompleted|Offline preparation completed|Preparação concluída|Preparación completada|Preparazione completata|Préparation terminée|Vorbereitung abgeschlossen|预编译完成|Подготовка завершена
-Waitingforpipelinecounts|Waiting for pipeline counts|Aguardando contagem|Esperando recuento|In attesa del conteggio|En attente du décompte|Warte auf Anzahl|正在等待计数|Ожидание данных
-Latestrunsacrossallinstallations|Latest runs across all installations|Últimas preparações de todas as instalações|Últimas ejecuciones|Ultime esecuzioni|Dernières exécutions|Letzte Läufe|近期记录|Последние запуски
-Installationfolderssaved|Installation folders saved.|Pastas salvas.|Carpetas guardadas.|Cartelle salvate.|Dossiers enregistrés.|Ordner gespeichert.|安装目录已保存。|Папки сохранены.
-Checkinginstallation|Checking installation…|Verificando instalação…|Verificando instalación…|Verifica installazione…|Vérification de l’installation…|Installation wird geprüft…|正在检查安装…|Проверка установки…
-Checkingstorage|Checking storage…|Verificando espaço…|Verificando espacio…|Verifica spazio…|Vérification du stockage…|Speicher wird geprüft…|正在检查存储…|Проверка диска…
-AppliedPrevioussettingssavedas|Applied. Previous settings saved as|Aplicado. Cópia anterior salva como|Aplicado. Copia guardada como|Applicato. Copia salvata come|Appliqué. Copie enregistrée sous|Übernommen. Sicherung gespeichert als|已应用，备份文件为|Применено. Копия сохранена как
-Scanningsaves|Scanning saves…|Procurando saves…|Buscando partidas…|Ricerca salvataggi…|Recherche des sauvegardes…|Suche nach Spielständen…|扫描存档…|Поиск сохранений…
-Copyingandverifyingsaves|Copying and verifying saves…|Copiando e verificando saves…|Copiando y verificando…|Copia e verifica…|Copie et vérification…|Kopieren und prüfen…|复制并验证存档…|Копирование и проверка…
-Backupverified|Backup verified|Backup verificado|Copia verificada|Backup verificato|Copie vérifiée|Sicherung geprüft|备份已验证|Копия проверена
-SHA256verified|SHA-256 verified|SHA-256 verificado|SHA-256 verificado|SHA-256 verificato|SHA-256 vérifié|SHA-256 geprüft|SHA-256 已验证|SHA-256 проверен
-VerifiedZIPexported|Verified ZIP exported.|ZIP verificado e exportado.|ZIP verificado y exportado.|ZIP verificato ed esportato.|ZIP vérifié et exporté.|ZIP geprüft und exportiert.|ZIP 已验证并导出。|ZIP проверен и экспортирован.
-Restored|Restored|Restaurado|Restaurado|Ripristinato|Restauré|Wiederhergestellt|已恢复|Восстановлено
-ReportexportedReviewbeforesharing|Report exported. Review before sharing.|Relatório exportado. Revise antes de compartilhar.|Informe exportado. Revisa antes de compartir.|Rapporto esportato. Controlla prima di condividere.|Rapport exporté. Vérifiez avant partage.|Bericht exportiert. Vor dem Teilen prüfen.|已导出报告。分享前请检查。|Отчёт экспортирован. Проверьте перед отправкой.
-Recentexcerptonly|Recent excerpt only|Trecho recente|Extracto reciente|Estratto recente|Extrait récent|Letzter Abschnitt|最近部分|Последние строки
-Waitforthesaveoperationtofinish|Wait for the save operation to finish.|Aguarde a operação de saves terminar.|Espera a que termine la operación.|Attendi la fine dell’operazione.|Attendez la fin de l’opération.|Bitte Vorgang abwarten.|请等待存档操作完成。|Дождитесь завершения операции.
-Waitforthegametoexitorcancelprepara|Wait for the game to exit or cancel preparation in Cache & Warm.|Aguarde o jogo encerrar ou cancele em Cache e preparação.|Espera al cierre o cancela la preparación.|Attendi la chiusura o annulla la preparazione.|Attendez la fermeture ou annulez la préparation.|Auf Spielende warten oder Vorbereitung abbrechen.|请等待游戏退出或取消预编译。|Дождитесь выхода из игры или отмените подготовку.
-Completed|Completed|Concluído|Completado|Completato|Terminé|Abgeschlossen|已完成|Завершено
-Cancelled|Cancelled|Cancelado|Cancelado|Annullato|Annulé|Abgebrochen|已取消|Отменено
-Failed|Failed|Falhou|Fallido|Fallito|Échec|Fehlgeschlagen|失败|Ошибка
-0of1lines|{0} of {1} lines|{0} de {1} linhas|{0} de {1} líneas|{0} di {1} righe|{0} sur {1} lignes|{0} von {1} Zeilen|{0} / {1} 行|{0} из {1} строк
-Updates|Updates|Atualizações|Actualizaciones|Aggiornamenti|Mises à jour|Updates|更新|Обновления
-Cachecompatibilityunknown|Cache compatibility unknown|Compatibilidade do cache desconhecida|Compatibilidad de caché desconocida|Compatibilità cache sconosciuta|Compatibilité du cache inconnue|Cache-Kompatibilität unbekannt|缓存兼容性未知|Совместимость кэша неизвестна
-Checkstableversion|Check stable version|Consultar versão estável|Consultar versión estable|Verifica versione stabile|Vérifier la version stable|Stabile Version prüfen|检查稳定版本|Проверить стабильную версию
-Recovery|Recovery|Recuperação|Recuperación|Ripristino|Récupération|Wiederherstellung|恢复|Восстановление
-Recoverupdate|Recover update|Recuperar atualização|Recuperar actualización|Recupera aggiornamento|Récupérer la mise à jour|Update wiederherstellen|恢复更新|Восстановить обновление
-Rollback|Roll back|Voltar à versão anterior|Volver a la versión anterior|Torna alla versione precedente|Revenir à la version précédente|Zurück zur vorigen Version|回退版本|Откатить версию
-Recoveryrequired|Recovery required|Recuperação necessária|Recuperación necesaria|Ripristino necessario|Récupération requise|Wiederherstellung nötig|需要恢复|Требуется восстановление
-Nopendingupdate|No pending update|Nenhuma atualização pendente|Sin actualización pendiente|Nessun aggiornamento in sospeso|Aucune mise à jour en attente|Kein Update ausstehend|没有待处理的更新|Нет ожидающих обновлений
-Checkingreleases|Checking releases…|Consultando versões…|Consultando versiones…|Verifica versioni…|Recherche des versions…|Suche nach Versionen…|检查版本…|Проверка версий…
-Recoverycomplete|Recovery complete|Recuperação concluída|Recuperación completa|Ripristino completato|Récupération terminée|Wiederherstellung abgeschlossen|恢复完成|Восстановление завершено
-Previewonly|Inspection only. Installation disabled.|Somente inspeção. Instalação desativada.|Solo inspección. Instalación desactivada.|Solo controllo. Installazione disattivata.|Vérification uniquement. Installation désactivée.|Nur Prüfung. Installation deaktiviert.|仅限检查，已禁用安装。|Только проверка. Установка отключена.
-ChecklocalZIP|Check local ZIP|Verificar ZIP local|Verificar ZIP local|Verifica ZIP locale|Vérifier le ZIP local|Lokale ZIP prüfen|检查本地 ZIP|Проверить локальный ZIP
-VerifyingZIP|Verifying ZIP…|Verificando ZIP…|Verificando ZIP…|Verifica ZIP…|Vérification ZIP…|ZIP wird geprüft…|正在验证 ZIP…|Проверка ZIP…
-ZIPmatchesUnsupportedlayout|ZIP matches. Unsupported layout.|O hash confere. Estrutura do ZIP não suportada.|Hash correcto. Estructura no compatible.|Hash corretto. Struttura non supportata.|Empreinte correcte. Structure non prise en charge.|Hash stimmt. Struktur nicht unterstützt.|哈希匹配，结构不受支持。|Хеш совпадает. Структура не поддерживается.
-ZIPandx64imagesmatchDependenciesunv|ZIP and x64 images match. Dependencies unverified.|Hash e formato x64 conferem. Dependências não verificadas.|Hash y formato x64 correctos. Dependencias sin verificar.|Hash e formato x64 corretti. Dipendenze non verificate.|Empreinte et format x64 corrects. Dépendances non vérifiées.|Hash und x64-Format korrekt. Abhängigkeiten ungeprüft.|哈希和 x64 格式正确。依赖项未验证。|Хеш и формат x64 верны. Зависимости не проверены.
-PackagecheckspassedNothinginstalled|Package checks passed. Nothing installed.|Pacote verificado. Nada foi instalado.|Paquete verificado. No se instaló nada.|Pacchetto verificato. Nessuna installazione.|Paquet vérifié. Aucune installation.|Paket geprüft. Nichts installiert.|包已验证。未安装。|Пакет проверен. Ничего не установлено.
-Verificationfailed|Verification failed.|Falha na verificação. Consulte Diagnóstico.|Error de verificación. Consulta Diagnóstico.|Verifica fallita. Vedi Diagnostica.|Échec de vérification. Voir Diagnostic.|Prüfung fehlgeschlagen. Siehe Diagnose.|验证失败，请查看诊断。|Ошибка проверки. См. диагностику.
-Releasehistory|Release history|Histórico de versões|Historial de versiones|Cronologia versioni|Historique des versions|Versionsverlauf|版本历史|История версий
-Selectedversion|Selected version|Versão selecionada|Versión seleccionada|Versione selezionata|Version sélectionnée|Gewählte Version|所选版本|Выбранная версия
-Installedversion|Installed version|Versão instalada|Versión instalada|Versione installata|Version installée|Installierte Version|已安装版本|Установленная версия
-Manualreference|Manual reference|Referência manual|Referencia manual|Riferimento manuale|Référence manuelle|Manuelle Referenz|手动参考版本|Заданная версия
-Optionalreference|Optional reference, e.g. 1.4.1|Referência opcional, ex. 1.4.1|Referencia opcional, ej. 1.4.1|Riferimento facoltativo, es. 1.4.1|Référence facultative, ex. 1.4.1|Optionale Referenz, z. B. 1.4.1|可选参考版本，例如 1.4.1|Версия для сравнения, например 1.4.1
-Intermediateversions|Intermediate versions|Versões intermediárias disponíveis|Versiones intermedias disponibles|Versioni intermedie disponibili|Versions intermédiaires disponibles|Verfügbare Zwischenversionen|可用中间版本|Доступные промежуточные версии
-Invalidversion|Invalid version|Versão inválida|Versión no válida|Versione non valida|Version invalide|Ungültige Version|版本无效|Неверная версия
-Enterareferenceversion|Enter a reference version|Informe uma versão para comparar|Introduce la versión de referencia|Inserisci versione di riferimento|Saisissez une version de référence|Referenzversion eingeben|输入参考版本|Введите версию для сравнения
-Newerthanreference|Newer than reference|A versão selecionada é mais recente|Selección más reciente|Selezione più recente|Sélection plus récente|Auswahl ist neuer|所选版本较新|Выбранная версия новее
-Olderthanreference|Older than reference|A versão selecionada é mais antiga|Selección anterior|Selezione precedente|Sélection plus ancienne|Auswahl ist älter|所选版本较旧|Выбранная версия старее
-Sameversion|Same version|Mesma versão|Misma versión|Stessa versione|Même version|Gleiche Version|版本相同|Та же версия
-NotesonlyZIPunavailable|Notes only. ZIP unavailable.|Apenas notas. ZIP sem verificação disponível.|Solo notas. ZIP no verificable.|Solo note. ZIP non verificabile.|Notes seules. ZIP non vérifiable.|Nur Hinweise. ZIP nicht prüfbar.|仅有说明。无法验证 ZIP。|Только описание. Проверка ZIP недоступна.
-Nostablereleases|No stable releases|Nenhuma versão estável encontrada|Sin versiones estables|Nessuna versione stabile|Aucune version stable|Keine stabile Version|未找到稳定版本|Нет стабильных версий
+WORKSPACE|WORKSPACE|ESPAÇO DE TRABALHO|ESPACIO DE TRABAJO
+Overview|Overview|Visão geral|Resumen
+Graphics|Graphics|Gráficos|Gráficos
+CacheWarm|Cache & Warm|Cache e preparação|Caché y preparación
+Paths|Paths|Pastas|Carpetas
+Saves|Saves|Jogos salvos|Partidas guardadas
+Diagnostics|Diagnostics|Diagnóstico|Diagnóstico
+PlayGame|▶    Play Game|▶    Jogar|▶    Jugar
+Gamegraphics|Game graphics|Gráficos do jogo|Gráficos del juego
+RESOLUTION|RESOLUTION|RESOLUÇÃO|RESOLUCIÓN
+FPSLIMIT|FPS LIMIT|LIMITE DE FPS|LÍMITE DE FPS
+FSRPROFILE|FSR PROFILE|PERFIL FSR|PERFIL FSR
+Refresh|Refresh|Atualizar|Actualizar
+Installation|Installation|Instalação|Instalación
+Hardware|Hardware|Hardware|Hardware
+InstalledRAManddriverreportedvideom|Installed RAM and driver-reported video memory. Refresh checks all devices again.|RAM instalada e memória de vídeo informada pelo driver.|RAM instalada y memoria de vídeo indicada por el controlador.
+PlaysavesdisplaysettingsApplygameef|Play saves display settings. Apply game effects separately in Graphics.|Jogar salva os ajustes de tela. Aplique os efeitos em Gráficos.|Jugar guarda la pantalla. Aplica los efectos en Gráficos.
+Shadowslightingeffects|Shadows, lighting & effects|Sombras, iluminação e efeitos|Sombras, iluminación y efectos
+DISPLAYFSR|DISPLAY   /   FSR|TELA   /   FSR|PANTALLA   /   FSR
+Changestakeeffectonthenextlaunch|Changes take effect on the next launch.|As alterações valem na próxima inicialização.|Los cambios se aplicarán al iniciar de nuevo.
+Outputresolution|Output resolution|Resolução de saída|Resolución de salida
+FrameratelimitFPS|Frame rate limit  ·  FPS|Limite de quadros  ·  FPS|Límite de fotogramas  ·  FPS
+FSRrenderscale|FSR render scale|Escala de renderização FSR|Escala de renderizado FSR
+Framegeneration|Frame generation|Geração de quadros|Generación de fotogramas
+Validatedprofile4K60FPSQualityframe|Validated profile: 4K, 60 FPS, Quality, frame generation off. Other scales and frame generation are experimental.|Perfil validado em 4K, 60 FPS, Qualidade e geração de quadros desligada. Outras escalas e geração de quadros são experimentais.|Perfil probado en 4K, 60 FPS, Calidad, sin generación. Otras escalas y la generación son experimentales.
+Savedisplay|Save display|Salvar ajustes de tela|Guardar ajustes de pantalla
+Resetdisplay|Reset display|Restaurar ajustes de tela|Restablecer ajustes de pantalla
+GAMEGRAPHICSRDNA|GAME GRAPHICS   /   RDNA|GRÁFICOS DO JOGO   /   RDNA|GRÁFICOS DEL JUEGO   /   RDNA
+DefaultkeepsthegamesownsettingUntes|Automatic (game) lets the game choose. Untested options may have no visible effect. Some effects require a restart and shader translation.|Em modo automático, o jogo define o valor. Opções não testadas podem não ter efeito. Alguns efeitos exigem reinício e tradução de shaders.|Automático del juego deja que el juego elija el valor. Las opciones sin probar podrían no funcionar. Algunos efectos requieren reiniciar y traducir sombreadores.
+Loaddiscardedits|Load / discard edits|Carregar / descartar edições|Cargar / descartar cambios
+Gamedefaults|Game defaults|Padrões do jogo|Valores del juego
+Applytogame|Apply to game|Aplicar ao jogo|Aplicar al juego
+PIPELINECACHE|PIPELINE CACHE|CACHE DE PIPELINES|CACHÉ DE PIPELINES
+Compilationjobs|Compilation jobs|Tarefas de compilação|Tareas de compilación
+Somepipelinesmaystillcompileduringg|Some pipelines may still compile during gameplay.|Alguns pipelines ainda podem ser compilados durante o jogo.|Algunos pipelines aún pueden compilarse durante el juego.
+Prepareoffline|Prepare offline|Preparar offline|Preparar sin conexión
+Cancel|Cancel|Cancelar|Cancelar
+PREPARATION|PREPARATION|PREPARAÇÃO|PREPARACIÓN
+Recentoutputstdoutstderr|Recent output   /   stdout + stderr|Saída recente   /   stdout + stderr|Salida reciente   /   stdout + stderr
+PREPARATIONHISTORY|PREPARATION HISTORY|HISTÓRICO DE PREPARAÇÕES|HISTORIAL DE PREPARACIÓN
+Exportlog|Export log|Exportar log|Exportar registro
+INSTALLATIONFOLDERS|INSTALLATION FOLDERS|PASTAS DE INSTALAÇÃO|CARPETAS DE INSTALACIÓN
+Gamefolder|Game folder   ·   game_scarlett_master.exe|Pasta do jogo   ·   game_scarlett_master.exe|Carpeta del juego   ·   game_scarlett_master.exe
+RDNAroot|RDNA root   ·   bin\vodka.exe|Raiz do RDNA   ·   bin\vodka.exe|Raíz de RDNA   ·   bin\vodka.exe
+Browse|Browse|Procurar|Examinar
+Savepaths|Save paths|Salvar pastas|Guardar rutas
+Discardchanges|Discard changes|Descartar alterações|Descartar cambios
+ACTIVEFOLDERS|ACTIVE FOLDERS|PASTAS ATIVAS|CARPETAS ACTIVAS
+Open|Open|Abrir|Abrir
+ACTIVESAVES7952987A|ACTIVE SAVES   /   7952987A|SAVES ATIVOS   /   7952987A|PARTIDAS ACTIVAS   /   7952987A
+Backupnameoptional|Backup name (optional)|Nome do backup (opcional)|Nombre de la copia (opcional)
+Createbackup|Create backup|Criar backup|Crear copia
+ImportZIP|Import ZIP|Importar ZIP|Importar ZIP
+BACKUPHISTORY|BACKUP HISTORY|HISTÓRICO DE BACKUPS|HISTORIAL DE COPIAS
+ImportaddsaverifiedVictorybackupOnl|Import adds a verified Victory backup. Only Restore changes active saves.|Importar adiciona um backup verificado. Só Restaurar altera os saves ativos.|Importar añade una copia verificada. Solo Restaurar cambia las partidas activas.
+InterruptedrestoredetectedTheactive|Interrupted restore detected. The active folder is missing. Recover the last verified save before playing.|Restauração interrompida. A pasta ativa está ausente. Recupere o último save verificado antes de jogar.|Restauración interrumpida. Falta la carpeta activa. Recupera la última copia verificada antes de jugar.
+Recoverprevioussaves|Recover previous saves|Recuperar saves anteriores|Recuperar partidas anteriores
+Restore|Restore|Restaurar|Restaurar
+ExportZIP|Export ZIP|Exportar ZIP|Exportar ZIP
+Verify|Verify|Verificar|Verificar
+LOGSOURCES|LOG SOURCES|FONTES DE LOG|FUENTES DE REGISTRO
+SEARCHOUTPUT|SEARCH OUTPUT|PESQUISAR NA SAÍDA|BUSCAR EN LA SALIDA
+Reportincludeshardwareinstallations|Report includes hardware, installation status and visible lines. Windows paths are masked. Review before sharing.|O relatório inclui hardware, instalação e linhas visíveis. Caminhos do Windows são ocultados. Revise antes de compartilhar.|Incluye hardware, instalación y líneas visibles. Se ocultan rutas de Windows. Revisa antes de compartir.
+Exportreport|Export report|Exportar relatório|Exportar informe
+All|All|Todos|Todos
+Warning|Warning|Aviso|Advertencia
+Error|Error|Erro|Error
+Info|Info|Informação|Información
+Debug|Debug|Depuração|Depuración
+Other|Other|Outros|Otros
+Native|Native|Nativo|Nativo
+Quality|Quality|Qualidade|Calidad
+Balanced|Balanced|Equilibrado|Equilibrado
+Performance|Performance|Desempenho|Rendimiento
+Custom|Custom|Personalizado|Personalizado
+default|default|Automático do jogo|Automático del juego
+low|low|Baixo|Bajo
+medium|medium|Médio|Medio
+high|high|Alto|Alto
+ultra|ultra|Ultra|Ultra
+off|off|Desligado|Desactivado
+on|on|Ligado|Activado
+Lightingshadowsuntested|Lighting & shadows  ·  untested|Iluminação e sombras · não testado|Iluminación y sombras · sin probar
+Materialseffectsuntested|Materials & effects  ·  untested|Materiais e efeitos · não testado|Materiales y efectos · sin probar
+Postprocessing|Post-processing|Pós-processamento|Posprocesado
+Sunshadows|Sun shadows|Sombras do sol|Sombras solares
+Locallightshadows|Local light shadows|Sombras de luzes locais|Sombras de luces locales
+Softshadows|Soft shadows|Sombras suaves|Sombras suaves
+Grassshadows|Grass shadows|Sombras da grama|Sombras de hierba
+Longshadows|Long shadows|Sombras longas|Sombras largas
+Lighting|Lighting|Iluminação|Iluminación
+Globalillumination|Global illumination|Iluminação global|Iluminación global
+Volumetriclighting|Volumetric lighting|Iluminação volumétrica|Iluminación volumétrica
+Reflections|Reflections|Reflexos|Reflejos
+Mirrors|Mirrors|Espelhos|Espejos
+Particles|Particles|Partículas|Partículas
+Textures|Textures|Texturas|Texturas
+Fogandlightshafts|Fog and light shafts|Neblina e raios de luz|Niebla y rayos de luz
+Water|Water|Água|Agua
+Motionblur|Motion blur|Desfoque de movimento|Desenfoque de movimiento
+Depthoffield|Depth of field|Profundidade de campo|Profundidad de campo
+Vignette|Vignette|Vinheta|Viñeta
+Darkscreenedges|Dark screen edges|Bordas escuras|Bordes oscuros
+Heathaze|Heat haze|Distorção pelo calor|Distorsión térmica
+Ready|Ready|Pronto|Listo
+GameandRDNAfound|Game and RDNA found|Jogo e RDNA encontrados|Juego y RDNA detectados
+GameorRDNAmissing|Game or RDNA missing|Jogo ou RDNA não encontrado|Falta el juego o RDNA
+Nosessionthislaunch|No session this launch|Nenhuma sessão nesta execução|Sin sesiones en este inicio
+Lastsession|Last session|Última sessão|Última sesión
+Unavailable|Unavailable|Indisponível|No disponible
+Versionunavailable|Version unavailable|Versão indisponível|Versión no disponible
+SDL3FSRloaderandD3D12corefound|SDL3, FSR loader and D3D12 core found|SDL3, carregador FSR e núcleo D3D12 encontrados|SDL3, cargador FSR y núcleo D3D12 detectados
+MiBcached|MiB cached|MiB em cache|MiB en caché
+GiBfree|GiB free|GiB livres|GiB libres
+Cachedirectorynotfound|Cache directory not found|Pasta de cache não encontrada|No se encontró la caché
+Renderscale|Render scale|Escala de renderização|Escala de renderizado
+Settingssavedforthenextlaunch|Settings saved for the next launch.|Ajustes salvos para a próxima execução.|Ajustes guardados para el próximo inicio.
+Gamesettingsloaded|Game settings loaded.|Configurações do jogo carregadas.|Ajustes del juego cargados.
+LoadtheinstalledRDNAsettingstoeditg|Load the installed RDNA settings to edit game effects.|Carregue os ajustes do RDNA para editar os efeitos.|Carga los ajustes de RDNA para editar efectos.
+Nochangestoapply|No changes to apply.|Nenhuma alteração para aplicar.|Sin cambios.
+Nopreparationsrecorded|No preparations recorded.|Nenhuma preparação registrada.|Sin preparaciones registradas.
+Nopipelinecountreported|No pipeline count reported|Contagem de pipelines indisponível|Sin recuento de pipelines
+ChoosetrustedfoldersSavingchangeson|Choose trusted folders. Saving changes only the launcher configuration.|Escolha pastas confiáveis. Salvar altera apenas a configuração do launcher.|Usa carpetas de confianza. Solo cambia la configuración del lanzador.
+Saveordiscardfolderchangesbeforesta|Save or discard folder changes before starting the game or preparation.|Salve ou descarte as mudanças de pasta antes de jogar ou preparar.|Guarda o descarta los cambios antes de jugar o preparar.
+Game|Game|Jogo|Juego
+Engine|Engine|Motor|Motor
+Logs|Logs|Registros|Registros
+Temp|Temp|Temporários|Temporales
+Cache|Cache|Cache|Caché
+Nosavefilesfound|No save files found.|Nenhum save encontrado.|No hay partidas guardadas.
+Nobackupsforthisinstallation|No backups for this installation.|Nenhum backup desta instalação.|No hay copias de esta instalación.
+Savescancomplete|Save scan complete|Busca de saves concluída|Búsqueda completada
+files|files|arquivos|archivos
+Lastmodified|Last modified|Última alteração|Última modificación
+LauncherCurrentsession|Launcher   •   Current session|Launcher   •   Sessão atual|Lanzador   •   Sesión actual
+Language|Language|Idioma|Idioma
+Restoresaves|Restore saves|Restaurar saves|Restaurar partidas
+ThisreplacestheactivesavesExistingf|This replaces the active saves. Existing files will be backed up and verified first.|Isso substitui os saves ativos. Os arquivos existentes serão copiados e verificados antes.|Reemplazará las partidas activas. Primero se copiarán y verificarán los archivos actuales.
+AbakcopywillbekeptbesidetheINIUntes|A .bak copy will be kept beside the INI. Untested options may have no effect.|Uma cópia .bak ficará ao lado do INI. Opções não testadas podem não ter efeito.|Se guardará una copia .bak junto al INI. Las opciones sin probar podrían no funcionar.
+StoppingpreparationmayforceRDNAtoex|Stopping preparation may force RDNA to exit and leave an incomplete cache. Continue?|Interromper pode forçar o encerramento do RDNA e deixar o cache incompleto. Continuar?|Detener puede forzar el cierre de RDNA y dejar la caché incompleta. ¿Continuar?
+Runninggame|Running game…|Jogo em execução…|Juego en ejecución…
+Gameclosed|Game closed|Jogo encerrado|Juego cerrado
+Preparingshadersandpipelines|Preparing shaders and pipelines…|Preparando shaders e pipelines…|Preparando sombreadores…
+Offlinepreparationcompleted|Offline preparation completed|Preparação concluída|Preparación completada
+Waitingforpipelinecounts|Waiting for pipeline counts|Aguardando contagem|Esperando recuento
+Latestrunsacrossallinstallations|Latest runs across all installations|Últimas preparações de todas as instalações|Últimas ejecuciones
+Installationfolderssaved|Installation folders saved.|Pastas salvas.|Carpetas guardadas.
+Checkinginstallation|Checking installation…|Verificando instalação…|Verificando instalación…
+Checkingstorage|Checking storage…|Verificando espaço…|Verificando espacio…
+AppliedPrevioussettingssavedas|Applied. Previous settings saved as|Aplicado. Cópia anterior salva como|Aplicado. Copia guardada como
+Scanningsaves|Scanning saves…|Procurando saves…|Buscando partidas…
+Copyingandverifyingsaves|Copying and verifying saves…|Copiando e verificando saves…|Copiando y verificando…
+Backupverified|Backup verified|Backup verificado|Copia verificada
+SHA256verified|SHA-256 verified|SHA-256 verificado|SHA-256 verificado
+VerifiedZIPexported|Verified ZIP exported.|ZIP verificado e exportado.|ZIP verificado y exportado.
+Restored|Restored|Restaurado|Restaurado
+ReportexportedReviewbeforesharing|Report exported. Review before sharing.|Relatório exportado. Revise antes de compartilhar.|Informe exportado. Revisa antes de compartir.
+Recentexcerptonly|Recent excerpt only|Trecho recente|Extracto reciente
+Waitforthesaveoperationtofinish|Wait for the save operation to finish.|Aguarde a operação de saves terminar.|Espera a que termine la operación.
+Waitforthegametoexitorcancelprepara|Wait for the game to exit or cancel preparation in Cache & Warm.|Aguarde o jogo encerrar ou cancele em Cache e preparação.|Espera al cierre o cancela la preparación.
+Completed|Completed|Concluído|Completado
+Cancelled|Cancelled|Cancelado|Cancelado
+Failed|Failed|Falhou|Fallido
+0of1lines|{0} of {1} lines|{0} de {1} linhas|{0} de {1} líneas
+Updates|Updates|Atualizações|Actualizaciones
+Cachecompatibilityunknown|Cache compatibility unknown|Compatibilidade do cache desconhecida|Compatibilidad de caché desconocida
+Checkstableversion|Check stable version|Consultar versão estável|Consultar versión estable
+Recovery|Recovery|Recuperação|Recuperación
+Recoverupdate|Recover update|Recuperar atualização|Recuperar actualización
+Rollback|Roll back|Voltar à versão anterior|Volver a la versión anterior
+Recoveryrequired|Recovery required|Recuperação necessária|Recuperación necesaria
+Nopendingupdate|No pending update|Nenhuma atualização pendente|Sin actualización pendiente
+Checkingreleases|Checking releases…|Consultando versões…|Consultando versiones…
+Recoverycomplete|Recovery complete|Recuperação concluída|Recuperación completa
+Previewonly|Inspection only. Installation disabled.|Somente inspeção. Instalação desativada.|Solo inspección. Instalación desactivada.
+ChecklocalZIP|Check local ZIP|Verificar ZIP local|Verificar ZIP local
+VerifyingZIP|Verifying ZIP…|Verificando ZIP…|Verificando ZIP…
+ZIPmatchesUnsupportedlayout|ZIP matches. Unsupported layout.|O hash confere. Estrutura do ZIP não suportada.|Hash correcto. Estructura no compatible.
+ZIPandx64imagesmatchDependenciesunv|ZIP and x64 images match. Dependencies unverified.|Hash e formato x64 conferem. Dependências não verificadas.|Hash y formato x64 correctos. Dependencias sin verificar.
+PackagecheckspassedNothinginstalled|Package checks passed. Nothing installed.|Pacote verificado. Nada foi instalado.|Paquete verificado. No se instaló nada.
+Verificationfailed|Verification failed.|Falha na verificação. Consulte Diagnóstico.|Error de verificación. Consulta Diagnóstico.
+Releasehistory|Release history|Histórico de versões|Historial de versiones
+Selectedversion|Selected version|Versão selecionada|Versión seleccionada
+Installedversion|Installed version|Versão instalada|Versión instalada
+Manualreference|Manual reference|Referência manual|Referencia manual
+Optionalreference|Optional reference, e.g. 1.4.1|Referência opcional, ex. 1.4.1|Referencia opcional, ej. 1.4.1
+Intermediateversions|Intermediate versions|Versões intermediárias disponíveis|Versiones intermedias disponibles
+Invalidversion|Invalid version|Versão inválida|Versión no válida
+Enterareferenceversion|Enter a reference version|Informe uma versão para comparar|Introduce la versión de referencia
+Newerthanreference|Newer than reference|A versão selecionada é mais recente|Selección más reciente
+Olderthanreference|Older than reference|A versão selecionada é mais antiga|Selección anterior
+Sameversion|Same version|Mesma versão|Misma versión
+NotesonlyZIPunavailable|Notes only. ZIP unavailable.|Apenas notas. ZIP sem verificação disponível.|Solo notas. ZIP no verificable.
+Nostablereleases|No stable releases|Nenhuma versão estável encontrada|Sin versiones estables
+RetentionTarget|Backup target|Meta de cópias|Meta de copias
+ExcessBackups|Above target|Acima da meta|Sobre la meta
+NoAutoDelete|0 keeps all. No automatic deletion.|0 mantém todas. Nenhuma cópia é excluída automaticamente.|0 conserva todas. Sin borrado automático.
+DownloadCheck|Download and check ZIP|Baixar e verificar ZIP|Descargar y verificar ZIP
+DownloadPrompt|Download temporary ZIP for inspection only?|Baixar ZIP temporário apenas para inspeção?|¿Descargar ZIP temporal solo para inspección?
+DownloadProgress|Downloading and checking ZIP…|Baixando e verificando ZIP…|Descargando y verificando ZIP…
+RefreshSaves|Select Refresh to check for saves.|Clique em Atualizar para procurar jogos salvos.|Pulsa Actualizar para buscar partidas guardadas.
+CheckDigest|Checking SHA-256…|Verificando SHA-256…|Verificando SHA-256…
+ExportArchive|Exporting and verifying ZIP…|Exportando e verificando ZIP…|Exportando y verificando ZIP…
+RestoreProgress|Verifying and restoring saves…|Verificando e restaurando jogos salvos…|Verificando y restaurando partidas…
+StoppingWarm|Stopping preparation…|Interrompendo a preparação…|Deteniendo la preparación…
+WarmStopped|Preparation stopped. Cache may be incomplete.|Preparação interrompida. O cache pode estar incompleto.|Preparación interrumpida. La caché puede estar incompleta.
+WarmExit|Preparation exited with code {0}|Preparação encerrada com código {0}|Preparación finalizada con código {0}
+GameExit|Game exited with code {0}|Jogo encerrado com código {0}|Juego cerrado con código {0}
+UnreadableBackups|{0} unreadable backups skipped.|Backups ignorados por falha de leitura — {0}.|Copias ilegibles omitidas — {0}.
+ImportedFiles|Imported {0} files into backup history. Active saves unchanged.|Arquivos importados para o histórico de backups — {0}. Jogos salvos preservados.|Archivos importados al historial — {0}. Partidas sin cambios.
+SkippedRecords|Skipped {0} unreadable records.|Registros ignorados por falha de leitura — {0}.|Registros ilegibles omitidos — {0}.
+PortSource|Trusted Git source|Origem Git de confiança|Origen Git de confianza
+SourceHint|Enter an HTTPS URL or select a clone. Only the latest commit is used. Local edits are ignored.|Informe uma URL HTTPS ou selecione um clone. Só o último commit será usado. Edições locais ficam de fora.|Introduce una URL HTTPS o selecciona un clon. Solo se usa el último commit, sin cambios locales.
+ChooseClone|Choose local clone|Escolher clone local|Elegir clon local
+CheckSource|Check and save source|Verificar e salvar origem|Verificar y guardar origen
+UpdatePort|Update port|Atualizar port|Actualizar port
+BuildWarning|Building runs code from this source and may download dependencies. Trust this revision and replace the executable?|A compilação executa código desta origem e pode baixar dependências. Confia nesta revisão e deseja substituir o executável?|La compilación ejecuta código y puede descargar dependencias. ¿Confías en esta revisión y quieres reemplazar el ejecutable?
+SourceProgress|Checking Git revision…|Consultando revisão Git…|Consultando revisión Git…
+BuildProgress|Building and updating the port…|Compilando e atualizando o port…|Compilando y actualizando el port…
+SourceReady|Review this commit before building.|Confira o commit antes de compilar.|Revisa el commit antes de compilar.
+SourceDone|Port updated. Cache compatibility unknown.|Port atualizado. Compatibilidade do cache desconhecida.|Port actualizado. Compatibilidad de caché desconocida.
+SourceFailed|Source operation failed. Check recovery status.|Falha na operação Git ou na atualização. Confira o estado da recuperação.|Error al actualizar. Comprueba la recuperación.
+DepReview|Dependency check blocked the update. Use a reviewed revision or request a manifest review.|A verificação de dependências bloqueou a atualização. Use uma revisão aprovada ou solicite a análise do manifesto.|Dependencias no verificadas. Usa una revisión aprobada o solicita revisar el manifiesto.
+FoundDigest|Detected SHA-256|SHA-256 encontrado|SHA-256 detectado
+KnownDigest|Accepted SHA-256|SHA-256 aceitos|SHA-256 aceptados
+ReadHead|Cannot read Git HEAD. Check the URL, connection or clone.|Falha ao consultar o HEAD do Git. Confira a URL, a conexão ou a pasta do clone.|No se pudo leer HEAD. Revisa URL, conexión o clon.
+Benchmarks|Benchmarks|Benchmarks|Rendimiento
+CaptureHint|Select PresentMon Console. Start the game with Play, then return here to capture. You can also import a CSV.|Escolha o PresentMon Console. Inicie o jogo em Jogar e volte aqui para medir. Também é possível importar um CSV.|Selecciona PresentMon Console. Inicia el juego y vuelve aquí para medir o importa un CSV.
+SelectMonitor|Select PresentMon|Escolher PresentMon|Elegir PresentMon
+CaptureRun|Capture 30 s|Medir por 30 s|Medir 30 s
+CaptureQuestion|Run this trusted PresentMon executable for 30 seconds?|Executar este PresentMon de confiança por 30 segundos?|¿Ejecutar este PresentMon de confianza durante 30 segundos?
+ImportFrames|Import CSV|Importar CSV|Importar CSV
+RunHistory|Measurements|Medições|Mediciones
+CompareWith|Compare with|Comparar com|Comparar con
+ExportJson|Export JSON|Exportar JSON|Exportar JSON
+TuneHeader|Display recommendation|Recomendação de vídeo|Ajustes recomendados
+TuneHint|Run twice with the same settings, without frame generation. Close the game to review adjustments.|Faça duas medições com os mesmos ajustes e sem geração de quadros. Feche o jogo para revisar a sugestão.|Mide dos veces sin generación de fotogramas y con los mismos ajustes. Cierra el juego para revisar.
+EstimateProfile|Suggest settings|Sugerir ajustes|Sugerir ajustes
+PreviewTuning|Preview settings|Testar ajustes|Probar ajustes
+UndoTuning|Restore manual settings|Restaurar ajustes manuais|Restaurar ajustes manuales
+NoFrames|No measurements yet.|Ainda não há medições.|Sin mediciones.
+IgnoredFrames|Ignored rows|Linhas ignoradas|Filas omitidas
+CsvSource|Imported CSV|CSV importado|CSV importado
+CompareWarning|Hardware, build or timing may differ.|Hardware, versão ou métrica de tempo podem ser diferentes.|Hardware, versión o tiempos distintos.
+MeasureBusy|Measuring for 30 seconds…|Medindo por 30 segundos…|Midiendo durante 30 segundos…
+MeasureStopped|Capture interrupted or timed out.|Captura interrompida ou tempo esgotado.|Captura interrumpida o agotada.
+NoSuggestion|No supported change for these measurements.|As medições não justificam uma alteração segura.|Sin cambios sugeridos.
+ReviewPreview|Preview changes in Graphics. Save or play to keep them.|Confira em Gráficos. Salve ou inicie o jogo para manter os ajustes.|Revisa Gráficos. Guarda o juega para conservar.
+ChangedDisplay|Settings changed. Recalculate.|Os ajustes mudaram. Calcule novamente.|Los ajustes cambiaron. Vuelve a calcular.
+KnownDefault|Port default: on|Padrão do port · Ligado|Valor predeterminado · Activado
+ReviewBench|Review the proposed change before testing.|Confira a alteração proposta antes de testar.|Revisa el cambio antes de probarlo.
+LogicalCores|Logical processors · system|Processadores lógicos · sistema|Procesadores lógicos · sistema
+StutterEvent|Stutter|Travamento breve|Tirón
+FrameDrop|FPS drop|Queda de FPS|Caída de FPS
+TraceHint|First 12 events. Possible limits marked with ?. Log matches within ±1 s are approximate.|Primeiros 12 eventos. O sinal ? indica uma hipótese de gargalo. Correlação aproximada com logs em ±1 s.|Primeros 12 eventos. ? indica un posible límite. Correlación de registros ±1 s.
 
-RetentionTarget|Backup target|Meta de cópias|Meta de copias|Numero di copie|Nombre de copies|Sicherungsziel|备份数量目标|Целевое число копий
-ExcessBackups|Above target|Acima da meta|Sobre la meta|Oltre la soglia|Au-delà du seuil|Über dem Ziel|超出目标|Сверх цели
-NoAutoDelete|0 keeps all. No automatic deletion.|0 mantém todas. Nenhuma cópia é excluída automaticamente.|0 conserva todas. Sin borrado automático.|0 conserva tutto. Nessuna eliminazione automatica.|0 conserve tout. Aucune suppression automatique.|0 behält alle. Keine automatische Löschung.|0 保留全部。不会自动删除。|0 сохраняет все копии. Автоудаление отключено.
-DownloadCheck|Download and check ZIP|Baixar e verificar ZIP|Descargar y verificar ZIP|Scarica e verifica ZIP|Télécharger et vérifier le ZIP|ZIP herunterladen und prüfen|下载并验证 ZIP|Скачать и проверить ZIP
-DownloadPrompt|Download temporary ZIP for inspection only?|Baixar ZIP temporário apenas para inspeção?|¿Descargar ZIP temporal solo para inspección?|Scaricare lo ZIP temporaneo solo per controllo?|Télécharger le ZIP temporaire pour vérification uniquement ?|Temporäre ZIP nur zur Prüfung herunterladen?|仅下载临时 ZIP 以供检查？|Скачать временный ZIP только для проверки?
-DownloadProgress|Downloading and checking ZIP…|Baixando e verificando ZIP…|Descargando y verificando ZIP…|Download e verifica ZIP…|Téléchargement et vérification du ZIP…|ZIP wird heruntergeladen und geprüft…|正在下载并验证 ZIP…|Загрузка и проверка ZIP…
-RefreshSaves|Select Refresh to check for saves.|Clique em Atualizar para procurar jogos salvos.|Pulsa Actualizar para buscar partidas guardadas.|Premi Aggiorna per cercare salvataggi.|Cliquez sur Actualiser pour rechercher les sauvegardes.|Mit Aktualisieren nach Spielständen suchen.|点击刷新以查找存档。|Нажмите «Обновить» для поиска сохранений.
-CheckDigest|Checking SHA-256…|Verificando SHA-256…|Verificando SHA-256…|Verifica SHA-256…|Vérification du SHA-256…|SHA-256 wird geprüft…|正在验证 SHA-256…|Проверка SHA-256…
-ExportArchive|Exporting and verifying ZIP…|Exportando e verificando ZIP…|Exportando y verificando ZIP…|Esportazione e verifica ZIP…|Exportation et vérification du ZIP…|ZIP wird exportiert und geprüft…|正在导出并验证 ZIP…|Экспорт и проверка ZIP…
-RestoreProgress|Verifying and restoring saves…|Verificando e restaurando jogos salvos…|Verificando y restaurando partidas…|Verifica e ripristino dei salvataggi…|Vérification et restauration des sauvegardes…|Spielstände werden geprüft und wiederhergestellt…|正在验证并恢复存档…|Проверка и восстановление сохранений…
-StoppingWarm|Stopping preparation…|Interrompendo a preparação…|Deteniendo la preparación…|Interruzione della preparazione…|Arrêt de la préparation…|Vorbereitung wird gestoppt…|正在停止预编译…|Остановка подготовки…
-WarmStopped|Preparation stopped. Cache may be incomplete.|Preparação interrompida. O cache pode estar incompleto.|Preparación interrumpida. La caché puede estar incompleta.|Preparazione interrotta. La cache potrebbe essere incompleta.|Préparation interrompue. Le cache peut être incomplet.|Vorbereitung gestoppt. Der Cache ist möglicherweise unvollständig.|预编译已停止。缓存可能不完整。|Подготовка остановлена. Кэш может быть неполным.
-WarmExit|Preparation exited with code {0}|Preparação encerrada com código {0}|Preparación finalizada con código {0}|Preparazione terminata con codice {0}|Préparation terminée avec le code {0}|Vorbereitung mit Code {0} beendet|预编译已退出，代码为 {0}|Подготовка завершена с кодом {0}
-GameExit|Game exited with code {0}|Jogo encerrado com código {0}|Juego cerrado con código {0}|Gioco terminato con codice {0}|Jeu fermé avec le code {0}|Spiel mit Code {0} beendet|游戏已退出，代码为 {0}|Игра завершена с кодом {0}
-UnreadableBackups|{0} unreadable backups skipped.|Backups ignorados por falha de leitura — {0}.|Copias ilegibles omitidas — {0}.|Backup illeggibili ignorati — {0}.|Copies illisibles ignorées — {0}.|Nicht lesbare Sicherungen übersprungen — {0}.|已跳过 {0} 个无法读取的备份。|Пропущено нечитаемых копий — {0}.
-ImportedFiles|Imported {0} files into backup history. Active saves unchanged.|Arquivos importados para o histórico de backups — {0}. Jogos salvos preservados.|Archivos importados al historial — {0}. Partidas sin cambios.|File importati nella cronologia — {0}. Salvataggi invariati.|Fichiers importés dans l’historique — {0}. Sauvegardes inchangées.|Importierte Dateien im Verlauf — {0}. Spielstände unverändert.|已将 {0} 个文件导入备份历史。当前存档未更改。|В историю импортировано файлов — {0}. Сохранения не изменены.
-SkippedRecords|Skipped {0} unreadable records.|Registros ignorados por falha de leitura — {0}.|Registros ilegibles omitidos — {0}.|Record illeggibili ignorati — {0}.|Entrées illisibles ignorées — {0}.|Nicht lesbare Einträge übersprungen — {0}.|已跳过 {0} 条无法读取的记录。|Пропущено нечитаемых записей — {0}.
-PortSource|Trusted Git source|Origem Git de confiança|Origen Git de confianza|Origine Git attendibile|Source Git de confiance|Vertrauenswürdige Git-Quelle|可信 Git 来源|Доверенный источник Git
-SourceHint|Enter an HTTPS URL or select a clone. Only the latest commit is used. Local edits are ignored.|Informe uma URL HTTPS ou selecione um clone. Só o último commit será usado. Edições locais ficam de fora.|Introduce una URL HTTPS o selecciona un clon. Solo se usa el último commit, sin cambios locales.|Inserisci un URL HTTPS o scegli un clone. Si usa solo l’ultimo commit, senza modifiche locali.|Saisissez une URL HTTPS ou sélectionnez un clone. Seul le dernier commit est utilisé, sans les modifications locales.|HTTPS-URL eingeben oder Klon wählen. Nur der letzte Commit zählt, ohne lokale Änderungen.|输入 HTTPS 地址或选择克隆。仅使用最新提交，忽略本地更改。|Укажите HTTPS-адрес или выберите клон. Используется последний коммит без локальных изменений.
-ChooseClone|Choose local clone|Escolher clone local|Elegir clon local|Seleziona clone locale|Choisir un clone local|Lokalen Klon wählen|选择本地克隆|Выбрать локальный клон
-CheckSource|Check and save source|Verificar e salvar origem|Verificar y guardar origen|Verifica e salva origine|Vérifier et enregistrer la source|Quelle prüfen und speichern|检查并保存来源|Проверить и сохранить источник
-UpdatePort|Update port|Atualizar port|Actualizar port|Aggiorna port|Mettre à jour le port|Port aktualisieren|更新移植版|Обновить порт
-BuildWarning|Building runs code from this source and may download dependencies. Trust this revision and replace the executable?|A compilação executa código desta origem e pode baixar dependências. Confia nesta revisão e deseja substituir o executável?|La compilación ejecuta código y puede descargar dependencias. ¿Confías en esta revisión y quieres reemplazar el ejecutable?|La compilazione esegue codice e può scaricare dipendenze. Consideri attendibile questa revisione e vuoi sostituire l’eseguibile?|La compilation exécute du code et peut télécharger des dépendances. Faire confiance à cette révision et remplacer l’exécutable ?|Der Build führt Code aus und kann Abhängigkeiten herunterladen. Dieser Revision vertrauen und die Programmdatei ersetzen?|编译会运行此来源的代码并可能下载依赖项。信任此版本并替换可执行文件吗？|Сборка запускает код и может загружать зависимости. Доверять этой ревизии и заменить исполняемый файл?
-SourceProgress|Checking Git revision…|Consultando revisão Git…|Consultando revisión Git…|Verifica revisione Git…|Vérification de la révision Git…|Git-Revision wird geprüft…|正在检查 Git 版本…|Проверка ревизии Git…
-BuildProgress|Building and updating the port…|Compilando e atualizando o port…|Compilando y actualizando el port…|Compilazione e aggiornamento del port…|Compilation et mise à jour du port…|Port wird kompiliert und aktualisiert…|正在编译并更新移植版…|Сборка и обновление порта…
-SourceReady|Review this commit before building.|Confira o commit antes de compilar.|Revisa el commit antes de compilar.|Controlla il commit prima di compilare.|Vérifiez ce commit avant de compiler.|Commit vor dem Build prüfen.|编译前请检查提交。|Проверьте коммит перед сборкой.
-SourceDone|Port updated. Cache compatibility unknown.|Port atualizado. Compatibilidade do cache desconhecida.|Port actualizado. Compatibilidad de caché desconocida.|Port aggiornato. Compatibilità della cache sconosciuta.|Port mis à jour. Compatibilité du cache inconnue.|Port aktualisiert. Cache-Kompatibilität unbekannt.|移植版已更新。缓存兼容性未知。|Порт обновлён. Совместимость кэша неизвестна.
-SourceFailed|Source operation failed. Check recovery status.|Falha na operação Git ou na atualização. Confira o estado da recuperação.|Error al actualizar. Comprueba la recuperación.|Operazione non riuscita. Verifica il ripristino.|Échec de l’opération. Vérifiez la récupération.|Vorgang fehlgeschlagen. Wiederherstellung prüfen.|操作失败，请检查恢复状态。|Операция не удалась. Проверьте восстановление.
+Severity|Severity|Gravidade|Gravedad
+Notice1|Log exported to|Log exportado para|Registro exportado a
+Notice2|Check config/settings.json and restart. File preserved.|Confira config/settings.json e reinicie. Arquivo preservado.|Revisa config/settings.json y reinicia. Archivo conservado.
+Notice3|Rollback failed. Original saves preserved at|Falha na reversão. Saves originais preservados em|Error al revertir. Partidas originales conservadas en
+Notice4|Log incomplete:|Log incompleto:|Registro incompleto:
+Notice5|Could not save history:|Falha ao salvar histórico:|No se pudo guardar el historial:
+Notice6|Incomplete log|Log incompleto|Registro incompleto
+Notice7|jobs|tarefas|tareas
+Notice8|remaining|restantes|restantes
+Notice9|Missing:|Faltando:|Falta:
+Notice10|Victory backup|Backup do Victory|Copia de Victory
+Notice11|Text files|Arquivos de texto|Archivos de texto
+Notice12|Log files|Arquivos de log|Archivos de registro
+Notice13|Open folder|Abrir pasta|Abrir carpeta
+Notice14|GPU busy|Tempo ativo da GPU|Tiempo activo de GPU
+Notice15|CPU core|Núcleo da CPU|Núcleo de CPU
+Notice16|Configuration unavailable|Configuração indisponível|Configuración no disponible
+Notice17|Scan unavailable:|Verificação indisponível:|Verificación no disponible:
+Notice18|Reading log…|Lendo log…|Leyendo registro…
+Notice19|Read failed:|Falha na leitura:|Error de lectura:
+Notice20|Export failed:|Falha na exportação:|Error de exportación:
+Notice21|Detecting hardware…|Detectando hardware…|Detectando hardware…
+Notice22|Driver|Driver|Controlador
+Notice23|System|Sistema|Sistema
+Notice24|Hardware scan unavailable:|Detecção de hardware indisponível:|Detección de hardware no disponible:
+Notice25|Using saved folders.|Usando as pastas salvas.|Usando las carpetas guardadas.
+Notice26|Checking installation folders…|Verificando pastas da instalação…|Verificando carpetas de instalación…
+Notice27|No session for these folders|Nenhuma sessão para estas pastas|Sin sesiones para estas carpetas
+Notice28|Scan failed:|Falha na verificação:|Error de verificación:
+Notice29|Release check failed:|Falha ao consultar versão:|Error al consultar la versión:
+Notice30|Cannot read history:|Erro ao ler histórico:|Error al leer el historial:
+Notice31|Storage unavailable:|Armazenamento indisponível:|Almacenamiento no disponible:
+Notice32|Launcher:|Launcher:|Lanzador:
+Notice33|Launcher initialized|Launcher iniciado|Lanzador iniciado
+Notice34|exited with code|encerrou com código|terminó con código
+Notice35|Another launcher operation is in progress.|Outra operação em andamento.|Otra operación en curso.
+Notice36|At least 100 valid frames required.|São necessários 100 quadros válidos.|Se necesitan 100 fotogramas válidos.
+Notice37|Backup and save directories must be separate.|Separe as pastas de backups e saves.|Separa las carpetas de copias y partidas.
+Notice38|Backup exceeds 1 GiB.|Backup excede 1 GiB.|La copia supera 1 GiB.
+Notice39|Backup verification failed. File list or SHA-256 mismatch.|Backup inválido. Lista de arquivos ou SHA-256 divergente.|Copia inválida. Lista de archivos o SHA-256 diferente.
+Notice40|CSV exceeds 1,000,000 rows.|CSV excede um milhão de linhas.|El CSV supera el millón de filas.
+Notice41|CSV exceeds 128 MiB.|CSV excede 128 MiB.|El CSV supera 128 MiB.
+Notice42|Check the game executable and the RDNA root containing bin\vodka.exe.|Confira o executável do jogo e a raiz RDNA com bin\vodka.exe.|Revisa el ejecutable del juego y la raíz RDNA con bin\vodka.exe.
+Notice43|Choose a new ZIP outside saves and managed backups.|Escolha um ZIP novo fora dos saves e backups gerenciados.|Elige un ZIP nuevo fuera de las partidas y copias gestionadas.
+Notice44|Could not start|Não foi possível iniciar|No se pudo iniciar
+Notice45|Could not stop preparation. RDNA has now exited.|Falha ao parar a preparação. RDNA já encerrou.|Error al detener la preparación. RDNA ya terminó.
+Notice46|Destination already exists.|Destino já existe.|El destino ya existe.
+Notice47|Empty CSV.|CSV vazio.|CSV vacío.
+Notice48|Engine changed during update.|Motor alterado durante a atualização.|Motor modificado durante la actualización.
+Notice49|Engine file list changed.|Lista de arquivos do motor alterada.|Lista de archivos del motor modificada.
+Notice50|Engine files differ from the verified inventory.|Arquivos do motor diferem do inventário verificado.|Los archivos del motor difieren del inventario verificado.
+Notice51|Expected a complete native Windows x64 image:|Esperado binário nativo Windows x64 completo:|Se esperaba un binario nativo Windows x64 completo:
+Notice52|Expected a stable release.|Esperada versão estável.|Se esperaba una versión estable.
+Notice53|Folder unavailable:|Pasta indisponível:|Carpeta no disponible:
+Notice54|Game and engine paths must be absolute.|Use caminhos absolutos para jogo e motor.|Usa rutas absolutas para juego y motor.
+Notice55|Game exited during capture.|O jogo encerrou durante a captura.|El juego se cerró durante la captura.
+Notice56|Game or RDNA executable not found.|Executável do jogo ou RDNA não encontrado.|No se encontró el ejecutable del juego o de RDNA.
+Notice57|Identical build. Nothing changed.|Compilação idêntica. Nada mudou.|Compilación idéntica. Sin cambios.
+Notice58|Incomplete PresentMon capture.|Captura incompleta do PresentMon.|Captura incompleta de PresentMon.
+Notice59|Incomplete asset.|Pacote incompleto.|Paquete incompleto.
+Notice60|Incomplete backup.|Backup incompleto.|Copia incompleta.
+Notice61|Incomplete image.|Imagem incompleta.|Imagen incompleta.
+Notice62|Interrupted restore detected. Open Saves and recover before starting RDNA.|Restauração interrompida. Recupere em Saves antes de iniciar RDNA.|Restauración interrumpida. Recupera en Partidas antes de iniciar RDNA.
+Notice63|Invalid Git revision.|Revisão Git inválida.|Revisión Git inválida.
+Notice64|Invalid Git source.|Origem Git inválida.|Origen Git inválido.
+Notice65|Invalid PE image:|Imagem PE inválida:|Imagen PE inválida:
+Notice66|Invalid backup manifest.|Manifesto de backup inválido.|Manifiesto de copia inválido.
+Notice67|Invalid benchmark row.|Registro de benchmark inválido.|Registro de rendimiento inválido.
+Notice68|Invalid dependency path.|Caminho de dependência inválido.|Ruta de dependencia inválida.
+Notice69|Invalid log name.|Nome de log inválido.|Nombre de registro inválido.
+Notice70|Invalid translation:|Tradução inválida:|Traducción inválida:
+Notice71|Invalid update journal. Manual inspection required.|Diário de atualização inválido. Inspeção manual necessária.|Diario de actualización inválido. Se requiere revisión manual.
+Notice73|Keep the engine installation outside the selected Git clone.|Mantenha o motor fora do clone Git selecionado.|Mantén el motor fuera del clon Git seleccionado.
+Notice74|Linked directories are not allowed.|Pastas vinculadas não permitidas.|No se permiten carpetas vinculadas.
+Notice75|Links are not allowed in save trees.|Links não permitidos nos saves.|No se permiten enlaces en las partidas.
+Notice76|Missing PresentMon columns.|Faltam colunas do PresentMon.|Faltan columnas de PresentMon.
+Notice77|Missing or oversized Victory backup manifest.|Manifesto do backup Victory ausente ou grande demais.|Manifiesto de copia Victory ausente o demasiado grande.
+Notice78|Missing vodka.exe.|Falta vodka.exe.|Falta vodka.exe.
+Notice79|Mixed or unknown binary versions.|Versões dos binários divergentes ou desconhecidas.|Versiones de binarios distintas o desconocidas.
+Notice81|No reviewed dependency profile for this release.|Sem perfil de dependências revisado para esta versão.|Sin perfil de dependencias revisado para esta versión.
+Notice82|No save files to back up.|Nenhum save para copiar.|No hay partidas para copiar.
+Notice83|No supported graphics keys found.|Nenhuma chave gráfica compatível encontrada.|No se encontraron claves gráficas compatibles.
+Notice84|Oversized download.|Download grande demais.|Descarga demasiado grande.
+Notice85|Oversized manifest.|Manifesto grande demais.|Manifiesto demasiado grande.
+Notice86|Pending update. Recover it in Updates before continuing.|Atualização pendente. Recupere em Atualizações antes de continuar.|Actualización pendiente. Recupera en Actualizaciones antes de continuar.
+Notice87|PresentMon could not start.|Falha ao iniciar PresentMon.|Error al iniciar PresentMon.
+Notice88|Recover saves before rollback.|Recupere os saves antes de reverter.|Recupera las partidas antes de revertir.
+Notice89|Recover saves before updating.|Recupere os saves antes de atualizar.|Recupera las partidas antes de actualizar.
+Notice90|Release checksums disagree.|Hashes da versão divergentes.|Los hashes de la versión difieren.
+Notice91|Release size or SHA-256 mismatch.|Tamanho ou SHA-256 divergente.|Tamaño o SHA-256 diferente.
+Notice92|SHA-256 mismatch:|SHA-256 divergente:|SHA-256 diferente:
+Notice93|Save directory not found.|Pasta de saves não encontrada.|Carpeta de partidas no encontrada.
+Notice94|Save files changed during restore.|Saves alterados durante a restauração.|Partidas modificadas durante la restauración.
+Notice95|Select PresentMon Console.|Selecione o PresentMon Console.|Selecciona PresentMon Console.
+Notice96|Select a Git clone.|Selecione um clone Git.|Selecciona un clon Git.
+Notice97|Select a local folder with an absolute drive path.|Selecione uma pasta local com caminho absoluto.|Selecciona una carpeta local con ruta absoluta.
+Notice98|Settings changed on disk. Reload before editing.|Configurações alteradas em disco. Recarregue antes de editar.|Configuración modificada en disco. Recarga antes de editar.
+Notice99|Settings changed. Reload first.|Configurações alteradas. Recarregue primeiro.|Configuración modificada. Recarga primero.
+Notice100|Source changed. Check the revision again.|Origem alterada. Confira a revisão novamente.|Origen modificado. Revisa de nuevo la revisión.
+Notice101|Staged package changed.|Pacote em preparação alterado.|Paquete en preparación modificado.
+Notice102|Start one game session first.|Inicie uma sessão de jogo primeiro.|Inicia una sesión de juego primero.
+Notice103|Too many streams.|Fluxos demais.|Demasiados flujos.
+Notice104|Truncated download.|Download truncado.|Descarga truncada.
+Notice105|Truncated file.|Arquivo truncado.|Archivo truncado.
+Notice106|Unexpected ZIP entry or link.|Entrada ou link inesperado no ZIP.|Entrada o enlace inesperado en el ZIP.
+Notice107|Unexpected data.|Dados inesperados.|Datos inesperados.
+Notice108|Unexpected download location.|Local de download inesperado.|Ubicación de descarga inesperada.
+Notice109|Unexpected executable size.|Tamanho inesperado do executável.|Tamaño inesperado del ejecutable.
+Notice110|Unexpected extra bytes.|Bytes extras inesperados.|Bytes adicionales inesperados.
+Notice111|Unexpected or duplicate setting:|Opção inesperada ou repetida:|Opción inesperada o duplicada:
+Notice112|Unexpected release layout.|Estrutura de versão inesperada.|Estructura de versión inesperada.
+Notice113|Unexpected release response.|Resposta de versão inesperada.|Respuesta de versión inesperada.
+Notice114|Unexpected release source.|Origem de versão inesperada.|Origen de versión inesperado.
+Notice115|Unexpected rollback record.|Registro de reversão inesperado.|Registro de reversión inesperado.
+Notice116|Unexpected shader inventory.|Inventário de shaders inesperado.|Inventario de shaders inesperado.
+Notice117|Unknown engine state. Preserving all copies.|Estado do motor desconhecido. Cópias preservadas.|Estado del motor desconocido. Copias conservadas.
+Notice118|Unknown log source.|Origem de log desconhecida.|Origen de registro desconocido.
+Notice119|Unknown update state. Manual inspection required.|Estado de atualização desconhecido. Inspeção manual necessária.|Estado de actualización desconocido. Se requiere revisión manual.
+Notice120|Unsafe path or unexpected file in backup.|Caminho inseguro ou arquivo inesperado no backup.|Ruta insegura o archivo inesperado en la copia.
+Notice121|Unsupported backup retention target.|Meta de retenção inválida.|Objetivo de retención inválido.
+Notice122|Unsupported graphics configuration.|Configuração gráfica incompatível.|Configuración gráfica incompatible.
+Notice123|Unsupported inventory. No dependencies may be omitted or added.|Inventário incompatível. Não remova nem adicione dependências.|Inventario incompatible. No quites ni añadas dependencias.
+Notice124|Unsupported release, asset URL, size or SHA-256.|Versão, URL, tamanho ou SHA-256 incompatível.|Versión, URL, tamaño o SHA-256 incompatible.
+Notice125|Unsupported setting:|Opção incompatível:|Opción incompatible:
+Notice126|Use a single-process CSV.|Use CSV de um único processo.|Usa un CSV de un solo proceso.
+Notice127|Use an HTTPS Git URL without credentials or a local clone.|Use um endereço Git HTTPS sem credenciais ou um clone local.|Usa una URL Git HTTPS sin credenciales o un clon local.
+Notice128|ZIP verification failed.|Falha ao verificar ZIP.|Error al verificar ZIP.

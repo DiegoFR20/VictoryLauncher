@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+git cat-file -e "$1^{tree}"
+if git ls-tree -r --name-only "$1" | grep -Ei '(^|/)(\.local|history|runtime|artifacts|bin|obj|config|\.env)(/|$)|\.(ico|sqlite.*|db|pem|pfx|bundle|exe|dll|zip)$|^(STATUS|AGENTS|ROADMAP)\.md$'; then
+  echo "Private or runtime files detected" >&2
+  exit 1
+fi
+if git grep -IlEi 'g[t]a[ _-]?(vi|6)|grand[ ]theft|[a-z]:\\(users\\[^P]|victory\\|devtools\\)|gh[p]_|github[_]pat_|BEGIN [A-Z ]*PRIVATE KEY|[a-z0-9._+-]+@(gmail|hotmail|outlook)\.' "$1" -- . ':(exclude).githooks'; then
+  echo "Review private data before publishing" >&2
+  exit 1
+else
+  test "$?" = 1
+fi

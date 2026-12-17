@@ -12,9 +12,7 @@ public static class Localization
 {
     public static UiLanguage[] Languages { get; } =
     [
-        new("en-US", "English"), new("pt-BR", "Português (Brasil)"), new("es-ES", "Español"),
-        new("it-IT", "Italiano"), new("fr-FR", "Français"), new("de-DE", "Deutsch"),
-        new("zh-CN", "简体中文"), new("ru-RU", "Русский")
+        new("en-US", "English"), new("pt-BR", "Português (Brasil)"), new("es-ES", "Español")
     ];
 
     private static readonly Dictionary<string, string[]> Rows = new(StringComparer.Ordinal);
@@ -49,6 +47,18 @@ public static class Localization
         var index = Array.IndexOf(Languages, Resolve(tag));
         if (index <= 0) return value == "default" ? "Automatic (game)" : value;
         if (Rows.TryGetValue(value, out var row)) return row[index];
+        var colon = value.IndexOf(": ", StringComparison.Ordinal);
+        if (colon > 0 && Rows.TryGetValue(value[..(colon + 1)], out var prefixRow))
+            return prefixRow[index] + " " + Translate(value[(colon + 2)..], tag);
+        foreach (var start in new[] { "Log exported to", "Check config/settings.json and restart. File preserved.",
+            "Could not start", "Rollback failed. Original saves preserved at" })
+            if (value.StartsWith(start + " ", StringComparison.Ordinal))
+                return Rows[start][index] + value[start.Length..];
+        foreach (var suffix in new[] { " Log incomplete: ", " Could not save history: " })
+        {
+            var at = value.IndexOf(suffix, StringComparison.Ordinal);
+            if (at > 0) return Translate(value[..at], tag) + " " + Translate(value[(at + 1)..], tag);
+        }
         foreach (var (prefix, suffix, formats) in NumericMessages)
         {
             if (value.Length <= prefix.Length + suffix.Length ||
@@ -62,6 +72,7 @@ public static class Localization
             if (value.StartsWith(action + " • ", StringComparison.Ordinal))
                 return Rows[action][index] + value[action.Length..];
         if (value.Contains(@":\") || value.StartsWith(@"\\")) return value;
+        value = value.Replace(" exited with code ", " " + Rows["exited with code"][index] + " ", StringComparison.Ordinal);
         var lineCount = System.Text.RegularExpressions.Regex.Match(value, @"^(\d+) of (\d+) lines");
         if (lineCount.Success)
             value = string.Format(Rows["{0} of {1} lines"][index], lineCount.Groups[1].Value, lineCount.Groups[2].Value)
@@ -69,7 +80,8 @@ public static class Localization
         foreach (var fragment in new[] { "Version unavailable", "SDL3, FSR loader and D3D12 core found",
             "MiB cached", "GiB free", "Cache directory not found", "Render scale", "Last session",
             "Last modified", " files", "Applied. Previous settings saved as",
-            "SHA-256 verified", "Backup verified", "Restored", "Recent excerpt only", "Completed", "Failed", "Cancelled" })
+            "SHA-256 verified", "Backup verified", "Restored", "Recent excerpt only", "Completed", "Failed", "Cancelled",
+            "Incomplete log", " jobs", " remaining", "Missing:" })
             value = value.Replace(fragment, (fragment.StartsWith(' ') ? " " : "") + Rows[fragment.Trim()][index], StringComparison.Ordinal);
         return value;
     }

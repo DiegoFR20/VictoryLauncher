@@ -186,7 +186,9 @@
                             <Border Background="#292E40" CornerRadius="7" Padding="10,8">
                                 <DockPanel>
                                     <TextBlock DockPanel.Dock="Right" Foreground="#BAA4FF" Text="⌄"/>
-                                    <TextBlock Foreground="White" Text="{Binding SelectedItem.Name, RelativeSource={RelativeSource AncestorType=ComboBox}}"/>
+                                    <ContentPresenter Content="{Binding SelectionBoxItem, RelativeSource={RelativeSource AncestorType=ComboBox}}"
+                                        ContentTemplate="{Binding SelectionBoxItemTemplate, RelativeSource={RelativeSource AncestorType=ComboBox}}"
+                                        TextElement.Foreground="White"/>
                                 </DockPanel>
                             </Border>
                         </ControlTemplate></ToggleButton.Template>

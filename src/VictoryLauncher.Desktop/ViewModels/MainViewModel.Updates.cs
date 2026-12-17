@@ -185,6 +185,7 @@ public partial class MainViewModel
         {
             if (rollback) await _updates.RollbackAsync(_settings);
             else await _updates.RecoverAsync(_settings);
+            Recommendation = null;
             GitRevision = GitMessage = GitError = "";
             Status = "Recovery complete";
         }

@@ -17,9 +17,16 @@
     <UseWPF>true</UseWPF>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AppHostDotNetSearch Condition="'$(VictoryLocalInstall)' == 'true'">AppRelative;EnvironmentVariable;Global</AppHostDotNetSearch>
-    <AppHostRelativeDotNet Condition="'$(VictoryLocalInstall)' == 'true'">..\..\DevTools\dotnet</AppHostRelativeDotNet>
+    <AppHostRelativeDotNet Condition="'$(VictoryLocalInstall)' == 'true'">$(VictoryRuntimePath)</AppHostRelativeDotNet>
   </PropertyGroup>
 
+  <PropertyGroup Condition="'$(VictoryLocalInstall)' == 'true' and Exists('../../.local/launcher.ico')">
+    <ApplicationIcon>../../.local/launcher.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(VictoryLocalInstall)' == 'true'">
+    <Content Include="../../.local/launch.json" Link="launch.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../.local/launcher.ico" Link="launcher.ico" CopyToOutputDirectory="PreserveNewest" Condition="Exists('../../.local/launcher.ico')" />
+  </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Languages.txt" />
   </ItemGroup>

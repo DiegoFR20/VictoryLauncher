@@ -45,7 +45,7 @@ public partial class MainViewModel : ObservableObject
     [ObservableProperty] private string lastSession = "No session this launch";
 
     public string CachePath => _valid ? _probe.CachePath(_settings) : "Unavailable";
-    private readonly double _originalScale;
+    private double _originalScale;
     private double SelectedScale => Scales.GetValueOrDefault(Quality, _originalScale);
     public string ScaleSummary => $"Render scale   {SelectedScale:P1}";
     public string[] Resolutions { get; } = ["1920x1080", "2560x1440", "3840x2160"];
@@ -59,8 +59,9 @@ public partial class MainViewModel : ObservableObject
         ? Scales.Keys : Scales.Keys.Append("Custom");
 
     public MainViewModel(IGameService game, ISettingsService store, IInstallationProbe probe, IWarmHistory history, IHardwareProbe hardware, ISaveService saves, IGameGraphics gameGraphics, IDiagnosticLogs diagnostics,
-        IEngineUpdates updates, IReleaseCatalog catalog)
+        IEngineUpdates updates, IReleaseCatalog catalog, IBenchmarkService? benchmarks = null)
     {
+        _benchmarks = benchmarks;
         _updates = updates;
         _catalog = catalog;
         _diagnostics = diagnostics;
@@ -80,6 +81,8 @@ public partial class MainViewModel : ObservableObject
             Status = "Check config/settings.json and restart. File preserved. " + ex.Message;
         }
         GitSource = _settings.PortSource ?? "";
+        if (_settings.PreviousDisplay is { } previous)
+            _manual = new(previous.Resolution, previous.Limit, previous.Scale, previous.FrameGeneration);
         _originalScale = _settings.UpscalerScale;
         CheckJournal();
         RestorePaths();
@@ -98,6 +101,7 @@ public partial class MainViewModel : ObservableObject
             _store.Save(candidate);
             _settings = candidate;
             OnPropertyChanged(nameof(CurrentLanguage));
+            NotifyResults();
             return true;
         }
         catch (Exception ex) { Status = ex.Message; return false; }
@@ -105,6 +109,7 @@ public partial class MainViewModel : ObservableObject
 
     private void ReadGraphics(GameSettings settings)
     {
+        _originalScale = settings.UpscalerScale;
         Resolution = settings.Resolution;
         FrameRate = settings.FrameRate;
         FrameGeneration = settings.FrameGeneration;
@@ -119,6 +124,7 @@ public partial class MainViewModel : ObservableObject
 
     private void UpdateCommands()
     {
+        UpdateBenchmarkActions();
         OnPropertyChanged(nameof(CanCheckSource));
         OnPropertyChanged(nameof(CanApplySource));
         OnPropertyChanged(nameof(CanManageUpdates));
@@ -155,6 +161,8 @@ public partial class MainViewModel : ObservableObject
 
     private void Apply()
     {
+        _settings.PreviousDisplay = _manual == null ? null :
+            new(_manual.Resolution, _manual.Limit, _manual.Scale, _manual.FrameGeneration);
         _settings.Resolution = Resolution;
         _settings.FrameRate = FrameRate;
         _settings.FrameGeneration = FrameGeneration;
@@ -188,6 +196,7 @@ public partial class MainViewModel : ObservableObject
                 _store.Save(_settings);
                 Status = "Running game…";
                 var session = Stopwatch.StartNew();
+                GameSession = true;
                 var code = await _game.LaunchAsync(_settings);
                 LastSession = $"Last session   {session.Elapsed:hh\\:mm\\:ss}";
                 Status = code == 0 ? "Game closed" : $"Game exited with code {code}";
@@ -199,6 +208,8 @@ public partial class MainViewModel : ObservableObject
         catch (Exception ex) { Status = ex.Message; }
         finally
         {
+            GameSession = false;
+            if (CaptureCommand.IsRunning) CaptureCommand.Cancel();
             IsRunning = false;
             UpdateCommands();
             if (!RefreshCommand.IsRunning) await RefreshCommand.ExecuteAsync(null);

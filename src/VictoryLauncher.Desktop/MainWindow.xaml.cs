@@ -18,14 +18,24 @@ public partial class MainWindow : Window
         MaxResponseContentBufferSize = 2 * 1024 * 1024
     };
 
-    public MainWindow() : this(new MainViewModel(
+    public MainWindow() : this(LocalProfile.Load()) { }
+
+    private MainWindow(LocalProfile local) : this(new MainViewModel(
         new RdnaGameService(new RdnaEnvironmentFactory(), new EngineProcessManager()),
-        new JsonSettingsService(Path.Combine(AppContext.BaseDirectory, "config", "settings.json")), new InstallationProbe(),
+        new JsonSettingsService(Path.Combine(AppContext.BaseDirectory, "config", "settings.json"), local.Settings), new InstallationProbe(),
         new WarmHistory(Path.Combine(AppContext.BaseDirectory, "history", "warm")), new WindowsHardwareProbe(),
-        new SaveService(@"G:\Victory\Backups\VictoryLauncher"), new GameGraphics(),
+        new SaveService(local.BackupDirectory), new GameGraphics(),
         new DiagnosticLogs(Path.Combine(AppContext.BaseDirectory, "history", "warm")),
-        new EngineUpdates(), new ReleaseCatalog(ReleaseClient)))
+        new EngineUpdates(), new ReleaseCatalog(ReleaseClient),
+        new BenchmarkService(Path.Combine(AppContext.BaseDirectory, "history", "benchmarks.sqlite"))))
     {
+        GameTitle.Text = local.Title;
+        var icon = Path.Combine(AppContext.BaseDirectory, "launcher.ico");
+        if (File.Exists(icon))
+        {
+            BrandIcon.Source = Icon = new System.Windows.Media.Imaging.BitmapImage(new Uri(icon));
+            BrandIcon.Visibility = Visibility.Visible;
+        }
     }
 
     public MainWindow(MainViewModel model)
@@ -42,6 +52,7 @@ public partial class MainWindow : Window
         Loaded += async (_, _) => await Task.WhenAll(model.RefreshCommand.ExecuteAsync(null), model.LoadHistoryAsync());
         Closing += (_, e) =>
         {
+            if (model.Measuring) { e.Cancel = true; model.CaptureCommand.Cancel(); return; }
             if (model.SavingPaths || model.EditingIni || model.Updating) { e.Cancel = true; return; }
             if (!model.IsRunning) return;
             e.Cancel = true;
@@ -163,7 +174,7 @@ public partial class MainWindow : Window
         var dialog = new Microsoft.Win32.OpenFileDialog
         {
             Title = T("Import ZIP"),
-            Filter = "Victory backup (*.zip)|*.zip"
+            Filter = T("Victory backup") + " (*.zip)|*.zip"
         };
         if (dialog.ShowDialog(this) == true) await model.ImportSaveAsync(dialog.FileName);
     }
@@ -176,7 +187,7 @@ public partial class MainWindow : Window
         {
             Title = T("Export ZIP"),
             FileName = $"victory-{backup.Created:yyyyMMdd-HHmmss}.zip",
-            Filter = "Victory backup (*.zip)|*.zip",
+            Filter = T("Victory backup") + " (*.zip)|*.zip",
             OverwritePrompt = false
         };
         if (dialog.ShowDialog(this) == true) await model.ExportSaveAsync(backup, dialog.FileName);
@@ -193,7 +204,37 @@ public partial class MainWindow : Window
             await model.RestoreBackupAsync(backup);
     }
 
-    private void ResetPageScroll(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+    private void ChooseMonitor(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is not MainViewModel model || !model.CanMeasure) return;
+        var dialog = new Microsoft.Win32.OpenFileDialog { Filter = "PresentMon Console (*.exe)|*.exe" };
+        if (dialog.ShowDialog(this) == true) model.MonitorPath = dialog.FileName;
+    }
+
+    private async void StartCapture(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is not MainViewModel model || !model.CanCapture) return;
+        if (MessageBox.Show(this, T("Run this trusted PresentMon executable for 30 seconds?") + "\n" + model.MonitorPath,
+                "PresentMon", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) == MessageBoxResult.Yes)
+            await model.CaptureCommand.ExecuteAsync(null);
+    }
+
+    private async void ImportFrames(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is not MainViewModel model || !model.CanMeasure) return;
+        var dialog = new Microsoft.Win32.OpenFileDialog { Filter = "PresentMon (*.csv)|*.csv" };
+        if (dialog.ShowDialog(this) == true) await model.ImportFramesAsync(dialog.FileName);
+    }
+
+    private async void ExportFrames(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is not MainViewModel model || !model.CanExportRun) return;
+        var dialog = new Microsoft.Win32.SaveFileDialog { Filter = "JSON (*.json)|*.json",
+            FileName = $"benchmark-{DateTime.Now:yyyyMMdd-HHmmss}.json", OverwritePrompt = false };
+        if (dialog.ShowDialog(this) == true) await model.ExportFramesAsync(dialog.FileName);
+    }
+
+    private async void ResetPageScroll(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
     {
         if (sender is not System.Windows.Controls.TabControl tabs || e.Source != tabs) return;
         if (tabs.Template?.FindName("PageScroll", tabs) is System.Windows.Controls.ScrollViewer scroll)
@@ -202,6 +243,8 @@ public partial class MainWindow : Window
             model.ScanSavesCommand.Execute(null);
         if (tabs.SelectedItem == LogsPage && DataContext is MainViewModel logs)
             logs.RefreshLogsCommand.Execute(null);
+        if (tabs.SelectedItem == BenchmarksPage && DataContext is MainViewModel runs)
+            await runs.LoadMeasurementsAsync();
     }
 
     private async void ExportDiagnostics(object sender, RoutedEventArgs e)
@@ -211,7 +254,7 @@ public partial class MainWindow : Window
         {
             Title = T("Export report"),
             FileName = $"victory-{DateTime.Now:yyyyMMdd-HHmmss}.txt",
-            Filter = "Text files (*.txt)|*.txt",
+            Filter = T("Text files") + " (*.txt)|*.txt",
             OverwritePrompt = false
         };
         if (dialog.ShowDialog(this) == true) await model.ExportDiagnosticsAsync(dialog.FileName);
@@ -245,7 +288,7 @@ public partial class MainWindow : Window
                 UseShellExecute = false
             })?.Dispose();
         }
-        catch (Exception ex) { MessageBox.Show(this, ex.Message, "Open folder"); }
+        catch (Exception ex) { MessageBox.Show(this, T(ex.Message), T("Open folder")); }
     }
 
     private void FollowLog(object sender, System.Windows.Controls.TextChangedEventArgs e) =>
@@ -259,7 +302,7 @@ public partial class MainWindow : Window
         {
             Title = T("Export log"),
             FileName = $"warm-{run.Started:yyyyMMdd-HHmmss}.log",
-            Filter = "Log files (*.log)|*.log|Text files (*.txt)|*.txt",
+            Filter = T("Log files") + " (*.log)|*.log|" + T("Text files") + " (*.txt)|*.txt",
             OverwritePrompt = false
         };
         if (dialog.ShowDialog(this) == true) await model.ExportLogAsync(run, dialog.FileName);

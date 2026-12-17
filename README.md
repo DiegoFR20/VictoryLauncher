@@ -7,7 +7,7 @@
 
 **Victory Launcher** reúne ajustes gráficos, preparação de shaders e backups em uma janela para Windows.
 
-`Windows x64` &nbsp; `.NET 10` &nbsp; `WPF` &nbsp; `8 idiomas`
+`Windows x64` &nbsp; `.NET 10` &nbsp; `WPF` &nbsp; `3 idiomas`
 
 [Começar](#primeiros-passos) · [Gráficos](#gráficos) · [Saves](#saves) · [Cache e diagnóstico](#cache-e-diagnóstico) · [Atualizações](#atualizações) · [Desenvolvimento](#desenvolvimento)
 
@@ -22,7 +22,7 @@ Tenha à mão os arquivos do jogo e uma instalação local de um port compatíve
 <details>
 <summary><strong>Compatibilidade atual e requisitos do port</strong></summary>
 
-A integração disponível hoje é o [Vodka RDNA](https://github.com/VGLALALA/vodka-rdna). O launcher usa `--console series-x` internamente. O suporte a outros ports está em planejamento.
+A integração disponível hoje é o [Vodka RDNA](https://github.com/VGLALALA/vodka-rdna). O launcher usa `--console series-x` internamente.
 
 A inspeção do [pacote v1.4.1](https://github.com/VGLALALA/vodka-rdna/releases/tag/v1.4.1) reconhece 12 entradas e verifica os cabeçalhos de dois executáveis x64 sem executá-los. A validação independente das dependências externas ainda está pendente.
 
@@ -42,7 +42,7 @@ A inspeção do [pacote v1.4.1](https://github.com/VGLALALA/vodka-rdna/releases/
 <details>
 <summary><strong>Idiomas, pastas e detecção de hardware</strong></summary>
 
-Escolha o idioma no rodapé da barra lateral. A lista mostra os nomes nativos em inglês (padrão), português brasileiro, espanhol, italiano, francês, alemão, chinês simplificado e russo. A mudança é imediata e salva em `config/settings.json`. Não altera idioma do jogo, chaves INI ou logs. Algumas mensagens técnicas e dinâmicas podem permanecer em inglês. A roda do mouse percorre 150 unidades por passo padrão, exceto em áreas com rolagem própria.
+Escolha o idioma no rodapé da barra lateral. O inglês (en-US) é padrão e fallback. Português brasileiro (pt-BR) e espanhol (es-ES) também estão disponíveis. O launcher mantém as preferências compatíveis e migra idiomas indisponíveis para inglês em config/settings.json. A mudança é imediata. Logs, caminhos, chaves INI e mensagens externas permanecem originais. A roda do mouse percorre 150 unidades por passo padrão, exceto em áreas com rolagem própria.
 
 **Paths** permite escolher as pastas locais do jogo e da raiz do port. Selecione apenas instalações confiáveis. A validação verifica a presença dos executáveis, sem autenticar sua origem. Save paths grava as pastas sem aplicar edições gráficas pendentes. Discard changes restaura as pastas ativas. Enquanto houver edições de caminho, Play e Prepare offline ficam indisponíveis. Os atalhos Open usam as pastas ativas e não criam diretórios. Cache, logs, saves do perfil 7952987A e temporários seguem a estrutura da raiz do port.
 
@@ -87,12 +87,12 @@ Há dois lugares para salvar alterações. Escolha conforme o que você quer aju
 A meta de retenção indica quantos backups excedem 5, 10, 20 ou 50 cópias por instalação. Zero desativa o aviso. Todas as cópias continuam disponíveis.
 
 > [!NOTE]
-> Os backups ficam em `G:\Victory\Backups\VictoryLauncher`. Confira se a unidade está disponível e tem espaço para a cópia de segurança.
+> Os backups ficam em `%LOCALAPPDATA%\VictoryLauncher\Backups`. Confira se a unidade está disponível e tem espaço para a cópia de segurança.
 
 <details>
 <summary><strong>Integridade, limites do ZIP e recuperação de uma restauração interrompida</strong></summary>
 
-A página verifica arquivos em `runtime/data/7952987A/saves` da instalação ativa. Create backup cria uma pasta em `G:\Victory\Backups\VictoryLauncher`, separada por hash do caminho de origem. O nome informado serve apenas como rótulo. Verify compara a árvore e o SHA-256 de cada arquivo com o manifesto local. Isso detecta corrupção acidental, sem garantir autenticidade contra adulteração do próprio manifesto.
+A página verifica arquivos em `runtime/data/7952987A/saves` da instalação ativa. Create backup cria uma pasta em `%LOCALAPPDATA%\VictoryLauncher\Backups`, separada por hash do caminho de origem. O nome informado serve apenas como rótulo. Verify compara a árvore e o SHA-256 de cada arquivo com o manifesto local. Isso detecta corrupção acidental, sem garantir autenticidade contra adulteração do próprio manifesto.
 
 Export ZIP cria um pacote novo, com manifesto e arquivos, fora dos saves e dos backups gerenciados. Import ZIP aceita o formato do Victory, verifica conteúdo e cria uma nova cópia no histórico da instalação ativa. Use Restore separadamente. Limites de 10 mil entradas de dados, manifesto de 4 MiB e 1 GiB descompactado. Use pacotes de origem confiável.
 
@@ -159,7 +159,19 @@ O mecanismo foi exercitado com repositórios Git temporários, programa Rust mí
 
 </details>
 
+## Benchmarks
+
+Selecione o executável confiável do [PresentMon Console](https://github.com/GameTechDev/PresentMon/blob/main/README-ConsoleApplication.md). Inicie o jogo pelo launcher e capture 30 segundos em uma cena repetível. Para analisar uma captura anterior, importe um CSV de um único processo com ao menos 100 quadros válidos.
+
+A página mostra FPS, tempo por quadro, CPU e RAM do processo, uso dos processadores lógicos do sistema e, quando disponíveis, GPU e VRAM pelos contadores do Windows. O 0,1% low exige mil quadros. Eventos do log próximos às quedas indicam coincidência temporal. Os possíveis gargalos são hipóteses.
+
+Compare sessões no histórico SQLite local ou exporte JSON. A recomendação exige duas capturas comparáveis, uma GPU identificada e geração de quadros desligada. Revise a sugestão antes de aplicar. É possível restaurar os ajustes manuais.
+
 ## Desenvolvimento
+
+Trabalhe na main e ative as verificações locais com `git config core.hooksPath .githooks`. Antes de publicar, revise o diff, compile em Release e execute os testes.
+
+Por padrão, as pastas game e engine ficam junto ao executável. Para uma publicação personalizada, use `-p:VictoryLocalInstall=true` com os arquivos privados .local/launcher.ico e .local/launch.json. O JSON aceita Title e caminhos absolutos GameDirectory, EngineDirectory e BackupDirectory. Mantenha esses arquivos fora do Git.
 
 Com o **SDK .NET 10** indicado em [global.json](global.json), execute na raiz do repositório em um terminal PowerShell.
 
@@ -185,17 +197,13 @@ A suíte de integração requer Git, Cargo e o compilador Rust com linker para W
 
 Os comandos seguem os scripts locais environment.ps1, play.ps1 e prepare.ps1 como referência, sem executá-los. O processo filho usa bin como diretório de trabalho e recebe um ambiente próprio. O bloqueio nomeado coordena instâncias do launcher na mesma sessão do Windows. Scripts externos podem iniciar depois da verificação de processos.
 
-O perfil informado como validado é o padrão. Outras escalas e geração de quadros permanecem experimentais. A presença das DLLs não comprova compatibilidade. Ainda faltam identificação confiável do build, atualização real e benchmarks. Esta versão não publica nem modifica automaticamente a instalação.
+O perfil informado como validado é o padrão. Outras escalas e geração de quadros permanecem experimentais. A presença das DLLs não comprova compatibilidade. A precisão das métricas e a atualização ainda precisam de validação em jogo e instalação reais. Esta versão não publica nem modifica automaticamente a instalação.
 
 </details>
 
 ## Próximos passos
 
-A ideia é manter uma única interface para diferentes ports. As próximas integrações devem levar em conta o que cada versão exige e o que o PC oferece.
-
-- **Compatibilidade** · Identificar o port e consultar a documentação e as dependências da versão instalada.
-- **Hardware** · Recomendar ajustes conforme a CPU, a GPU, a memória e o driver, preservando as escolhas manuais.
-- **Configuração assistida** · Mostrar o que será alterado e pedir confirmação antes de instalar dependências ou aplicar ajustes.
+Auditar a arquitetura e a recuperação após falhas. Validar em hardware real os gráficos, as recomendações e o custo da coleta de métricas.
 
 <img src="docs/images/horizon.png" width="100%" alt="Uma mesa de PC diante da cidade iluminada e da linha de trem ao anoitecer">
 
