@@ -1,12 +1,15 @@
+<a id="inicio"></a>
+<img src="docs/images/victory.png" width="100%" alt="Victory Launcher — um trem cruza as montanhas rumo à cidade ao pôr do sol">
+
 <div align="center">
 
-# Victory Launcher
+### Seu jogo no PC, do primeiro ajuste ao próximo save.
 
-**Configure o Vodka RDNA, prepare o cache e proteja seus saves em uma única janela.**
+**Victory Launcher** reúne ajustes gráficos, preparação de shaders e backups em uma janela para Windows.
 
-Windows x64 &nbsp; · &nbsp; .NET 10 &nbsp; · &nbsp; WPF &nbsp; · &nbsp; 8 idiomas
+`Windows x64` &nbsp; `.NET 10` &nbsp; `WPF` &nbsp; `8 idiomas`
 
-[Primeiros passos](#primeiros-passos) &nbsp; · &nbsp; [Gráficos](#gráficos) &nbsp; · &nbsp; [Saves](#saves) &nbsp; · &nbsp; [Atualizações](#atualizações) &nbsp; · &nbsp; [Desenvolvimento](#desenvolvimento)
+[Começar](#primeiros-passos) · [Gráficos](#gráficos) · [Saves](#saves) · [Cache e diagnóstico](#cache-e-diagnóstico) · [Atualizações](#atualizações) · [Desenvolvimento](#desenvolvimento)
 
 </div>
 
@@ -14,12 +17,24 @@ Windows x64 &nbsp; · &nbsp; .NET 10 &nbsp; · &nbsp; WPF &nbsp; · &nbsp; 8 idi
 
 ## Primeiros passos
 
-Você precisa de uma instalação local do **Vodka RDNA**, dos arquivos do jogo e do **.NET Desktop Runtime 10** para Windows x64. Para compilar o launcher, veja [Desenvolvimento](#desenvolvimento).
+Tenha à mão os arquivos do jogo e uma instalação local de um port compatível. Para executar o launcher, use o **.NET Desktop Runtime 10** para Windows x64. Se você baixou o código-fonte, comece pelo [guia de compilação](#desenvolvimento).
 
-1. Escolha o idioma no rodapé da barra lateral.
-2. Abra **Paths**, selecione a pasta do jogo e a raiz do RDNA e confirme em **Save paths**.
-3. Em **Overview**, clique em **Refresh** e confira os executáveis, as dependências e o espaço livre.
-4. Ajuste a imagem em **Graphics**. Volte a **Overview** e clique em **Play**.
+<details>
+<summary><strong>Compatibilidade atual e requisitos do port</strong></summary>
+
+A integração disponível hoje é o [Vodka RDNA](https://github.com/VGLALALA/vodka-rdna). O launcher usa `--console series-x` internamente. O suporte a outros ports está em planejamento.
+
+A inspeção do [pacote v1.4.1](https://github.com/VGLALALA/vodka-rdna/releases/tag/v1.4.1) reconhece 12 entradas e verifica os cabeçalhos de dois executáveis x64 sem executá-los. A validação independente das dependências externas ainda está pendente.
+
+</details>
+
+| Etapa | Onde ir | O que fazer |
+| :--- | :--- | :--- |
+| **01** | Barra lateral | Escolha o idioma no rodapé. |
+| **02** | **Paths** | Selecione as pastas do jogo e do port. Confirme em **Save paths**. |
+| **03** | **Overview** | Clique em **Refresh** para conferir os executáveis, as dependências e o espaço livre. |
+| **04** | **Graphics** | Escolha a resolução, o limite de FPS e a qualidade de imagem. |
+| **05** | **Overview** | Clique em **Play** para iniciar o jogo. |
 
 > [!TIP]
 > Antes de experimentar ajustes, abra **Saves → Create backup**. Use **Verify** para conferir a integridade da cópia.
@@ -29,7 +44,7 @@ Você precisa de uma instalação local do **Vodka RDNA**, dos arquivos do jogo 
 
 Escolha o idioma no rodapé da barra lateral. A lista mostra os nomes nativos em inglês (padrão), português brasileiro, espanhol, italiano, francês, alemão, chinês simplificado e russo. A mudança é imediata e salva em `config/settings.json`. Não altera idioma do jogo, chaves INI ou logs. Algumas mensagens técnicas e dinâmicas podem permanecer em inglês. A roda do mouse percorre 150 unidades por passo padrão, exceto em áreas com rolagem própria.
 
-**Paths** permite escolher as pastas locais do jogo e da raiz RDNA. Selecione apenas instalações confiáveis. A validação verifica a presença dos executáveis, sem autenticar sua origem. Save paths grava as pastas sem aplicar edições gráficas pendentes. Discard changes restaura as pastas ativas. Enquanto houver edições de caminho, Play e Prepare offline ficam indisponíveis. Os atalhos Open usam as pastas ativas e não criam diretórios. Cache, logs, saves do perfil 7952987A e temporários seguem a estrutura da raiz RDNA.
+**Paths** permite escolher as pastas locais do jogo e da raiz do port. Selecione apenas instalações confiáveis. A validação verifica a presença dos executáveis, sem autenticar sua origem. Save paths grava as pastas sem aplicar edições gráficas pendentes. Discard changes restaura as pastas ativas. Enquanto houver edições de caminho, Play e Prepare offline ficam indisponíveis. Os atalhos Open usam as pastas ativas e não criam diretórios. Cache, logs, saves do perfil 7952987A e temporários seguem a estrutura da raiz do port.
 
 **Overview** verifica os executáveis e a presença de três DLLs. Mostra a versão quando disponível nos metadados, espaço livre, cache e duração da última sessão nesta janela. O cartão Hardware lista CPU, RAM instalada, adaptadores de vídeo mapeados pelo Windows, VRAM informada pelo driver e versão do driver do Windows. Refresh atualiza a instalação e o inventário em paralelo. Várias saídas sob o mesmo identificador de vídeo são agrupadas. O inventário não identifica qual GPU o jogo usa. Valores indisponíveis aparecem como Unavailable. Play salva os ajustes e inicia o jogo.
 
@@ -106,7 +121,7 @@ A velocidade média usa a diferença de contagens e o tempo entre a primeira e a
 <details>
 <summary><strong>Filtros e privacidade dos relatórios</strong></summary>
 
-A página mostra as últimas 300 mensagens de estado da sessão e lista até 30 arquivos .log de cada origem, em runtime/logs do RDNA ativo e history/warm do launcher. Refresh atualiza a lista e relê o arquivo selecionado. A leitura considera até 256 KiB e 1.500 linhas finais de texto UTF-8. O filtro por nível usa marcadores em inglês e pode não reconhecer formatos diferentes.
+A página mostra as últimas 300 mensagens de estado da sessão e lista até 30 arquivos .log de cada origem, em runtime/logs do port ativo e history/warm do launcher. Refresh atualiza a lista e relê o arquivo selecionado. A leitura considera até 256 KiB e 1.500 linhas finais de texto UTF-8. O filtro por nível usa marcadores em inglês e pode não reconhecer formatos diferentes.
 
 Export report cria um TXT novo com hardware, estado da instalação e o trecho filtrado. A prévia e o relatório ocultam caminhos absolutos comuns do Windows, inclusive UNC, até o fim da linha ou aspas. Isso pode ocultar contexto e não remove todos os dados pessoais. Revise antes de compartilhar. O log original e a exportação bruta em Cache & Warm não são alterados.
 
@@ -117,12 +132,12 @@ Export report cria um TXT novo com hardware, estado da instalação e o trecho f
 > [!WARNING]
 > **A instalação automática do motor está desativada.** A compatibilidade do cache é desconhecida. O launcher preserva o cache existente.
 
-Em **Updates**, consulte as [versões do RDNA](https://github.com/VGLALALA/vodka-rdna/releases), compare as notas e escolha uma forma de verificar o pacote.
+Em **Updates**, consulte as versões disponíveis, compare as notas e escolha uma forma de verificar o pacote.
 
 - **Verificar ZIP local** lê um arquivo que você já possui.
 - **Baixar e verificar ZIP** pede confirmação e descarta o arquivo temporário ao concluir, falhar ou cancelar.
 
-A inspeção confere o tamanho e o SHA-256 publicado. Para a versão `v1.4.1`, também reconhece as 12 entradas e valida os cabeçalhos dos dois executáveis x64 sem executá-los. A validação independente das dependências externas continua pendente.
+O launcher compara o tamanho e o SHA-256 do ZIP com os dados publicados. A correspondência confirma a integridade do arquivo, mas a instalação ainda depende da validação das dependências.
 
 <details>
 <summary><strong>Comparação de versões e recuperação</strong></summary>
@@ -143,7 +158,7 @@ dotnet test -c Release --no-build
 dotnet run --project src/VictoryLauncher.Desktop -c Release --no-build
 ```
 
-Use uma pasta temporária existente e gravável. Os testes usam arquivos temporários, uma janela WPF em memória e processos auxiliares do Windows. Feche o RDNA antes dos testes de exclusão mútua, pois o gerenciador verifica processos externos.
+Use uma pasta temporária existente e gravável. Os testes usam arquivos temporários, uma janela WPF em memória e processos auxiliares do Windows. Feche o motor antes dos testes de exclusão mútua, pois o gerenciador verifica processos externos.
 
 ### Arquitetura
 
@@ -151,7 +166,7 @@ Use uma pasta temporária existente e gravável. Os testes usam arquivos tempor�
 | --- | --- |
 | [Domain](src/VictoryLauncher.Domain) | Modelos e validação das configurações |
 | [Application](src/VictoryLauncher.Application) | Contratos, comparação de versões e estimativas de progresso |
-| [Infrastructure](src/VictoryLauncher.Infrastructure) | Arquivos, processos, hardware e integração com o RDNA |
+| [Infrastructure](src/VictoryLauncher.Infrastructure) | Arquivos, processos, hardware e integração com o motor |
 | [Desktop](src/VictoryLauncher.Desktop) | Interface WPF, traduções e ViewModels |
 
 <details>
@@ -163,8 +178,14 @@ O perfil informado como validado é o padrão. Outras escalas e geração de qua
 
 </details>
 
-### Próximos passos
+## Próximos passos
 
-O RDNA é o único port suportado hoje. O launcher usa `--console series-x` internamente. Estão previstos ajustes automáticos conforme o hardware do PC e suporte a outros ports, com verificação de requisitos e dependências.
+A ideia é manter uma única interface para diferentes ports. As próximas integrações devem levar em conta o que cada versão exige e o que o PC oferece.
 
-[Voltar ao início](#victory-launcher)
+- **Compatibilidade** · Identificar o port e consultar a documentação e as dependências da versão instalada.
+- **Hardware** · Recomendar ajustes conforme a CPU, a GPU, a memória e o driver, preservando as escolhas manuais.
+- **Configuração assistida** · Mostrar o que será alterado e pedir confirmação antes de instalar dependências ou aplicar ajustes.
+
+<img src="docs/images/horizon.png" width="100%" alt="Uma mesa de PC diante da cidade iluminada e da linha de trem ao anoitecer">
+
+<p align="center"><a href="#inicio">↑ Voltar ao início</a></p>
