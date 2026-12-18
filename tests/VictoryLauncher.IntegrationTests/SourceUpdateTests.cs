@@ -23,12 +23,15 @@ public partial class LauncherTests
             Assert.False(model.CanApplySource);
             await model.CheckSourceCommand.ExecuteAsync(null);
             Assert.True(model.CanApplySource, model.GitError);
+            Assert.Equal("Unavailable", model.DetectedVersion);
+            Assert.Equal(VictoryLauncher.Desktop.ViewModels.OperationState.Warning, model.Feedback);
             Assert.Equal(clone, store.Load().PortSource);
             model.GitSource = "http://example.invalid/repo";
             Assert.Empty(model.GitRevision);
             Assert.False(model.CanApplySource);
             await model.CheckSourceCommand.ExecuteAsync(null);
             Assert.False(model.CanApplySource);
+            Assert.Equal(VictoryLauncher.Desktop.ViewModels.OperationState.Error, model.Feedback);
             Assert.Equal(clone, store.Load().PortSource);
             Assert.Equal("https://example.org/port.git", PortSource.Normalize("https://example.org/port.git"));
         }

@@ -70,6 +70,7 @@ public partial class MainViewModel
         SourceDetail = GitRevision = GitError = "";
         Updating = IsRunning = true;
         GitMessage = apply ? "Building and updating the port…" : "Checking Git revision…";
+        Report(GitMessage, OperationState.Working);
         UpdateCommands();
         try
         {
@@ -102,6 +103,7 @@ public partial class MainViewModel
                 await _updates.UpdateSourceAsync(_settings, revision, token, progress);
                 result = "Completed";
                 GitMessage = "Port updated. Cache compatibility unknown.";
+                Report(GitMessage, OperationState.Success);
                 InstalledNumber = null;
                 Recommendation = null;
             }
@@ -114,12 +116,18 @@ public partial class MainViewModel
                 _settings = candidate;
                 GitRevision = resolved;
                 GitMessage = "Review this commit before building.";
+                Report(GitMessage, OperationState.Warning);
             }
         }
-        catch (OperationCanceledException) when (token.IsCancellationRequested) { result = GitMessage = "Cancelled"; }
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        {
+            result = GitMessage = "Cancelled";
+            Report(GitMessage, OperationState.Warning);
+        }
         catch (DependencyMismatch ex)
         {
             GitMessage = "Dependency check blocked the update. Use a reviewed revision or request a manifest review.";
+            Report(GitMessage, OperationState.Error);
             string T(string s) => Localization.Translate(s, CurrentLanguage.Tag);
             GitError = $"{ex.FileName}  ·  {revision}\n{T("Detected SHA-256")}\n{ex.Actual}\n" +
                 $"{T("Accepted SHA-256")}\n{string.Join("\n", ex.Expected)}";
@@ -128,6 +136,7 @@ public partial class MainViewModel
         {
             GitMessage = apply ? "Source operation failed. Check recovery status." : "Cannot read Git HEAD. Check the URL, connection or clone.";
             GitError = ex.Message;
+            Report(GitMessage, OperationState.Error);
         }
         finally
         {

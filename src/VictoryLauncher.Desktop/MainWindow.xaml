@@ -108,33 +108,38 @@
                     </ScrollViewer>
                 </ControlTemplate></TabControl.Template>
                 <TabItem Foreground="#F1F1F5"><StackPanel>
-                <Border Background="{StaticResource Sunset}" Padding="28,22" CornerRadius="16" Margin="0,0,0,18">
+                <Border Background="{StaticResource Sunset}" Padding="24,20" CornerRadius="16" Margin="0,0,0,16"
+                        BorderThickness="1" BorderBrush="#8253AB">
                     <StackPanel>
                         <TextBlock Text="VODKA RDNA" Foreground="#D9C4FF" FontSize="12" FontWeight="SemiBold"/>
                         <TextBlock x:Name="GameTitle" Text="Victory Launcher" FontSize="30" FontWeight="Bold" Margin="0,8,0,2"/>
-                        <TextBlock Text="{ui:Tr Path=Installation}" Foreground="#E5E0F7" Margin="0,4,0,8"/>
+                        <Border HorizontalAlignment="Left" CornerRadius="6" Background="#DC121025" Padding="10,4" Margin="0,6,0,0">
+                            <TextBlock Text="{ui:Tr Path=Installation}" FontWeight="SemiBold"/>
+                        </Border>
+                        <TextBlock Text="{ui:Tr Id=Notice86}" Visibility="{Binding UpdatePending, Converter={StaticResource ShowWhen}}"
+                                   Background="#EF20172C" Foreground="{StaticResource WarningBrush}" Padding="8" Margin="0,6,0,0"/>
                         <WrapPanel>
-                            <Button Content="{ui:Tr Id=PlayGame}" Padding="30,12" Command="{Binding PlayCommand}"/>
+                            <Button Content="{ui:Tr Id=PlayGame}" FontSize="18" MinWidth="156" Padding="30,12" Command="{Binding PlayCommand}"/>
                             <Button x:Name="EditGame" Content="{ui:Tr Id=Gamegraphics}" Padding="20,12" Background="#383353"
                                     IsEnabled="{Binding CanManageFiles}" Click="OpenGameGraphics"/>
                         </WrapPanel>
                     </StackPanel>
                 </Border>
                 <Border Style="{StaticResource Card}">
-                    <UniformGrid Columns="3">
-                    <StackPanel>
+                    <WrapPanel>
+                    <StackPanel MinWidth="182" Margin="0,4,10,4">
                         <TextBlock Style="{StaticResource Label}" Text="{ui:Tr Id=RESOLUTION}"/>
                         <TextBlock FontSize="20" FontWeight="SemiBold" Text="{Binding Resolution}"/>
                     </StackPanel>
-                    <StackPanel>
+                    <StackPanel MinWidth="146" Margin="0,4,10,4">
                         <TextBlock Style="{StaticResource Label}" Text="{ui:Tr Id=FPSLIMIT}"/>
                         <TextBlock FontSize="20" FontWeight="SemiBold" Text="{Binding FrameRate}"/>
                     </StackPanel>
-                    <StackPanel>
+                    <StackPanel MinWidth="148" Margin="0,4,10,4">
                         <TextBlock Style="{StaticResource Label}" Text="{ui:Tr Id=FSRPROFILE}"/>
                         <TextBlock FontSize="20" FontWeight="SemiBold" Text="{ui:Tr Path=Quality}"/>
                     </StackPanel>
-                    </UniformGrid>
+                    </WrapPanel>
                 </Border>
                 <Border Style="{StaticResource Card}"><StackPanel>
                     <DockPanel Margin="0,0,0,14">
@@ -148,11 +153,12 @@
                 <Border Style="{StaticResource Card}"><StackPanel>
                     <TextBlock Text="{ui:Tr Id=Hardware}" FontSize="19" FontWeight="SemiBold" Margin="0,0,0,12"/>
                     <ItemsControl ItemsSource="{Binding HardwareRows}">
+                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate><DataTemplate>
-                            <DockPanel Margin="0,2">
-                                <TextBlock Text="{ui:Tr Path=Label}" Width="124" Foreground="{StaticResource Accent}" FontWeight="SemiBold"/>
+                            <StackPanel Width="346" Margin="0,4,14,6">
+                                <TextBlock Text="{ui:Tr Path=Label}" Foreground="{StaticResource Accent}" FontWeight="SemiBold"/>
                                 <TextBlock Text="{ui:Tr Path=Value}"/>
-                            </DockPanel>
+                            </StackPanel>
                         </DataTemplate></ItemsControl.ItemTemplate>
                     </ItemsControl>
                     <TextBlock Margin="0,12,0,0" Foreground="{StaticResource Muted}" FontSize="13"
@@ -185,6 +191,7 @@
                 <Border Style="{StaticResource Card}"><StackPanel IsEnabled="{Binding CanManageFiles}">
                     <TextBlock Style="{StaticResource Label}" x:Name="GameGraphicsHeading" Text="{ui:Tr Id=GAMEGRAPHICSRDNA}"/>
                     <TextBlock Text="{ui:Tr Id=Shadowslightingeffects}" FontSize="20" FontWeight="SemiBold"/>
+                    <TextBlock Text="{ui:Tr Id=ExperimentalEffects}" Foreground="{StaticResource WarningBrush}" FontWeight="SemiBold"/>
                     <TextBlock Text="{ui:Tr Id=DefaultkeepsthegamesownsettingUntes}" Foreground="{StaticResource Muted}"/>
                     <TextBlock Text="{ui:Tr Path=GraphicsInfo}" FontSize="12" Foreground="{StaticResource Muted}"/>
                     <WrapPanel>
@@ -197,15 +204,15 @@
                             <Expander Header="{ui:Tr Path=Title}" Margin="0,18,0,0" Foreground="#D1BFFF" IsExpanded="True">
                                 <ItemsControl ItemsSource="{Binding Items}">
                                     <ItemsControl.ItemTemplate><DataTemplate>
-                                        <StackPanel Margin="0,10,0,0">
-                                            <TextBlock Foreground="#F1F1F5" Text="{ui:Tr Path=Option.Label}" ToolTip="{Binding Option.Key}"/>
-                                            <TextBlock Text="{ui:Tr Path=DefaultHint}" FontSize="12" Foreground="{StaticResource Accent}">
-                                                <TextBlock.Style><Style TargetType="TextBlock">
-                                                    <Style.Triggers><DataTrigger Binding="{Binding DefaultHint}" Value=""><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers>
-                                                </Style></TextBlock.Style>
-                                            </TextBlock>
-                                            <ListBox ItemTemplate="{StaticResource LocalizedChoice}" ItemsSource="{Binding Values}" SelectedItem="{Binding Selected, Mode=TwoWay}"/>
-                                        </StackPanel>
+                                        <Grid Margin="0,10,0,0">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition Width="3*"/></Grid.ColumnDefinitions>
+                                            <StackPanel Margin="0,0,10,0">
+                                                <TextBlock FontWeight="SemiBold" Text="{ui:Tr Path=Option.Label}" ToolTip="{Binding Option.Key}"/>
+                                                <TextBlock Text="{ui:Tr Path=DefaultHint}" FontSize="13" Foreground="{StaticResource Accent}"/>
+                                            </StackPanel>
+                                            <ListBox Grid.Column="1" AutomationProperties.Name="{ui:Tr Path=Option.Label}"
+                                                     ItemTemplate="{StaticResource LocalizedChoice}" ItemsSource="{Binding Values}" SelectedItem="{Binding Selected, Mode=TwoWay}"/>
+                                        </Grid>
                                     </DataTemplate></ItemsControl.ItemTemplate>
                                 </ItemsControl>
                             </Expander>
@@ -381,9 +388,9 @@
                 </StackPanel></TabItem>
                 <TabItem Foreground="#F1F1F5"><StackPanel>
                     <Border Style="{StaticResource Card}"><StackPanel>
-                        <UniformGrid Columns="3" Margin="0,0,0,16">
+                        <UniformGrid Columns="3" Margin="0,0,0,16" TextElement.Foreground="#F5F1FF">
                             <StackPanel><TextBlock Style="{StaticResource Label}" Text="{ui:Tr Id=Installedversion}"/>
-                                <TextBlock Style="{StaticResource VersionValue}" Text="{Binding DetectedVersion}"/></StackPanel>
+                                <TextBlock Style="{StaticResource VersionValue}" Text="{ui:Tr Path=DetectedVersion}"/></StackPanel>
                             <StackPanel><TextBlock Style="{StaticResource Label}" Text="{ui:Tr Id=NewestStable}"/>
                                 <TextBlock Style="{StaticResource VersionValue}" Foreground="#70E4CE" Text="{Binding LatestVersion}"/></StackPanel>
                             <StackPanel><TextBlock Style="{StaticResource Label}" Text="{ui:Tr Id=LastZip}"/>
@@ -400,20 +407,25 @@
                         <WrapPanel>
                             <Button Content="{ui:Tr Id=ChooseClone}" Click="ChooseClone" IsEnabled="{Binding CanManageUpdates}" Background="#383353"/>
                             <Button Content="{ui:Tr Id=CheckSource}" Command="{Binding CheckSourceCommand}" IsEnabled="{Binding CanCheckSource}"/>
-                            <Button Content="{ui:Tr Id=UpdatePort}" Click="ConfirmSource" IsEnabled="{Binding CanApplySource}"/>
                         </WrapPanel>
+                        <TextBlock Text="{Binding GitRevision}" Foreground="{StaticResource Accent}" FontFamily="Consolas" TextWrapping="Wrap"/>
+                        <Button Content="{ui:Tr Id=UpdatePort}" Click="ConfirmSource" IsEnabled="{Binding CanApplySource}"/>
                         <ItemsControl ItemsSource="{Binding UpdateSteps}" Margin="0,10,0,0">
                             <ItemsControl.ItemTemplate><DataTemplate>
                                 <Border CornerRadius="6" Padding="10,5" Margin="0,1">
                                     <Border.Style><Style TargetType="Border"><Style.Triggers>
                                         <DataTrigger Binding="{Binding State}" Value="In progress"><Setter Property="Background" Value="#343052"/></DataTrigger>
                                     </Style.Triggers></Style></Border.Style>
-                                    <DockPanel>
-                                        <TextBlock Width="32" Text="{Binding Number, StringFormat={}{0:00}}" Foreground="{StaticResource Muted}"/>
-                                        <TextBlock DockPanel.Dock="Right" Width="58" TextAlignment="Right" FontWeight="SemiBold"
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="32"/><ColumnDefinition Width="2*"/>
+                                            <ColumnDefinition Width="*"/><ColumnDefinition Width="58"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding Number, StringFormat={}{0:00}}" Foreground="{StaticResource Muted}"/>
+                                        <TextBlock Grid.Column="3" TextAlignment="Right" FontWeight="SemiBold"
                                                    ToolTip="{ui:Tr Id=StagePercent}" AutomationProperties.Name="{ui:Tr Id=StagePercent}"
                                                    Text="{Binding Percent, StringFormat={}{0}%}"/>
-                                        <TextBlock DockPanel.Dock="Right" Margin="12,0,0,0" Text="{ui:Tr Path=State}">
+                                        <TextBlock Grid.Column="2" Margin="12,0,0,0" Text="{ui:Tr Path=State}">
                                             <TextBlock.Style><Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
                                                 <Setter Property="Foreground" Value="{StaticResource Muted}"/>
                                                 <Style.Triggers>
@@ -424,8 +436,8 @@
                                                 </Style.Triggers>
                                             </Style></TextBlock.Style>
                                         </TextBlock>
-                                        <TextBlock Text="{ui:Tr Path=Title}" FontWeight="SemiBold"/>
-                                    </DockPanel>
+                                        <TextBlock Grid.Column="1" Text="{ui:Tr Path=Title}" FontWeight="SemiBold"/>
+                                    </Grid>
                                 </Border>
                             </DataTemplate></ItemsControl.ItemTemplate>
                         </ItemsControl>
@@ -441,7 +453,6 @@
                                          Value="{Binding SourcePercent, Mode=OneWay}" Maximum="100" Background="#343A52" Foreground="#70E4CE" BorderThickness="0"/>
                         </DockPanel>
                         <TextBlock Text="{Binding SourceDetail}" Foreground="{StaticResource Muted}" FontFamily="Consolas" FontSize="13"/>
-                        <TextBlock Text="{Binding GitRevision}" Foreground="{StaticResource Accent}"/>
                         <TextBox Text="{ui:Tr Path=GitError}" Foreground="#FFC28A" IsReadOnly="True" TextWrapping="Wrap"
                                  MaxHeight="190" VerticalScrollBarVisibility="Auto" BorderThickness="0" Background="Transparent">
                             <TextBox.Style><Style TargetType="TextBox"><Style.Triggers>

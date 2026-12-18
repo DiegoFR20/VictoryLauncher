@@ -60,7 +60,7 @@ Play e Warm solicitam execução sem janela de console via CreateNoWindow. O mot
 | Resolução, limite de FPS, escala FSR e geração de quadros | **Graphics** | **Save display** grava no JSON do launcher |
 | Sombras, iluminação, materiais e pós-processamento | **Game graphics** | **Apply to game** confirma a edição do INI e cria um arquivo `.bak` |
 
-Opções `default` recebem sugestões conforme a memória do PC. Revise o rascunho antes de aplicar. Algumas opções gráficas são experimentais. O motor pode ignorá-las.
+Opções `default` recebem sugestões conforme a memória do PC. Cada seletor indica se o valor está salvo no INI, corresponde à sugestão para o PC ou faz parte de um rascunho personalizado. Um valor explícito salvo tem prioridade mesmo quando coincide com a sugestão. Revise antes de aplicar. O motor pode ignorar efeitos experimentais.
 
 > [!IMPORTANT]
 > **Play** e **Save display** deixam o rascunho do INI pendente. Para aplicar essas alterações, use **Apply to game**.
@@ -199,19 +199,19 @@ As funções principais estão implementadas. As revisões de arquitetura e segu
 | Área | Evidência disponível | Validação pendente |
 | --- | --- | --- |
 | Saves | Cópias e restaurações em instalações fictícias, com disco cheio simulado e recuperação após interrupção | Compatibilidade entre versões do motor |
-| Atualizações | Downloads simulados, Git local, programa Rust mínimo e reversão com preservação das alterações posteriores em instalação fictícia | Atualização real do motor e compatibilidade do cache |
-| Gráficos e shaders | Sugestões por hardware e leitura de contagens implementadas | Efeito das opções experimentais e formato real do progresso |
+| Atualizações | Testes isolados e uma compilação Git real com troca do executável, reversão e conferência dos arquivos por SHA-256 | Compatibilidade do cache entre versões |
+| Gráficos | Duas execuções em 4K com 19 ajustes do INI em conjunto, em cópias isoladas da mesma instalação | Efeito individual de cada opção experimental |
+| Shaders | Leitura de contagens implementada | Formato real do progresso e reaproveitamento do cache |
 | Monitoramento | PresentMon e sensores verificados no Windows com o compositor da área de trabalho | Precisão e custo da captura em jogo |
 | Benchmarks | Persistência, comparação e exportação testadas com dados sintéticos | Correlações e recomendações em jogo |
 
 ### Próximos passos até a versão 1.0.0
 
-1. Simular interrupções e conferir a recuperação dos dados após reiniciar.
-2. Validar a atualização real do RDNA, as configurações gráficas e a preparação de shaders e caches.
-3. Validar capturas em jogo, diagnósticos e recomendações de desempenho.
-4. Medir o consumo do launcher e corrigir somente gargalos comprovados.
-5. Harmonizar a interface, revisar traduções e acessibilidade e reduzir os idiomas para en-US e pt-BR.
-6. Validar o pacote portátil Windows x64 com runtime incluído em ambiente limpo, concluir a documentação e homologar a versão 1.0.0.
+1. Validar a preparação de shaders, o cancelamento e a compatibilidade de caches entre versões.
+2. Validar capturas em jogo, diagnósticos e recomendações de desempenho.
+3. Medir o consumo do launcher e corrigir somente gargalos comprovados.
+4. Harmonizar a interface, revisar traduções e acessibilidade e reduzir os idiomas para en-US e pt-BR.
+5. Validar o pacote portátil Windows x64 com runtime incluído em ambiente limpo, concluir a documentação e homologar a versão 1.0.0.
 
 A interface WPF evoluirá aos poucos durante essas etapas, com cartões escuros, destaques em roxo e espaçamento adaptável. A revisão final incluirá navegação por teclado e testes em monitores físicos. A arte desta página ilustra a direção visual do projeto.
 

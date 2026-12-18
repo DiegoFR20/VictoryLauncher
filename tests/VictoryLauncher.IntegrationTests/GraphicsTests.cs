@@ -81,7 +81,14 @@ public partial class LauncherTests
             Assert.DoesNotContain("default", item.Values);
             Assert.Contains(item.Selected, item.Values);
         });
-        Assert.Equal("high", options.Single(x => x.Option.Key == "directional_shadow_quality").Selected);
+        var shadows = options.Single(x => x.Option.Key == "directional_shadow_quality");
+        Assert.Equal("high", shadows.Selected);
+        Assert.Equal("Saved in INI", shadows.DefaultHint);
+        var custom = shadows.Values.First(v => v != shadows.Recommendation && v != shadows.Option.Value);
+        shadows.Selected = custom;
+        Assert.Equal("Custom draft", shadows.DefaultHint);
+        shadows.Selected = "high";
+        Assert.Contains(options, x => x.Option.Value == "default" && x.DefaultHint == "Suggested for this PC");
         options.Single(x => x.Option.Key == "motion_blur").Selected = "off";
         options.Single(x => x.Option.Key == "lighting_quality").Selected = "ultra";
         model.SaveSettingsCommand.Execute(null);

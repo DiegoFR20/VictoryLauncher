@@ -100,7 +100,7 @@ public partial class MainWindow : Window
     {
         if (DataContext is not MainViewModel model || !model.CanApplySource) return;
         var revision = model.GitRevision;
-        var prompt = $"{model.GitSource}\n{revision}\n\n{model.EngineFolder}\\bin\\vodka.exe\n\n" +
+        var prompt = $"{T("Trusted Git source")}\n{model.GitSource}\n\n{T("Git commit")}\n{revision}\n\n{T("Target executable")}\n{model.EngineFolder}\\bin\\vodka.exe\n\n" +
             T("Building runs code from this source and may download dependencies. Trust this revision and replace the executable?") +
             "\n\n" + T("Cache compatibility unknown");
         if (MessageBox.Show(this, prompt, T("Update port"), MessageBoxButton.YesNo, MessageBoxImage.Warning,

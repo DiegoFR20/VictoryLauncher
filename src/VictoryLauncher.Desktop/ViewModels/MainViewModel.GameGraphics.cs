@@ -20,7 +20,8 @@ public partial class MainViewModel
         [ObservableProperty, NotifyPropertyChangedFor(nameof(DefaultHint))] private string selected = option.Value == "default" ? recommendation : option.Value;
         public string[] Values { get; } = option.Choices.Where(v => v != "default").ToArray();
         public string Recommendation { get; } = recommendation;
-        public string DefaultHint => Selected == Recommendation ? "Suggested for this PC" : "";
+        public string DefaultHint => Selected == Option.Value ? "Saved in INI" :
+            Selected == Recommendation ? "Suggested for this PC" : "Custom draft";
     }
 
     public sealed record OptionGroup(string Title, Choice[] Items);

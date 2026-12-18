@@ -94,6 +94,9 @@ InstallRevision|Backing up and installing…|Criando backup e instalando…|Crea
 NewestStable|Latest stable|Estável mais recente|Última estable
 LastZip|ZIP downloaded|ZIP baixado na sessão|ZIP descargado en la sesión
 SuggestedPC|Suggested for this PC|Sugestão para este PC|Sugerencia para este PC
+SavedIni|Saved in INI|Salvo no INI|Guardado en el INI
+CustomDraft|Custom draft|Rascunho personalizado|Borrador personalizado
+ExperimentalEffects|Experimental effects|Efeitos experimentais|Efectos experimentales
 low|low|Baixo|Bajo
 medium|medium|Médio|Medio
 high|high|Alto|Alto
@@ -230,6 +233,8 @@ UnreadableBackups|{0} unreadable backups skipped.|Backups ignorados por falha de
 ImportedFiles|Imported {0} files into backup history. Active saves unchanged.|Arquivos importados para o histórico de backups — {0}. Jogos salvos preservados.|Archivos importados al historial — {0}. Partidas sin cambios.
 SkippedRecords|Skipped {0} unreadable records.|Registros ignorados por falha de leitura — {0}.|Registros ilegibles omitidos — {0}.
 PortSource|Trusted Git source|Origem Git de confiança|Origen Git de confianza
+GitCommit|Git commit|Commit Git|Commit de Git
+TargetExecutable|Target executable|Executável de destino|Ejecutable de destino
 SourceHint|Enter an HTTPS URL or select a clone. Only the latest commit is used. Local edits are ignored.|Informe uma URL HTTPS ou selecione um clone. Só o último commit será usado. Edições locais ficam de fora.|Introduce una URL HTTPS o selecciona un clon. Solo se usa el último commit, sin cambios locales.
 ChooseClone|Choose local clone|Escolher clone local|Elegir clon local
 CheckSource|Check and save source|Verificar e salvar origem|Verificar y guardar origen
