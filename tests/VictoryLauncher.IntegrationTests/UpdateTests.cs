@@ -98,6 +98,40 @@ public partial class LauncherTests
             ["fsr/provider.dll"] = Convert.ToHexString(SHA256.HashData("old bin/fsr/provider.dll"u8))
         });
 
+    [Fact]
+    public async Task IdentifiesOnlyMatchingCompletedInstallations()
+    {
+        FakeInstallation();
+        var probe = new InstallationProbe();
+        async Task<string?> Detect() => (await probe.InspectAsync(Settings)).ProductVersion;
+        Assert.Equal("Unknown version", await Detect());
+        Directory.CreateDirectory(UpdateRoot);
+        var path = Path.Combine(UpdateRoot, "installed.json");
+        void Record(string tag, string phase = "Committed") =>
+            File.WriteAllText(path, JsonSerializer.Serialize(new
+            {
+                Id = Guid.NewGuid(), Tag = tag, Phase = phase, PackageHash = Digest(Bin("vodka.exe")),
+                Files = new[] { new { Name = "vodka.exe", Before = new string('0', 64), After = Digest(Bin("vodka.exe")) } }
+            }));
+        Record("v2.1.0-rc.1+build");
+        Assert.Equal("v2.1.0-rc.1+build", await Detect());
+        var other = Settings with { EngineDirectory = Path.Combine(_root, "other") };
+        Assert.Equal("Executable missing", (await probe.InspectAsync(other)).ProductVersion);
+        Record("v2.1.0", "Starting");
+        Assert.Equal("Unknown version", await Detect());
+        Record(new string('a', 40));
+        Assert.Equal("Git aaaaaaa", await Detect());
+        using var record = JsonDocument.Parse(File.ReadAllText(path));
+        var folder = Directory.CreateDirectory(Path.Combine(UpdateRoot, record.RootElement.GetProperty("Id").GetGuid().ToString("N")));
+        File.Move(path, Path.Combine(folder.FullName, "committed.json"));
+        Assert.Equal("Git aaaaaaa", await Detect());
+        File.AppendAllText(Bin("vodka.exe"), "changed");
+        Assert.Equal("Unknown version", await Detect());
+        File.WriteAllText(path, "{");
+        Assert.Equal("Unknown version", await Detect());
+        Assert.Equal("{", File.ReadAllText(path));
+    }
+
     private sealed class SimulatedInterruption : Exception { }
     private static EngineUpdates StopAt(string checkpoint) => new(Profile, step =>
     {
@@ -165,7 +199,11 @@ public partial class LauncherTests
         {
             Assert.True(restarted.CanRollback(Settings));
             Assert.Equal(Digest(SampleExe), Digest(Bin("vodka.exe")));
+            var probe = new InstallationProbe();
+            Assert.Equal(System.Diagnostics.FileVersionInfo.GetVersionInfo(SampleExe).ProductVersion,
+                (await probe.InspectAsync(Settings)).ProductVersion);
             await restarted.RollbackAsync(Settings);
+            Assert.Equal("Unknown version", (await probe.InspectAsync(Settings)).ProductVersion);
         }
         foreach (var (path, hash) in baseline) Assert.Equal(hash, Digest(path));
     }

@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using VictoryLauncher.Application;
 using VictoryLauncher.Application.Interfaces;
 using VictoryLauncher.Domain.Models;
 
@@ -9,14 +10,17 @@ public sealed class InstallationProbe : IInstallationProbe
     public string CachePath(GameSettings settings) => Path.Combine(settings.EngineDirectory, "runtime", "cache");
 
     public Task<(string Engine, string Storage, string? ProductVersion)> InspectAsync(GameSettings settings) =>
-        Task.Run(() =>
+        Task.Run<(string, string, string?)>(() =>
         {
             var bin = Path.Combine(settings.EngineDirectory, "bin");
             var exe = Path.Combine(bin, "vodka.exe");
-            var version = File.Exists(exe) ? FileVersionInfo.GetVersionInfo(exe).ProductVersion : null;
+            var metadata = File.Exists(exe) ? FileVersionInfo.GetVersionInfo(exe) : null;
+            var version = metadata == null ? "Executable missing" :
+                ReleaseEntry.VersionLabel(metadata.ProductVersion) ?? ReleaseEntry.VersionLabel(metadata.FileVersion)
+                ?? EngineUpdates.InstalledLabel(settings.EngineDirectory, exe) ?? "Unknown version";
             var missing = new[] { "SDL3.dll", @"fsr\amd_fidelityfx_loader_dx12.dll", @"D3D12\D3D12Core.dll" }
                 .Where(file => !File.Exists(Path.Combine(bin, file))).ToArray();
-            var label = string.IsNullOrWhiteSpace(version) ? "RDNA" : $"RDNA {version.Trim()}";
+            var label = $"RDNA {version}";
             var engine = $"{label}   •   " +
                 (missing.Length == 0 ? "SDL3, FSR loader and D3D12 core found" : "Missing: " + string.Join(", ", missing));
             var path = CachePath(settings);

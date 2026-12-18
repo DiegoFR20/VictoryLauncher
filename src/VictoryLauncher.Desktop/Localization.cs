@@ -77,7 +77,7 @@ public static class Localization
         if (lineCount.Success)
             value = string.Format(Rows["{0} of {1} lines"][index], lineCount.Groups[1].Value, lineCount.Groups[2].Value)
                 + value[lineCount.Length..];
-        foreach (var fragment in new[] { "Version unavailable", "SDL3, FSR loader and D3D12 core found",
+        foreach (var fragment in new[] { "Executable missing", "Unknown version", "Version unavailable", "SDL3, FSR loader and D3D12 core found",
             "MiB cached", "GiB free", "Cache directory not found", "Render scale", "Last session",
             "Last modified", " files", "Applied. Previous settings saved as",
             "SHA-256 verified", "Backup verified", "Restored", "Recent excerpt only", "Completed", "Failed", "Cancelled",

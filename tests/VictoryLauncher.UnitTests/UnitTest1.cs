@@ -6,10 +6,12 @@ namespace VictoryLauncher.UnitTests;
 public class SettingsAndProgressTests
 {
     [Theory]
+    [InlineData("PROGRESS 0/27863", 0)]
+    [InlineData("PROGRESS 27863/27863", 100)]
     [InlineData("pipelines: 10/20", 50)]
     [InlineData("INFO Pipelines compiled 3 / 4 done", 75)]
     [InlineData("pipelines 0/10", 0)]
-    public void ParsesExplicitPipelineTotals(string line, int percent) =>
+    public void ParsesExplicitStageTotals(string line, int percent) =>
         Assert.Equal(percent, WarmProgress.Parse(line)!.Value.Percent);
 
     [Theory]
@@ -17,6 +19,10 @@ public class SettingsAndProgressTests
     [InlineData("Pipelines 9/0")]
     [InlineData("Pipelines 9/8")]
     [InlineData("Pipelines 1/8,000")]
+    [InlineData("PROGRESS 64/0")]
+    [InlineData("PROGRESS 64/27")]
+    [InlineData("WARN PROGRESS 64/27863")]
+    [InlineData("PROGRESS 64/27863 invalid")]
     [InlineData("Progress: 99%")]
     public void UnknownProgressStaysUnknown(string line) => Assert.Null(WarmProgress.Parse(line));
 

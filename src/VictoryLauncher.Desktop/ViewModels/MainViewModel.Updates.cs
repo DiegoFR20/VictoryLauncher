@@ -31,12 +31,11 @@ public partial class MainViewModel
     public string LatestVersion => ReleaseHistory.MaxBy(r => r.Number)?.Tag ?? "—";
     partial void OnReleaseHistoryChanged(ReleaseEntry[] value) => OnPropertyChanged(nameof(LatestVersion));
 
-    public string DetectedVersion => InstalledNumber?.ToString(InstalledNumber.Revision == 0 ? 3 : 4) ?? "Unavailable";
+    [ObservableProperty] private string detectedVersion = "Unavailable";
 
     partial void OnReferenceTagChanged(string value) => CompareVersions();
     partial void OnInstalledNumberChanged(Version? value)
     {
-        OnPropertyChanged(nameof(DetectedVersion));
         CompareVersions();
     }
 

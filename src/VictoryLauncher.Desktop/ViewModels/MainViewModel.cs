@@ -49,7 +49,7 @@ public partial class MainViewModel : ObservableObject
     [ObservableProperty] private int jobs = 8;
     [ObservableProperty] private string log = "";
     [ObservableProperty] private string elapsed = "00:00:00";
-    [ObservableProperty] private string counts = "No pipeline count reported";
+    [ObservableProperty] private string counts = "No count reported";
     [ObservableProperty] private double percent;
     [ObservableProperty] private bool unknown;
     [ObservableProperty] private string lastSession = "No session this launch";
@@ -149,21 +149,28 @@ public partial class MainViewModel : ObservableObject
     [RelayCommand]
     public Task RefreshAsync() => Task.WhenAll(RefreshInstallationAsync(), RefreshHardwareAsync());
 
+    private int _installationRequest;
+
     private async Task RefreshInstallationAsync()
     {
         if (!_valid) { Installation = "Configuration unavailable"; return; }
         CheckJournal();
+        var request = ++_installationRequest;
         var snapshot = _settings;
+        DetectedVersion = "Unavailable";
+        InstalledNumber = null;
+        Engine = "";
         Installed = _game.IsInstalled(snapshot);
         Installation = Installed ? "Game and RDNA found" : "Game or RDNA missing";
         UpdateCommands();
         try
         {
             var report = await _probe.InspectAsync(snapshot);
-            if (ReferenceEquals(snapshot, _settings))
+            if (request == _installationRequest && ReferenceEquals(snapshot, _settings))
             {
                 (Engine, Storage) = (report.Engine, report.Storage);
-                InstalledNumber = ReleaseEntry.ParseNumber(report.ProductVersion);
+                DetectedVersion = report.ProductVersion ?? "Unknown version";
+                InstalledNumber = ReleaseEntry.ParseNumber(DetectedVersion.Split('-', '+')[0]);
             }
         }
         catch (Exception ex) { if (ReferenceEquals(snapshot, _settings)) Storage = "Scan unavailable: " + ex.Message; }
@@ -248,10 +255,10 @@ public partial class MainViewModel : ObservableObject
             _rate.Observe(progress, sample.At);
             Unknown = false;
             Percent = progress.Percent;
-            Counts = $"{progress.Done:N0} / {progress.Total:N0} pipelines   •   {Percent:F1}%";
+            Counts = $"{progress.Done:N0} / {progress.Total:N0}   •   {Percent:F1}%";
         }
         Estimate = _clock.IsRunning && _rate.Estimate(_clock.Elapsed) is { } estimate
-            ? $"{estimate.PerSecond:N1} pipelines/s   •   ~{estimate.Remaining:g} remaining"
+            ? $"{estimate.PerSecond:N1}/s   •   ~{estimate.Remaining:g} remaining"
             : "";
         if (changed) Log = _tail.ToString();
     }

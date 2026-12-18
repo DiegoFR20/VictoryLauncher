@@ -109,7 +109,7 @@ public static class DisplayTuning
         string engineHash, IReadOnlyList<BenchmarkRun> history)
     {
         // Avoid guessing which adapter renders the game on a multi-GPU system.
-        if (hardware.Adapters.Count != 1 || string.IsNullOrWhiteSpace(hardware.Processor) ||
+        if (string.IsNullOrWhiteSpace(engineHash) || hardware.Adapters.Count != 1 || string.IsNullOrWhiteSpace(hardware.Processor) ||
             hardware.InstalledMemoryBytes is not > 0 || threads <= 0) return null;
         var adapter = hardware.Adapters[0];
         if (string.IsNullOrWhiteSpace(adapter.DriverVersion) || string.IsNullOrWhiteSpace(adapter.Name)
@@ -117,7 +117,10 @@ public static class DisplayTuning
         var runs = history.Where(r => r.Display == current && r.EngineHash == engineHash && r.Hardware != null &&
             r.Hardware.Processor == hardware.Processor && r.Hardware.InstalledMemoryBytes == hardware.InstalledMemoryBytes &&
             r.Hardware.Adapters.SequenceEqual(hardware.Adapters) && r.Metrics.Seconds >= 15 && !current.FrameGeneration &&
-            r.Metrics.Rejected <= r.Metrics.Frames * .01).OrderByDescending(r => r.At).Take(3).ToArray();
+            r.Metrics.Frames > 0 && r.Metrics.Fps > 0 && double.IsFinite(r.Metrics.Fps) &&
+            r.Metrics.Low1 > 0 && double.IsFinite(r.Metrics.Low1) &&
+            r.Metrics.Rejected >= 0 && r.Metrics.Rejected <= r.Metrics.Frames * .01)
+            .DistinctBy(r => r.Id).OrderByDescending(r => r.At).Take(3).ToArray();
         if (runs.Length < 2 || runs.Any(r => r.Metrics.Fps >= current.Limit * .90 && r.Metrics.Low1 >= current.Limit * .70))
             return null;
 

@@ -63,6 +63,43 @@ public sealed partial class EngineUpdates : IEngineUpdates
         File.Move(temp, path, true);
     }
 
+    internal static string? InstalledLabel(string engine, string exe)
+    {
+        try
+        {
+            if (File.Exists(PendingPath(engine)) || !Directory.Exists(Root(engine))) return null;
+            if (File.Exists(Last(engine))) return Match(Read(Last(engine)), Hash(exe));
+
+            // Rollback removes installed.json. Only an unambiguous prior commit can identify the restored file.
+            RejectLinks(Root(engine));
+            string? digest = null;
+            string? label = null;
+            foreach (var folder in Directory.EnumerateDirectories(Root(engine)))
+            {
+                if (!Guid.TryParseExact(Path.GetFileName(folder), "N", out var id)) continue;
+                var path = Path.Combine(folder, "committed.json");
+                if (!File.Exists(path)) continue;
+                var state = Read(path);
+                if (state.Id != id || Match(state, digest ??= Hash(exe)) is not { } candidate) continue;
+                if (label != null && label != candidate) return null;
+                label = candidate;
+            }
+            return label;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or InvalidDataException or ArgumentException)
+        {
+            return null;
+        }
+
+        static string? Match(Journal state, string digest)
+        {
+            var binary = state.Files.SingleOrDefault(f => f.Name.Equals("vodka.exe", StringComparison.OrdinalIgnoreCase));
+            if (state.Phase != "Committed" || binary == null || binary.After != digest) return null;
+            return state.Tag is { Length: 40 } tag && tag.All(char.IsAsciiHexDigit)
+                ? "Git " + tag[..7] : VictoryLauncher.Application.ReleaseEntry.VersionLabel(state.Tag);
+        }
+    }
+
     private static Journal Read(string path)
     {
         RejectLinks(path);

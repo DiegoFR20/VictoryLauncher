@@ -26,6 +26,41 @@ public partial class LauncherTests
         Assert.Null(store.Load().PreviousDisplay);
     }
 
+    private sealed class SingleAdapter(HardwareSnapshot hardware) : VictoryLauncher.Application.Interfaces.IHardwareProbe
+    {
+        public Task<HardwareSnapshot> InspectAsync() => Task.FromResult(hardware);
+    }
+
+    [Fact]
+    public async Task SuggestPreviewSaveAndUndoAcrossRestart()
+    {
+        FakeInstallation();
+        var settings = Settings with { UpscalerScale = .63 };
+        var hardware = new HardwareSnapshot("CPU", 32L << 30, [new("GPU", 6L << 30, "1")]);
+        var service = new BenchmarkService(Path.Combine(_root, "measurements.sqlite"));
+        var store = new JsonSettingsService(Path.Combine(_root, "preview.json"));
+        store.Save(settings);
+        VictoryLauncher.Desktop.ViewModels.MainViewModel Open() => new(
+            new FakeGame(), store, new InstallationProbe(), new WarmHistory(_root), new SingleAdapter(hardware),
+            Saves, new GameGraphics(), Diagnostics, new EngineUpdates(), OfflineCatalog, service);
+        var model = Open();
+        var run = new BenchmarkRun(Guid.NewGuid(), DateTimeOffset.UtcNow, new(1200,30,40,29,26,28,null,0,"FrameTime"),
+            DisplayProfile.From(settings), hardware, await service.EngineHashAsync(settings), 25, 3200);
+        model.Measurements = [run, run with { Id = Guid.NewGuid() }];
+        await model.SuggestCommand.ExecuteAsync(null);
+        Assert.True(model.CanPreview);
+        model.PreviewTuningCommand.Execute(null);
+        Assert.Equal("2560x1440", model.Resolution);
+        Assert.Equal(settings.Resolution, store.Load().Resolution);
+        model.SaveSettingsCommand.Execute(null);
+        var reopened = Open();
+        Assert.Equal("2560x1440", reopened.Resolution);
+        reopened.UndoTuningCommand.Execute(null);
+        reopened.SaveSettingsCommand.Execute(null);
+        Assert.Equal(DisplayProfile.From(settings), DisplayProfile.From(store.Load()));
+        Assert.Null(store.Load().PreviousDisplay);
+    }
+
     private const string CsvColumns = "Application,ProcessID,SwapChainAddress,MsBetweenPresents,MsGPUBusy\n";
     private static string Csv(int n = 100) => CsvColumns +
         string.Concat(Enumerable.Repeat("\"game, test\",123,0x1,10,4.5\n", n - 1)) +
@@ -155,6 +190,19 @@ public partial class LauncherTests
     }
 
     [Fact]
+    public void CorrelationRequiresRepeatedNearbyEvidence()
+    {
+        var frames = Enumerable.Repeat(20d, 50).Append(80d).ToArray();
+        LivePoint Point(double time, string marker) => new(time, null, null, null, null, 98, null, [], [marker]);
+        var spike = Assert.Single(PerformanceAnalysis.Analyze(frames, [Point(1, "near"), Point(2.2, "far")]).Events);
+        Assert.Equal(1.08, spike.Second);
+        Assert.Equal(new[] { "near" }, spike.LogMarkers);
+        Assert.Null(spike.Suspect);
+        Assert.Equal("GPU", Assert.Single(PerformanceAnalysis.Analyze(frames, [Point(1, "a"), Point(2, "b")]).Events).Suspect);
+        Assert.Empty(PerformanceAnalysis.Analyze(Enumerable.Repeat(40d, 100).ToArray()).Events);
+    }
+
+    [Fact]
     public void MeasurementsMustSupportARecommendation()
     {
         var hw = new HardwareSnapshot("Fixture CPU", 32L << 30, [new("Fixture GPU", 6L << 30, "1.0")]);
@@ -166,6 +214,9 @@ public partial class LauncherTests
         Assert.Null(DisplayTuning.Recommend(hw, 12, profile, "engine", [run, other with { EngineHash = "changed" }]));
         Assert.Null(DisplayTuning.Recommend(hw, 12, profile, "engine", [run, other with { Hardware = null }]));
         Assert.Null(DisplayTuning.Recommend(hw, 12, profile, "engine", [run, other with { Metrics = run.Metrics with { Fps = 59, Low1 = 51 } }]));
+        Assert.Null(DisplayTuning.Recommend(hw, 12, profile, "engine", [run, run]));
+        Assert.Null(DisplayTuning.Recommend(hw, 12, profile, "engine", [run, other with { Metrics = run.Metrics with { Low1 = 0 } }]));
+        Assert.Null(DisplayTuning.Recommend(hw, 12, profile, "engine", [run, other with { Metrics = run.Metrics with { Rejected = 13 } }]));
         var suggestion = DisplayTuning.Recommend(hw, 12, profile, "engine", [run, other]);
         Assert.Equal(profile with { Resolution = "2560x1440" }, suggestion);
         Assert.Equal("3840x2160", profile.Resolution);

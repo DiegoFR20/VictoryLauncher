@@ -37,7 +37,7 @@ public partial class MainViewModel
     private void RecordEvent(string value)
     {
         if (_session.Count == 300) _session.Dequeue();
-        _session.Enqueue($"[{DateTime.Now:HH:mm:ss}] {value}");
+        _session.Enqueue($"[{DateTimeOffset.Now:HH:mm:ss.fff zzz}] {value}");
         _events++;
         if (SelectedLog == SessionFile) ShowSession();
     }

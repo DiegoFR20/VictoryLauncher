@@ -1,3 +1,7 @@
+ExecutableMissing|Executable missing|Executável ausente|Falta el ejecutable
+SuspectLabel|Hypothesis|Hipótese|Hipótesis
+NearbyLog|Log within ±1 s|Log em ±1 s|Registro en ±1 s
+UnknownVersion|Unknown version|Versão desconhecida|Versión desconocida
 WORKSPACE|WORKSPACE|ESPAÇO DE TRABALHO|ESPACIO DE TRABAJO
 Overview|Overview|Visão geral|Resumen
 QuickActions|Quick actions|Ações rápidas|Acciones rápidas
@@ -143,7 +147,7 @@ Gamesettingsloaded|Game settings loaded.|Configurações do jogo carregadas.|Aju
 LoadtheinstalledRDNAsettingstoeditg|Load the installed RDNA settings to edit game effects.|Carregue os ajustes do RDNA para editar os efeitos.|Carga los ajustes de RDNA para editar efectos.
 Nochangestoapply|No changes to apply.|Nenhuma alteração para aplicar.|Sin cambios.
 Nopreparationsrecorded|No preparations recorded.|Nenhuma preparação registrada.|Sin preparaciones registradas.
-Nopipelinecountreported|No pipeline count reported|Contagem de pipelines indisponível|Sin recuento de pipelines
+Nopipelinecountreported|No count reported|Contagem indisponível|Sin recuento
 ChoosetrustedfoldersSavingchangeson|Choose trusted folders. Saving changes only the launcher configuration.|Escolha pastas confiáveis. Salvar altera apenas a configuração do launcher.|Usa carpetas de confianza. Solo cambia la configuración del lanzador.
 Saveordiscardfolderchangesbeforesta|Save or discard folder changes before starting the game or preparation.|Salve ou descarte as mudanças de pasta antes de jogar ou preparar.|Guarda o descarta los cambios antes de jugar o preparar.
 Game|Game|Jogo|Juego
@@ -166,7 +170,7 @@ Runninggame|Running game…|Jogo em execução…|Juego en ejecución…
 Gameclosed|Game closed|Jogo encerrado|Juego cerrado
 Preparingshadersandpipelines|Preparing shaders and pipelines…|Preparando shaders e pipelines…|Preparando sombreadores…
 Offlinepreparationcompleted|Offline preparation completed|Preparação concluída|Preparación completada
-Waitingforpipelinecounts|Waiting for pipeline counts|Aguardando contagem|Esperando recuento
+Waitingforpipelinecounts|Waiting for counts|Aguardando contagem|Esperando recuento
 Latestrunsacrossallinstallations|Latest runs across all installations|Últimas preparações de todas as instalações|Últimas ejecuciones
 Installationfolderssaved|Installation folders saved.|Pastas salvas.|Carpetas guardadas.
 Checkinginstallation|Checking installation…|Verificando instalação…|Verificando instalación…

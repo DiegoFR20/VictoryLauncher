@@ -186,7 +186,7 @@ public partial class LauncherTests : IDisposable
         var report = await probe.InspectAsync(Settings);
         Assert.Contains($"{1:N1} MiB cached", report.Storage);
         Assert.Contains("Missing", report.Engine);
-        Assert.StartsWith("RDNA   •   ", report.Engine);
+        Assert.StartsWith("RDNA Executable missing   •   ", report.Engine);
     }
 
     [Fact]

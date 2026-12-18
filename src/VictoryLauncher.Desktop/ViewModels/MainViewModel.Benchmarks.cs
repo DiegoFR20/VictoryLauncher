@@ -65,9 +65,9 @@ public partial class MainViewModel
         {
             if (SelectedRun?.Metrics.Trace is not { } trace) return "";
             var rows = trace.Events.Take(12).Select(e =>
-                $"{e.Second:F1} s  ·  {Local(e.Kind)}  {e.Value:F1}{(e.Kind == "Stutter" ? " ms" : "%")}" +
-                (e.Suspect == null ? "" : $"  ·  {Local(e.Suspect)}?") +
-                (e.LogMarkers.Length == 0 ? "" : $"  ·  {string.Join(" / ", e.LogMarkers.Select(Local))}"));
+                $"{e.Second:F3} s  ·  {Local(e.Kind)}  {e.Value:F1}{(e.Kind == "Stutter" ? " ms" : "%")}" +
+                (e.Suspect == null ? "" : $"  ·  {Local("Hypothesis")} · {Local(e.Suspect)}") +
+                (e.LogMarkers.Length == 0 ? "" : $"  ·  {Local("Log within ±1 s")} · {string.Join(" / ", e.LogMarkers.Select(Local))}"));
             return $"{Local("Stutter")} × {trace.Stutters}    ·    {Local("FPS drop")} × {trace.Drops}\n" + string.Join("\n", rows);
         }
     }

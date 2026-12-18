@@ -7,6 +7,15 @@ public sealed record ReleaseEntry(string Tag, Version Number, DateTimeOffset? Pu
 {
     public string Name => Published is { } date ? $"{Tag}   ·   {date:yyyy-MM-dd}" : Tag;
 
+    public static string? VersionLabel(string? value)
+    {
+        var label = value?.Trim();
+        if (label is not { Length: > 0 and <= 128 } ||
+            !Regex.IsMatch(label, @"\A[vV]?\d+\.\d+\.\d+(?:\.\d+)?(?:-[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*)?(?:\+[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*)?\z",
+                RegexOptions.NonBacktracking)) return null;
+        return ParseNumber(label.Split('-', '+')[0]) is { } number && number != new Version(0, 0, 0, 0) ? label : null;
+    }
+
     public static Version? ParseNumber(string? value)
     {
         var raw = value?.Trim();

@@ -282,17 +282,19 @@
                     <TextBlock Foreground="{StaticResource Muted}" Text="{ui:Tr Id=Somepipelinesmaystillcompileduringg}"/>
                     <WrapPanel>
                         <Button Command="{Binding WarmCommand}" Content="{ui:Tr Id=Prepareoffline}"/>
-                        <Button IsEnabled="{Binding IsWarming}" Click="CancelWarm" Background="#704056" Content="{ui:Tr Id=Cancel}"/>
                     </WrapPanel>
                 </StackPanel></Border>
                 <Border Style="{StaticResource Card}"><StackPanel>
                     <TextBlock Style="{StaticResource Label}" Text="{ui:Tr Id=PREPARATION}"/>
-                    <TextBlock Text="{Binding Elapsed}"/>
+                    <DockPanel Margin="0,0,0,8">
+                        <Button DockPanel.Dock="Right" IsEnabled="{Binding IsWarming}" Click="CancelWarm" Background="#704056" Content="{ui:Tr Id=Cancel}"/>
+                        <TextBlock Text="{Binding Elapsed}" FontSize="22" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    </DockPanel>
                     <TextBlock Text="{ui:Tr Path=Counts}"/>
                     <TextBlock Text="{ui:Tr Path=Estimate}" Foreground="{StaticResource Accent}"/>
                     <ProgressBar Height="6" Margin="0,10" Background="#34394D" BorderThickness="0" Foreground="{StaticResource Accent}" IsIndeterminate="{Binding Unknown}" Value="{Binding Percent}"/>
                     <TextBlock Text="{ui:Tr Id=Recentoutputstdoutstderr}" Foreground="{StaticResource Muted}"/>
-                    <TextBox Height="122" IsReadOnly="True" Text="{Binding Log, Mode=OneWay}" FontSize="13" FontFamily="Consolas"
+                    <TextBox Height="176" IsReadOnly="True" Text="{Binding Log, Mode=OneWay}" FontSize="13" FontFamily="Consolas"
                              TextChanged="FollowLog" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
                              Padding="10" BorderThickness="0" Foreground="#C8E7D8" Background="#10131B"/>
                 </StackPanel></Border>
@@ -427,6 +429,7 @@
                         <TextBlock Style="{StaticResource Label}" Text="{ui:Tr Id=SEARCHOUTPUT}"/>
                         <TextBox Style="{StaticResource Folder}" AutomationProperties.Name="{ui:Tr Id=SEARCHOUTPUT}" Margin="0,0,0,10"
                                  Text="{Binding LogFilter, UpdateSourceTrigger=PropertyChanged, Delay=180}"/>
+                        <TextBlock Style="{StaticResource Label}" Text="{ui:Tr Id=Severity}"/>
                         <ListBox ItemTemplate="{StaticResource LocalizedChoice}" ItemsSource="{Binding Levels}" SelectedItem="{Binding LogLevel, Mode=TwoWay}" AutomationProperties.Name="{ui:Tr Id=Severity}"/>
                         <TextBlock Text="{ui:Tr Path=LogNotice}" Foreground="{StaticResource Muted}"/>
                         <TextBox Height="248" IsReadOnly="True" Text="{Binding LogPreview, Mode=OneWay}" FontFamily="Consolas"

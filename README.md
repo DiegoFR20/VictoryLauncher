@@ -91,11 +91,13 @@ A preparação pode reduzir o trabalho durante o jogo. Ainda pode haver compila�
 <details>
 <summary><strong>Como o progresso e o tempo restante são calculados</strong></summary>
 
-**Cache & Warm** usa as escolhas atuais e só inicia a preparação ao clicar em Prepare offline. O padrão é 8 jobs. A interface mantém a saída recente em memória, com limite de tamanho. Só calcula percentuais para contagens explícitas como `pipelines: 40/100`. O formato real ainda precisa de validação. Cancel pode encerrar a árvore de processos à força e deixar o cache incompleto.
+**Cache & Warm** usa as escolhas atuais e só inicia a preparação ao clicar em Prepare offline. O padrão é 8 jobs. A interface mantém a saída recente em memória, com limite de tamanho. Só calcula percentuais para contagens explícitas como `PROGRESS 64/27863` ou `pipelines: 40/100`. Sem contagem, aguarda sem estimar a duração. Cancel pode encerrar a árvore de processos à força e deixar o cache incompleto.
+
+O percentual indica a parcela processada. Na validação isolada com quatro jobs, o motor processou 27.863 itens, preparou 25.753 shaders e pulou 2.110. A repetição no mesmo build reutilizou os 25.753 shaders sem novas traduções. O resumo final do motor fica no log.
 
 Cada tentativa grava a saída combinada de stdout e stderr em um arquivo .log e o resumo em JSON em `history/warm` junto ao executável. O histórico exibe as 20 tentativas mais recentes entre todas as instalações, com pasta de cache, início, duração, jobs, resultado, código de saída e última contagem disponível. Os arquivos mais antigos continuam em disco. Revise caminhos locais antes de compartilhar. Se o launcher for encerrado abruptamente, o log pode ficar incompleto e sem resumo.
 
-A velocidade média usa a diferença de contagens e o tempo entre a primeira e a última amostra com avanço. O tempo restante divide os pipelines pendentes por essa velocidade. São necessários dois avanços em pelo menos cinco segundos. Mudar o total ou regredir a contagem reinicia a medição. A estimativa desaparece após 15 segundos sem avanço ou ao terminar. Esses números descrevem a etapa observada, não o tempo total do processo.
+A velocidade média usa a diferença de contagens e o tempo entre a primeira e a última amostra com avanço. O tempo restante divide a quantidade restante na etapa por essa velocidade. São necessários dois avanços em pelo menos cinco segundos. Mudar o total ou regredir a contagem reinicia a medição. A estimativa desaparece após 15 segundos sem avanço ou ao terminar. Esses números descrevem a etapa observada, não o tempo total do processo.
 
 </details>
 
@@ -153,6 +155,8 @@ Acompanhe oito etapas na tela. O launcher verifica a instalação, baixa a revis
 
 ### Inspeção opcional de ZIP
 
+A Visão geral e Atualizações usam os metadados do executável. Na ausência de uma versão válida, o launcher só mostra a tag ou revisão Git de uma instalação concluída se o SHA-256 corresponder ao executável. Uma revisão Git não serve para comparação numérica. A detecção é local.
+
 Consulte a versão estável sob demanda. O painel mostra também a versão instalada quando identificável e o último ZIP baixado e conferido na sessão. A transferência temporária exibe percentual, volume e velocidade média.
 
 - **Verificar ZIP local** lê um arquivo que você já possui.
@@ -177,9 +181,9 @@ Enquanto houver uma atualização pendente, o registro em `.victory-updates` blo
 2. Inicie o jogo pelo launcher e confirme a captura de 30 segundos em uma cena repetível. O launcher verifica o SHA-256 do console incluído antes de iniciar.
 3. Compare sessões no histórico SQLite ou exporte os dados em JSON. Para analisar uma captura anterior, importe um CSV de um único processo com pelo menos 100 quadros válidos.
 
-A página mostra FPS, tempo por quadro, CPU e RAM do processo, uso dos processadores lógicos do sistema e, quando disponíveis, GPU e VRAM pelos contadores do Windows. O 0,1% low exige mil quadros. Eventos do log próximos às quedas indicam coincidência temporal. Os possíveis gargalos são hipóteses.
+A página mostra FPS, tempo por quadro, CPU e RAM do processo, uso dos processadores lógicos do sistema e, quando disponíveis, GPU e VRAM pelos contadores do Windows. O 0,1% low exige mil quadros. Eventos do log a até um segundo da queda indicam coincidência temporal. Os possíveis gargalos são hipóteses.
 
-A recomendação exige duas capturas comparáveis, uma GPU identificada e geração de quadros desligada. Revise a sugestão antes de aplicar. É possível restaurar os ajustes manuais.
+A recomendação exige duas capturas distintas e comparáveis, uma GPU identificada e geração de quadros desligada. Revise a sugestão antes de aplicar. É possível restaurar os ajustes manuais.
 
 ## Diagnóstico
 
@@ -203,13 +207,13 @@ As funções principais estão implementadas. As revisões de arquitetura e segu
 | Saves | Cópias e restaurações em instalações fictícias, com disco cheio simulado e recuperação após interrupção | Compatibilidade entre versões do motor |
 | Atualizações | Testes isolados e uma compilação Git real com troca do executável, reversão e conferência dos arquivos por SHA-256 | Compatibilidade do cache entre versões |
 | Gráficos | Duas execuções em 4K com 19 ajustes do INI em conjunto, em cópias isoladas da mesma instalação | Efeito individual de cada opção experimental |
-| Shaders | Leitura de contagens implementada | Formato real do progresso e reaproveitamento do cache |
+| Shaders | Cancelamento, progresso e reutilização de 25.753 shaders confirmados em cópia isolada do mesmo build | Compatibilidade do cache entre builds |
 | Monitoramento | PresentMon e sensores verificados no Windows com o compositor da área de trabalho | Precisão e custo da captura em jogo |
-| Benchmarks | Persistência, comparação e exportação testadas com dados sintéticos | Correlações e recomendações em jogo |
+| Benchmarks | Persistência, comparação, exportação, correlação, prévia e restauração testadas com dados sintéticos | Correlações e recomendações em jogo |
 
 ### Próximos passos até a versão 1.0.0
 
-1. Validar a preparação de shaders, o cancelamento e a compatibilidade de caches entre versões.
+1. Observar o comportamento após a preparação e verificar a compatibilidade do cache entre versões.
 2. Validar capturas em jogo, diagnósticos e recomendações de desempenho.
 3. Medir o consumo do launcher e corrigir somente gargalos comprovados.
 4. Harmonizar a interface, revisar traduções e acessibilidade e reduzir os idiomas para en-US e pt-BR.

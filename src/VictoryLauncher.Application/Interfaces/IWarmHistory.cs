@@ -6,7 +6,7 @@ public sealed record WarmRun(Guid Id, DateTimeOffset Started, TimeSpan Duration,
     [System.Text.Json.Serialization.JsonIgnore]
     public string Summary => $"{Started.LocalDateTime:g}   •   {Outcome}" +
         (ExitCode is int code ? $" ({code})" : "") + $"   •   {Duration:hh\\:mm\\:ss}   •   {Jobs} jobs" +
-        (Progress is { } p ? $"   •   {p.Done:N0}/{p.Total:N0} pipelines" : "") +
+        (Progress is { } p ? $"   •   {p.Done:N0}/{p.Total:N0}" : "") +
         (LogComplete ? "" : "   •   Incomplete log");
 }
 

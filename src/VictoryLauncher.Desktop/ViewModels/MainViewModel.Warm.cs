@@ -59,7 +59,7 @@ public partial class MainViewModel
         Status = "Preparing shaders and pipelines…";
         Unknown = true;
         Percent = 0;
-        Counts = "Waiting for pipeline counts";
+        Counts = "Waiting for counts";
         _progress = null;
         _rate = new();
         _tail.Clear();
@@ -100,6 +100,7 @@ public partial class MainViewModel
             _clock.Stop();
             Drain();
             Unknown = false;
+            if (_progress == null) Counts = "No count reported";
             CurrentWarm = null;
             IsWarming = false;
             try { if (writer != null) await writer.DisposeAsync(); }
