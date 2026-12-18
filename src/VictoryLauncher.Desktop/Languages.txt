@@ -1,5 +1,6 @@
 WORKSPACE|WORKSPACE|ESPAÇO DE TRABALHO|ESPACIO DE TRABAJO
 Overview|Overview|Visão geral|Resumen
+QuickActions|Quick actions|Ações rápidas|Acciones rápidas
 Graphics|Graphics|Gráficos|Gráficos
 CacheWarm|Cache & Warm|Cache e preparação|Caché y preparación
 Paths|Paths|Pastas|Carpetas

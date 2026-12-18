@@ -74,6 +74,26 @@ public partial class MainWindow : Window
         Language = XmlLanguage.GetLanguage(chosen.Tag);
     }
 
+    private void ArrangeOverview(object sender, SizeChangedEventArgs e)
+    {
+        if (!e.WidthChanged) return;
+        var wide = e.NewSize.Width >= 760;
+        OverviewGrid.ColumnDefinitions[1].Width = wide ? new GridLength(2, GridUnitType.Star) : new GridLength(0);
+        Grid.SetColumn(ActionPanel, wide ? 1 : 0);
+        Grid.SetRow(ActionPanel, wide ? 0 : 1);
+        Grid.SetRowSpan(ActionPanel, wide ? 3 : 1);
+        ActionPanel.Margin = new Thickness(wide ? 14 : 0, 0, 0, 0);
+    }
+
+    private void OpenSection(object sender, RoutedEventArgs e)
+    {
+        if (sender is Button { CommandParameter: ListBoxItem { IsEnabled: true } item })
+        {
+            Nav.SelectedItem = item;
+            item.Focus();
+        }
+    }
+
     private void ScrollPage(object sender, MouseWheelEventArgs e)
     {
         if (sender is not ScrollViewer page || e.Delta == 0 || Keyboard.Modifiers != ModifierKeys.None) return;

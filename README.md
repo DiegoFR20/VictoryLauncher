@@ -37,6 +37,8 @@ O projeto está em validação para a versão 1.0.0. Consulte as [limitações c
 | **04** | **Graphics** | Escolha a resolução, o limite de FPS e a qualidade de imagem. |
 | **05** | **Overview** | Clique em **Play** para iniciar o jogo. |
 
+Em **Overview → Quick actions**, abra **Cache & Warm**, **Saves**, **Updates** ou **Benchmarks**. Os atalhos apenas abrem a página escolhida. Em janelas estreitas, aparecem abaixo do cartão de instalação.
+
 > [!TIP]
 > Antes de experimentar ajustes, abra **Saves → Create backup**. Use **Verify** para conferir a integridade da cópia.
 

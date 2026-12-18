@@ -305,6 +305,7 @@ public partial class LauncherTests : IDisposable
                 Saves.BackupAsync(Settings, "Test").GetAwaiter().GetResult();
                 model.ReadGraphicsFileCommand.ExecuteAsync(null).GetAwaiter().GetResult();
                 Assert.Single(model.Groups);
+                model.RefreshAsync().GetAwaiter().GetResult();
                 // The headless STA has no Application.Run loop to install the WPF context.
                 // Post asynchronous command notifications back to this dispatcher.
                 SynchronizationContext.SetSynchronizationContext(
@@ -331,6 +332,12 @@ public partial class LauncherTests : IDisposable
                     CheckLocalizedLayout(window, pages, nav, languages);
                     if (index == 0)
                     {
+                        var shortcuts = VisualChildren<Button>((StackPanel)window.FindName("ActionPanel")).ToArray();
+                        Assert.Equal(4, shortcuts.Length);
+                        shortcuts[0].RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                        Assert.Equal(2, nav.SelectedIndex);
+                        nav.SelectedIndex = 0;
+                        window.Dispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle);
                         var edit = (Button)window.FindName("EditGame");
                         edit.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                         window.Dispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle);
@@ -453,6 +460,24 @@ public partial class LauncherTests : IDisposable
                 Assert.True(scroll.ExtentWidth <= scroll.ViewportWidth + 1);
                 var buttons = VisualChildren<Button>(scroll).Where(b => b.Visibility == Visibility.Visible).ToArray();
                 Assert.NotEmpty(buttons);
+                if (pages.SelectedIndex == 0)
+                {
+                    var panel = (StackPanel)window.FindName("ActionPanel");
+                    var wide = size.Width >= 1080;
+                    Assert.Equal(wide ? 1 : 0, Grid.GetColumn(panel));
+                    Assert.Equal(wide ? 0 : 1, Grid.GetRow(panel));
+                    var order = buttons.Where(b => b.IsTabStop).OrderBy(b => b.TabIndex).ToArray();
+                    Assert.Equal(new[] { "PlayOverview", "EditGame", "RefreshOverview" }, order.Take(3).Select(b => b.Name));
+                    var targets = new[] { 2, 4, 6, 7 };
+                    Assert.Equal(7, order.Length);
+                    for (var j = 0; j < targets.Length; j++)
+                    {
+                        var target = (ListBoxItem)nav.Items[targets[j]];
+                        Assert.Same(target, order[j + 3].CommandParameter);
+                        Assert.Equal(target.Content, order[j + 3].Content);
+                        Assert.Equal(target.IsEnabled, order[j + 3].IsEnabled);
+                    }
+                }
                 foreach (var button in buttons)
                 {
                     var bounds = button.TransformToAncestor(scroll).TransformBounds(new Rect(button.RenderSize));

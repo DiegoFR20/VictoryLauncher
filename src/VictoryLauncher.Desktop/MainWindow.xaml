@@ -145,46 +145,78 @@
                     </StackPanel>
                     </Border>
                 </Border>
-                <Border Style="{StaticResource Card}">
-                    <WrapPanel>
-                    <StackPanel MinWidth="182" Margin="0,4,10,4">
-                        <TextBlock Style="{StaticResource Label}" Text="{ui:Tr Id=RESOLUTION}"/>
-                        <TextBlock FontSize="20" FontWeight="SemiBold" Text="{Binding Resolution}"/>
-                    </StackPanel>
-                    <StackPanel MinWidth="146" Margin="0,4,10,4">
-                        <TextBlock Style="{StaticResource Label}" Text="{ui:Tr Id=FPSLIMIT}"/>
-                        <TextBlock FontSize="20" FontWeight="SemiBold" Text="{Binding FrameRate}"/>
-                    </StackPanel>
-                    <StackPanel MinWidth="148" Margin="0,4,10,4">
-                        <TextBlock Style="{StaticResource Label}" Text="{ui:Tr Id=FSRPROFILE}"/>
-                        <TextBlock FontSize="20" FontWeight="SemiBold" Text="{ui:Tr Path=Quality}"/>
-                    </StackPanel>
-                    </WrapPanel>
-                </Border>
-                <Border Style="{StaticResource Card}"><StackPanel>
-                    <DockPanel Margin="0,0,0,14">
-                        <Button DockPanel.Dock="Right" Content="{ui:Tr Id=Refresh}" Padding="16,6" Margin="0" Background="#30364B" Command="{Binding RefreshCommand}"/>
-                        <TextBlock Text="{ui:Tr Id=Installation}" FontSize="19" FontWeight="SemiBold" VerticalAlignment="Center"/>
-                    </DockPanel>
-                    <TextBlock Text="{ui:Tr Path=Engine}"/>
-                    <TextBlock Text="{ui:Tr Path=Storage}"/>
-                    <TextBlock Foreground="{StaticResource Muted}" Text="{ui:Tr Path=LastSession}"/>
-                </StackPanel></Border>
-                <Border Style="{StaticResource Card}"><StackPanel>
-                    <TextBlock Text="{ui:Tr Id=Hardware}" FontSize="19" FontWeight="SemiBold" Margin="0,0,0,12"/>
-                    <ItemsControl ItemsSource="{Binding HardwareRows}">
-                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
-                        <ItemsControl.ItemTemplate><DataTemplate>
-                            <StackPanel Width="346" Margin="0,4,14,6">
-                                <TextBlock Text="{ui:Tr Path=Label}" Foreground="{StaticResource Accent}" FontWeight="SemiBold"/>
-                                <TextBlock Text="{ui:Tr Path=Value}"/>
+                <UniformGrid Columns="3">
+                    <Border Style="{StaticResource MetricCard}" Margin="0,0,16,14">
+                        <DockPanel>
+                            <TextBlock Style="{StaticResource CardIcon}" Text="&#xE7F4;"/>
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource Label}" Margin="0" FontSize="11" Text="{ui:Tr Id=RESOLUTION}"/>
+                                <TextBlock FontSize="17" FontWeight="SemiBold" Text="{Binding Resolution}"/>
                             </StackPanel>
-                        </DataTemplate></ItemsControl.ItemTemplate>
-                    </ItemsControl>
-                    <TextBlock Margin="0,12,0,0" Foreground="{StaticResource Muted}" FontSize="13"
-                               Text="{ui:Tr Id=InstalledRAManddriverreportedvideom}"/>
-                </StackPanel></Border>
-                <TextBlock Foreground="{StaticResource Muted}" FontSize="13" Text="{ui:Tr Id=PlaysavesdisplaysettingsApplygameef}"/>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource MetricCard}" Margin="8,0,8,14">
+                        <DockPanel>
+                            <TextBlock Style="{StaticResource CardIcon}" Text="&#xE916;"/>
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource Label}" Margin="0" FontSize="11" Text="{ui:Tr Id=FPSLIMIT}"/>
+                                <TextBlock FontSize="17" FontWeight="SemiBold" Text="{Binding FrameRate}"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource MetricCard}" Margin="16,0,0,14">
+                        <DockPanel>
+                            <TextBlock Style="{StaticResource CardIcon}" Text="&#xE81E;"/>
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource Label}" Margin="0" FontSize="11" Text="{ui:Tr Id=FSRPROFILE}"/>
+                                <TextBlock FontSize="17" FontWeight="SemiBold" Text="{ui:Tr Path=Quality}"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                </UniformGrid>
+                <Grid x:Name="OverviewGrid" SizeChanged="ArrangeOverview">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="3*"/><ColumnDefinition Width="2*"/></Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                    <Border Style="{StaticResource Card}"><StackPanel>
+                        <DockPanel Margin="0,0,0,8">
+                            <Button x:Name="RefreshOverview" DockPanel.Dock="Right" Content="{ui:Tr Id=Refresh}" Padding="14,5" Margin="6,0,0,0" Background="#30364B" Command="{Binding RefreshCommand}"/>
+                            <TextBlock Style="{StaticResource CardIcon}" Text="&#xE977;"/>
+                            <TextBlock Style="{StaticResource CardTitle}" Text="{ui:Tr Id=Installation}"/>
+                        </DockPanel>
+                        <TextBlock Text="{ui:Tr Path=Engine}"/>
+                        <TextBlock Text="{ui:Tr Path=Storage}"/>
+                        <TextBlock Foreground="{StaticResource Muted}" Text="{ui:Tr Path=LastSession}"/>
+                    </StackPanel></Border>
+                    <StackPanel x:Name="ActionPanel" Grid.Column="1" Grid.RowSpan="3" Margin="14,0,0,0">
+                        <Border Style="{StaticResource Card}"><StackPanel>
+                            <DockPanel Margin="0,0,0,8">
+                            <TextBlock Style="{StaticResource CardIcon}" Text="&#xE945;"/>
+                            <TextBlock Style="{StaticResource CardTitle}" Text="{ui:Tr Id=QuickActions}"/>
+                        </DockPanel>
+                            <Button Style="{StaticResource Shortcut}" CommandParameter="{Binding ElementName=CacheNav}" Click="OpenSection"/>
+                            <Button Style="{StaticResource Shortcut}" CommandParameter="{Binding ElementName=SavesNav}" Click="OpenSection"/>
+                            <Button Style="{StaticResource Shortcut}" CommandParameter="{Binding ElementName=UpdatesNav}" Click="OpenSection"/>
+                            <Button Style="{StaticResource Shortcut}" CommandParameter="{Binding ElementName=BenchmarksNav}" Click="OpenSection"/>
+                        </StackPanel></Border>
+                        <TextBlock Foreground="{StaticResource Muted}" Margin="4,0,4,14" FontSize="13" Text="{ui:Tr Id=PlaysavesdisplaysettingsApplygameef}"/>
+                    </StackPanel>
+                    <Border Grid.Row="2" Style="{StaticResource Card}"><StackPanel>
+                        <DockPanel Margin="0,0,0,8">
+                            <TextBlock Style="{StaticResource CardIcon}" Text="&#xE950;"/>
+                            <TextBlock Style="{StaticResource CardTitle}" Text="{ui:Tr Id=Hardware}"/>
+                        </DockPanel>
+                        <ItemsControl ItemsSource="{Binding HardwareRows}">
+                            <ItemsControl.ItemTemplate><DataTemplate>
+                                <DockPanel Margin="0,1">
+                                    <TextBlock Text="{ui:Tr Path=Label}" Width="108" Foreground="{StaticResource Accent}" FontWeight="SemiBold"/>
+                                    <TextBlock Text="{ui:Tr Path=Value}"/>
+                                </DockPanel>
+                            </DataTemplate></ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Margin="0,12,0,0" Foreground="{StaticResource Muted}" FontSize="13"
+                                   Text="{ui:Tr Id=InstalledRAManddriverreportedvideom}"/>
+                    </StackPanel></Border>
+                </Grid>
                 </StackPanel></TabItem>
                 <TabItem Foreground="#F1F1F5"><StackPanel Style="{StaticResource Editor}">
                 <Border Style="{StaticResource Card}"><StackPanel>
