@@ -91,13 +91,45 @@ public sealed partial class EngineUpdates : IEngineUpdates
             return null;
         }
 
-        static string? Match(Journal state, string digest)
+        string? Match(Journal state, string digest)
         {
             var binary = state.Files.SingleOrDefault(f => f.Name.Equals("vodka.exe", StringComparison.OrdinalIgnoreCase));
             if (state.Phase != "Committed" || binary == null || binary.After != digest) return null;
             return state.Tag is { Length: 40 } tag && tag.All(char.IsAsciiHexDigit)
-                ? "Git " + tag[..7] : VictoryLauncher.Application.ReleaseEntry.VersionLabel(state.Tag);
+                ? SourceVersion(Path.Combine(Work(engine, state), "source"), tag)
+                : VictoryLauncher.Application.ReleaseEntry.VersionLabel(state.Tag);
         }
+    }
+
+    // The port's release process checks these manifests. The root workspace has a separate crate version.
+    private static string? SourceVersion(string source, string revision)
+    {
+        static string ReadText(string path)
+        {
+            RejectLinks(path);
+            if (new FileInfo(path).Length > 1024 * 1024) throw new InvalidDataException("Unexpected manifest size.");
+            return File.ReadAllText(path);
+        }
+
+        static string? JsonVersion(string path)
+        {
+            using var document = JsonDocument.Parse(ReadText(path));
+            var root = document.RootElement;
+            return root.ValueKind == JsonValueKind.Object && root.TryGetProperty("version", out var value)
+                && value.ValueKind == JsonValueKind.String ? value.GetString() : null;
+        }
+
+        if (!revision.Equals(ReadText(Path.Combine(source, ".git", "HEAD")).Trim(), StringComparison.OrdinalIgnoreCase))
+            return null;
+        var launcher = Path.Combine(source, "launcher");
+        var tauri = Path.Combine(launcher, "src-tauri");
+        var version = JsonVersion(Path.Combine(launcher, "package.json"));
+        if (version == null || version != JsonVersion(Path.Combine(tauri, "tauri.conf.json"))) return null;
+        var manifest = ReadText(Path.Combine(tauri, "Cargo.toml"));
+        var match = System.Text.RegularExpressions.Regex.Match(manifest,
+            """(?m)^version[ \t]*=[ \t]*"([^"\r\n]+)"[ \t]*\r?$""");
+        return match.Success && match.Groups[1].Value == version
+            ? VictoryLauncher.Application.ReleaseEntry.VersionLabel(version) : null;
     }
 
     private static Journal Read(string path)

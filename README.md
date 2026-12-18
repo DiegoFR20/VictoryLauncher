@@ -155,7 +155,7 @@ Acompanhe oito etapas na tela. O launcher verifica a instalação, baixa a revis
 
 ### Inspeção opcional de ZIP
 
-A Visão geral e Atualizações usam os metadados do executável. Na ausência de uma versão válida, o launcher só mostra a tag ou revisão Git de uma instalação concluída se o SHA-256 corresponder ao executável. Uma revisão Git não serve para comparação numérica. A detecção é local.
+A Visão geral e Atualizações usam os metadados do executável. Sem versão válida no executável, o launcher verifica o SHA-256 registrado na instalação concluída. Para uma release, usa a tag. Para uma compilação Git, confere a revisão local e a versão declarada nos três manifestos de distribuição do port. Se faltar confirmação, mostra a versão como desconhecida. A detecção é local.
 
 Consulte a versão estável sob demanda. O painel mostra também a versão instalada quando identificável e o último ZIP baixado e conferido na sessão. A transferência temporária exibe percentual, volume e velocidade média.
 
