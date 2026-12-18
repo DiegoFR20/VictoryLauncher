@@ -12,6 +12,8 @@ public class LanguageTests
     [InlineData("en-US", "en-US")]
     [InlineData("pt-BR", "pt-BR")]
     [InlineData("es-ES", "es-ES")]
+    [InlineData("ES-es", "es-ES")]
+    [InlineData("PT-br", "pt-BR")]
     [InlineData("xx-XX", "en-US")]
     [InlineData("", "en-US")]
     [InlineData(null, "en-US")]
@@ -51,7 +53,10 @@ public class LanguageTests
             var columns = line.Split('|');
             Assert.Equal(4, columns.Length);
             Assert.DoesNotContain(columns, string.IsNullOrWhiteSpace);
-            for (var i = 0; i < 3; i++)
+            static string[] Tokens(string text) => System.Text.RegularExpressions.Regex.Matches(text, @"\{\d+\}")
+                .Select(match => match.Value).Order().ToArray();
+            foreach (var translation in columns.Skip(2)) Assert.Equal(Tokens(columns[1]), Tokens(translation));
+            for (var i = 0; i < Localization.Languages.Length; i++)
                 Assert.Equal(columns[i + 1], Localization.Translate(columns[1], Localization.Languages[i].Tag));
         }
     }

@@ -458,6 +458,14 @@ public partial class LauncherTests : IDisposable
                 }
                 Assert.True(nav.ActualHeight > 0 && scroll.ViewportHeight > 80, $"page {pages.SelectedIndex} scale {scale} nav {nav.ActualHeight} viewport {scroll.ViewportHeight} root {root.RenderSize} pages {pages.RenderSize}");
                 Assert.True(scroll.ExtentWidth <= scroll.ViewportWidth + 1);
+                Assert.Equal(Localization.Translate("WORKSPACE", window.Language.IetfLanguageTag),
+                    System.Windows.Automation.AutomationProperties.GetName(nav));
+                Assert.Contains(languages.Template.Triggers.OfType<Trigger>(),
+                    t => t.Property == UIElement.IsKeyboardFocusWithinProperty);
+                foreach (var field in VisualChildren<Control>(scroll)
+                    .Where(c => c is ComboBox or ListBox or TextBox or ProgressBar))
+                    Assert.False(string.IsNullOrWhiteSpace(System.Windows.Automation.AutomationProperties.GetName(field)),
+                        $"Missing accessible name on page {pages.SelectedIndex} for {field.GetType().Name}");
                 var buttons = VisualChildren<Button>(scroll).Where(b => b.Visibility == Visibility.Visible).ToArray();
                 Assert.NotEmpty(buttons);
                 if (pages.SelectedIndex == 0)

@@ -37,7 +37,7 @@
                     <ComboBox x:Name="Languages" DisplayMemberPath="Name" IsEnabled="{Binding PathsEditable}"
                               AutomationProperties.Name="{ui:Tr Id=Language}" SelectionChanged="LanguageChanged" Padding="8,6"/>
                 </StackPanel>
-                <ListBox x:Name="Nav" SelectedIndex="0" ItemContainerStyle="{StaticResource NavItem}">
+                <ListBox x:Name="Nav" AutomationProperties.Name="{ui:Tr Id=WORKSPACE}" SelectedIndex="0" ItemContainerStyle="{StaticResource NavItem}">
                     <ListBox.ItemsPanel><ItemsPanelTemplate><StackPanel/></ItemsPanelTemplate></ListBox.ItemsPanel>
                     <ListBoxItem Tag="&#xE80F;" Content="{ui:Tr Id=Overview}"/>
                     <ListBoxItem Tag="&#xE7F4;" Content="{ui:Tr Id=Graphics}"/>
@@ -227,11 +227,11 @@
                     </DockPanel>
                     <TextBlock Foreground="{StaticResource Muted}" Text="{ui:Tr Id=Changestakeeffectonthenextlaunch}"/>
                     <TextBlock Text="{ui:Tr Id=Outputresolution}" Margin="0,14,0,6"/>
-                    <ListBox x:Name="Sizes" ItemsSource="{Binding Resolutions}" SelectedItem="{Binding Resolution, Mode=TwoWay}"/>
+                    <ListBox x:Name="Sizes" AutomationProperties.Name="{ui:Tr Id=Outputresolution}" ItemsSource="{Binding Resolutions}" SelectedItem="{Binding Resolution, Mode=TwoWay}"/>
                     <TextBlock Text="{ui:Tr Id=FrameratelimitFPS}" Margin="0,14,0,6"/>
-                    <ListBox ItemsSource="{Binding FrameRates}" SelectedItem="{Binding FrameRate, Mode=TwoWay}"/>
+                    <ListBox ItemsSource="{Binding FrameRates}" AutomationProperties.Name="{ui:Tr Id=FrameratelimitFPS}" SelectedItem="{Binding FrameRate, Mode=TwoWay}"/>
                     <TextBlock Text="{ui:Tr Id=FSRrenderscale}" Margin="0,14,0,6"/>
-                    <ListBox ItemTemplate="{StaticResource LocalizedChoice}" ItemsSource="{Binding QualityModes}" SelectedItem="{Binding Quality, Mode=TwoWay}"/>
+                    <ListBox ItemTemplate="{StaticResource LocalizedChoice}" ItemsSource="{Binding QualityModes}" AutomationProperties.Name="{ui:Tr Id=FSRrenderscale}" SelectedItem="{Binding Quality, Mode=TwoWay}"/>
                     <TextBlock Foreground="{StaticResource Muted}" Text="{ui:Tr Path=ScaleSummary}"/>
                     <CheckBox x:Name="FrameGenerationSwitch" Content="{ui:Tr Id=Framegeneration}" Foreground="White" Margin="0,18,0,8" IsChecked="{Binding FrameGeneration}"/>
                     <TextBlock Foreground="{StaticResource Muted}" Text="{ui:Tr Id=Validatedprofile4K60FPSQualityframe}"/>
@@ -278,7 +278,7 @@
                     <TextBlock Text="{ui:Tr Path=CachePath}" Foreground="{StaticResource Muted}"/>
                     <TextBlock Text="{ui:Tr Path=Storage}"/>
                     <StackPanel Style="{StaticResource Editor}"><TextBlock Text="{ui:Tr Id=Compilationjobs}" Margin="0,14,0,6"/>
-                    <ListBox ItemsSource="{Binding JobOptions}" SelectedItem="{Binding Jobs, Mode=TwoWay}"/></StackPanel>
+                    <ListBox ItemsSource="{Binding JobOptions}" AutomationProperties.Name="{ui:Tr Id=Compilationjobs}" SelectedItem="{Binding Jobs, Mode=TwoWay}"/></StackPanel>
                     <TextBlock Foreground="{StaticResource Muted}" Text="{ui:Tr Id=Somepipelinesmaystillcompileduringg}"/>
                     <WrapPanel>
                         <Button Command="{Binding WarmCommand}" Content="{ui:Tr Id=Prepareoffline}"/>
@@ -292,9 +292,9 @@
                     </DockPanel>
                     <TextBlock Text="{ui:Tr Path=Counts}"/>
                     <TextBlock Text="{ui:Tr Path=Estimate}" Foreground="{StaticResource Accent}"/>
-                    <ProgressBar Height="6" Margin="0,10" Background="#34394D" BorderThickness="0" Foreground="{StaticResource Accent}" IsIndeterminate="{Binding Unknown}" Value="{Binding Percent}"/>
+                    <ProgressBar Height="6" AutomationProperties.Name="{ui:Tr Id=PREPARATION}" Margin="0,10" Background="#34394D" BorderThickness="0" Foreground="{StaticResource Accent}" IsIndeterminate="{Binding Unknown}" Value="{Binding Percent}"/>
                     <TextBlock Text="{ui:Tr Id=Recentoutputstdoutstderr}" Foreground="{StaticResource Muted}"/>
-                    <TextBox Height="176" IsReadOnly="True" Text="{Binding Log, Mode=OneWay}" FontSize="13" FontFamily="Consolas"
+                    <TextBox Height="176" AutomationProperties.Name="{ui:Tr Id=Recentoutputstdoutstderr}" IsReadOnly="True" Text="{Binding Log, Mode=OneWay}" FontSize="13" FontFamily="Consolas"
                              TextChanged="FollowLog" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
                              Padding="10" BorderThickness="0" Foreground="#C8E7D8" Background="#10131B"/>
                 </StackPanel></Border>
@@ -363,7 +363,7 @@
                             <TextBlock Text="{ui:Tr Id=Backupnameoptional}" Margin="0,18,0,6"/>
                             <DockPanel>
                                 <Button DockPanel.Dock="Right" Margin="10,0,0,0" Content="{ui:Tr Id=Createbackup}" Command="{Binding BackupSavesCommand}"/>
-                                <TextBox Style="{StaticResource Folder}" MaxLength="64" Text="{Binding BackupName, UpdateSourceTrigger=PropertyChanged}"/>
+                                <TextBox Style="{StaticResource Folder}" MaxLength="64" AutomationProperties.Name="{ui:Tr Id=Backupnameoptional}" Text="{Binding BackupName, UpdateSourceTrigger=PropertyChanged}"/>
                             </DockPanel>
                         </StackPanel></Border>
                         <Border Style="{StaticResource Card}"><StackPanel>
@@ -388,7 +388,7 @@
                             <TextBlock Text="{ui:Tr Path=BackupDirectory}" Foreground="{StaticResource Muted}" FontSize="12"/>
                             <WrapPanel Margin="0,12,0,4">
                                 <TextBlock Text="{ui:Tr Id=RetentionTarget}" VerticalAlignment="Center"/>
-                                <ComboBox Margin="10,0" Width="86" ItemsSource="{Binding RetentionOptions}" SelectedItem="{Binding RetentionTarget, Mode=TwoWay}" IsEnabled="{Binding CanManageFiles}"/>
+                                <ComboBox Margin="10,0" Width="86" AutomationProperties.Name="{ui:Tr Id=RetentionTarget}" ItemsSource="{Binding RetentionOptions}" SelectedItem="{Binding RetentionTarget, Mode=TwoWay}" IsEnabled="{Binding CanManageFiles}"/>
                                 <TextBlock Text="{ui:Tr Id=ExcessBackups}" VerticalAlignment="Center"/>
                                 <TextBlock Margin="8,0" Text="{Binding ExcessBackups}" VerticalAlignment="Center"/>
                             </WrapPanel>
@@ -432,7 +432,7 @@
                         <TextBlock Style="{StaticResource Label}" Text="{ui:Tr Id=Severity}"/>
                         <ListBox ItemTemplate="{StaticResource LocalizedChoice}" ItemsSource="{Binding Levels}" SelectedItem="{Binding LogLevel, Mode=TwoWay}" AutomationProperties.Name="{ui:Tr Id=Severity}"/>
                         <TextBlock Text="{ui:Tr Path=LogNotice}" Foreground="{StaticResource Muted}"/>
-                        <TextBox Height="248" IsReadOnly="True" Text="{Binding LogPreview, Mode=OneWay}" FontFamily="Consolas"
+                        <TextBox Height="248" AutomationProperties.Name="{ui:Tr Id=LogPreviewLabel}" IsReadOnly="True" Text="{Binding LogPreview, Mode=OneWay}" FontFamily="Consolas"
                                  FontSize="13" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Padding="10"
                                  BorderThickness="0" Foreground="#C8E7D8" Background="#10131B"/>
                         <TextBlock Foreground="{StaticResource Muted}" Margin="0,10,0,0" FontSize="13"
@@ -504,11 +504,11 @@
                                     <DataTrigger Binding="{Binding SourceIndeterminate}" Value="True"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
                                 </Style.Triggers></Style></TextBlock.Style>
                             </TextBlock>
-                            <ProgressBar Height="12" VerticalAlignment="Center" IsIndeterminate="{Binding SourceIndeterminate, Mode=OneWay}"
+                            <ProgressBar Height="12" VerticalAlignment="Center" AutomationProperties.Name="{ui:Tr Id=StagePercent}" IsIndeterminate="{Binding SourceIndeterminate, Mode=OneWay}"
                                          Value="{Binding SourcePercent, Mode=OneWay}" Maximum="100" Background="#343A52" Foreground="#70E4CE" BorderThickness="0"/>
                         </DockPanel>
                         <TextBlock Text="{Binding SourceDetail}" Foreground="{StaticResource Muted}" FontFamily="Consolas" FontSize="13"/>
-                        <TextBox Text="{ui:Tr Path=GitError}" Foreground="#FFC28A" IsReadOnly="True" TextWrapping="Wrap"
+                        <TextBox Text="{ui:Tr Path=GitError}" AutomationProperties.Name="{ui:Tr Id=SourceFailed}" Foreground="#FFC28A" IsReadOnly="True" TextWrapping="Wrap"
                                  MaxHeight="190" VerticalScrollBarVisibility="Auto" BorderThickness="0" Background="Transparent">
                             <TextBox.Style><Style TargetType="TextBox"><Style.Triggers>
                                 <DataTrigger Binding="{Binding GitError}" Value=""><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
@@ -545,14 +545,14 @@
                             <StackPanel.Style><Style TargetType="StackPanel"><Style.Triggers>
                                 <DataTrigger Binding="{Binding TransferDetails}" Value=""><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
                             </Style.Triggers></Style></StackPanel.Style>
-                            <ProgressBar Height="12" Maximum="100" Value="{Binding TransferPercent, Mode=OneWay}" Background="#343A52" Foreground="#70E4CE" BorderThickness="0"/>
+                            <ProgressBar Height="12" Maximum="100" AutomationProperties.Name="{ui:Tr Id=DownloadProgress}" Value="{Binding TransferPercent, Mode=OneWay}" Background="#343A52" Foreground="#70E4CE" BorderThickness="0"/>
                             <TextBlock Text="{Binding TransferDetails}" FontWeight="SemiBold" Margin="0,8,0,0"/>
                         </StackPanel>
                         <Grid Margin="0,18,0,8" IsEnabled="{Binding CanManageUpdates}">
                             <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
                             <StackPanel Margin="0,0,10,0">
                                 <TextBlock Text="{ui:Tr Id=Selectedversion}"/>
-                                <ComboBox ItemsSource="{Binding ReleaseHistory}" DisplayMemberPath="Name"
+                                <ComboBox ItemsSource="{Binding ReleaseHistory}" AutomationProperties.Name="{ui:Tr Id=Selectedversion}" DisplayMemberPath="Name"
                                           SelectedItem="{Binding SelectedEntry, Mode=TwoWay}"/>
                             </StackPanel>
                             <StackPanel Grid.Column="1">

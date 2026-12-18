@@ -83,7 +83,11 @@
                         <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="Background" Value="#7843CE"/></Trigger>
                         <Trigger Property="IsPressed" Value="True"><Setter TargetName="Box" Property="Opacity" Value=".75"/></Trigger>
                         <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="White"/></Trigger>
-                        <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Box" Property="Opacity" Value=".42"/></Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Box" Property="Background" Value="#272B3C"/>
+                            <Setter TargetName="Box" Property="BorderBrush" Value="#626A81"/>
+                            <Setter Property="Foreground" Value="#BCC3D7"/>
+                        </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
@@ -160,7 +164,7 @@
         <Setter Property="Foreground" Value="#EAE6FF"/>
         <Setter Property="CaretBrush" Value="White"/>
         <Setter Property="Padding" Value="10,8"/>
-        <Setter Property="BorderBrush" Value="#393F55"/>
+        <Setter Property="BorderBrush" Value="#737D99"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Style.Triggers><Trigger Property="IsKeyboardFocused" Value="True">
             <Setter Property="BorderBrush" Value="{StaticResource Accent}"/>
@@ -249,7 +253,7 @@
                     <Track.Thumb>
                         <Thumb MinHeight="24">
                             <Thumb.Template><ControlTemplate TargetType="Thumb">
-                                <Border CornerRadius="4" Background="#4D536B"/>
+                                <Border CornerRadius="4" Background="#838BA8"/>
                             </ControlTemplate></Thumb.Template>
                         </Thumb>
                     </Track.Thumb>
@@ -278,6 +282,8 @@
                             </Border>
                         </ControlTemplate></ToggleButton.Template>
                     </ToggleButton>
+                    <Border x:Name="KeyboardRing" IsHitTestVisible="False" CornerRadius="7"
+                            BorderThickness="2" BorderBrush="White" Visibility="Collapsed"/>
                     <Popup x:Name="PART_Popup" IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Top" AllowsTransparency="True">
                         <Border Background="#252A3B" CornerRadius="8" Padding="4" MinWidth="{TemplateBinding ActualWidth}">
                             <ScrollViewer MaxHeight="310"><ItemsPresenter/></ScrollViewer>
@@ -285,7 +291,10 @@
                     </Popup>
                 </Grid>
                 <ControlTemplate.Triggers>
-                    <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".5"/></Trigger>
+                    <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                        <Setter TargetName="KeyboardRing" Property="Visibility" Value="Visible"/>
+                    </Trigger>
+                    <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".7"/></Trigger>
                 </ControlTemplate.Triggers>
             </ControlTemplate>
         </Setter.Value></Setter>
@@ -295,12 +304,16 @@
         <Setter Property="Padding" Value="9,5"/>
         <Setter Property="Template"><Setter.Value>
             <ControlTemplate TargetType="ComboBoxItem">
-                <Border x:Name="Item" Padding="{TemplateBinding Padding}" CornerRadius="5" Background="Transparent">
+                <Border x:Name="Item" BorderBrush="{StaticResource Accent}" BorderThickness="0" Padding="{TemplateBinding Padding}" CornerRadius="5" Background="Transparent">
                     <ContentPresenter/>
                 </Border>
                 <ControlTemplate.Triggers>
-                    <Trigger Property="IsSelected" Value="True"><Setter TargetName="Item" Property="Background" Value="#553D92"/></Trigger>
-                    <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Item" Property="Background" Value="#7052CE"/></Trigger>
+                    <Trigger Property="IsSelected" Value="True">
+                        <Setter TargetName="Item" Property="Background" Value="#553D92"/>
+                        <Setter TargetName="Item" Property="BorderThickness" Value="4,0,0,0"/>
+                        <Setter TargetName="Item" Property="Padding" Value="5,5,9,5"/>
+                    </Trigger>
+                    <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Item" Property="Background" Value="#6143BB"/></Trigger>
                 </ControlTemplate.Triggers>
             </ControlTemplate>
         </Setter.Value></Setter>

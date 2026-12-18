@@ -2,6 +2,7 @@ ExecutableMissing|Executable missing|Executável ausente|Falta el ejecutable
 SuspectLabel|Hypothesis|Hipótese|Hipótesis
 NearbyLog|Log within ±1 s|Log em ±1 s|Registro en ±1 s
 UnknownVersion|Unknown version|Versão desconhecida|Versión desconocida
+LogPreviewLabel|Filtered log output|Saída filtrada do log|Salida filtrada del registro
 WORKSPACE|WORKSPACE|ESPAÇO DE TRABALHO|ESPACIO DE TRABAJO
 Overview|Overview|Visão geral|Resumen
 QuickActions|Quick actions|Ações rápidas|Acciones rápidas
@@ -27,7 +28,7 @@ Outputresolution|Output resolution|Resolução de saída|Resolución de salida
 FrameratelimitFPS|Frame rate limit  ·  FPS|Limite de quadros  ·  FPS|Límite de fotogramas  ·  FPS
 FSRrenderscale|FSR render scale|Escala de renderização FSR|Escala de renderizado FSR
 Framegeneration|Frame generation|Geração de quadros|Generación de fotogramas
-Validatedprofile4K60FPSQualityframe|Validated profile: 4K, 60 FPS, Quality, frame generation off. Other scales and frame generation are experimental.|Perfil validado em 4K, 60 FPS, Qualidade e geração de quadros desligada. Outras escalas e geração de quadros são experimentais.|Perfil probado en 4K, 60 FPS, Calidad, sin generación. Otras escalas y la generación son experimentales.
+Validatedprofile4K60FPSQualityframe|Validated profile: 4K, 60 FPS, Quality, frame generation off. Other scales and frame generation are experimental.|Perfil validado em 4K, 60 FPS, Qualidade e geração de quadros desligada. Outras escalas e geração de quadros são experimentais.|Perfil validado en 4K, 60 FPS, Calidad y generación de fotogramas desactivada. Las demás escalas y la generación de fotogramas son experimentales.
 Savedisplay|Save display|Salvar ajustes de tela|Guardar ajustes de pantalla
 Resetdisplay|Reset display|Restaurar ajustes de tela|Restablecer ajustes de pantalla
 GAMEGRAPHICSRDNA|GAME GRAPHICS   /   RDNA|GRÁFICOS DO JOGO   /   RDNA|GRÁFICOS DEL JUEGO   /   RDNA
@@ -185,7 +186,7 @@ Restored|Restored|Restaurado|Restaurado
 ReportexportedReviewbeforesharing|Report exported. Review before sharing.|Relatório exportado. Revise antes de compartilhar.|Informe exportado. Revisa antes de compartir.
 Recentexcerptonly|Recent excerpt only|Trecho recente|Extracto reciente
 Waitforthesaveoperationtofinish|Wait for the save operation to finish.|Aguarde a operação de saves terminar.|Espera a que termine la operación.
-Waitforthegametoexitorcancelprepara|Wait for the game to exit or cancel preparation in Cache & Warm.|Aguarde o jogo encerrar ou cancele em Cache e preparação.|Espera al cierre o cancela la preparación.
+Waitforthegametoexitorcancelprepara|Wait for the game to exit or cancel preparation in Cache & Warm.|Aguarde o jogo fechar ou cancele a preparação em Cache e preparação.|Espera a que se cierre el juego o cancela la preparación en Caché y preparación.
 Completed|Completed|Concluído|Completado
 Cancelled|Cancelled|Cancelado|Cancelado
 Failed|Failed|Falhou|Fallido
@@ -220,7 +221,7 @@ Olderthanreference|Older than reference|A versão selecionada é mais antiga|Sel
 Sameversion|Same version|Mesma versão|Misma versión
 NotesonlyZIPunavailable|Notes only. ZIP unavailable.|Apenas notas. ZIP sem verificação disponível.|Solo notas. ZIP no verificable.
 Nostablereleases|No stable releases|Nenhuma versão estável encontrada|Sin versiones estables
-RetentionTarget|Backup target|Meta de cópias|Meta de copias
+RetentionTarget|Backup target|Backups a manter|Copias que se conservarán
 ExcessBackups|Above target|Acima da meta|Sobre la meta
 NoAutoDelete|0 keeps all. No automatic deletion.|0 mantém todas. Nenhuma cópia é excluída automaticamente.|0 conserva todas. Sin borrado automático.
 DownloadCheck|Download and check ZIP|Baixar e verificar ZIP|Descargar y verificar ZIP
@@ -249,7 +250,7 @@ SourceProgress|Checking Git revision…|Consultando revisão Git…|Consultando 
 BuildProgress|Building and updating the port…|Compilando e atualizando o port…|Compilando y actualizando el port…
 SourceReady|Review this commit before building.|Confira o commit antes de compilar.|Revisa el commit antes de compilar.
 SourceDone|Port updated. Cache compatibility unknown.|Port atualizado. Compatibilidade do cache desconhecida.|Port actualizado. Compatibilidad de caché desconocida.
-SourceFailed|Source operation failed. Check recovery status.|Falha na operação Git ou na atualização. Confira o estado da recuperação.|Error al actualizar. Comprueba la recuperación.
+SourceFailed|Source operation failed. Check recovery status.|Falha na operação Git ou na atualização. Confira o estado da recuperação.|Error en la operación de Git o en la actualización. Comprueba el estado de la recuperación.
 DepReview|Dependency check blocked the update. Use a reviewed revision or request a manifest review.|A verificação de dependências bloqueou a atualização. Use uma revisão aprovada ou solicite a análise do manifesto.|Dependencias no verificadas. Usa una revisión aprobada o solicita revisar el manifiesto.
 FoundDigest|Detected SHA-256|SHA-256 encontrado|SHA-256 detectado
 KnownDigest|Accepted SHA-256|SHA-256 aceitos|SHA-256 aceptados

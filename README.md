@@ -208,6 +208,7 @@ As funções principais estão implementadas. As revisões de arquitetura e segu
 | Atualizações | Testes isolados e uma compilação Git real com troca do executável, reversão e conferência dos arquivos por SHA-256 | Compatibilidade do cache entre versões |
 | Gráficos | Duas execuções em 4K com 19 ajustes do INI em conjunto, em cópias isoladas da mesma instalação | Efeito individual de cada opção experimental |
 | Shaders | Cancelamento, progresso e reutilização de 25.753 shaders confirmados em cópia isolada do mesmo build | Compatibilidade do cache entre builds |
+| Interface | Oito páginas em três idiomas, navegação por teclado e transição entre monitores 4K a 150% e Full HD a 100% | Uso com leitor de tela |
 | Consumo do launcher | CPU, RAM e GPU medidas em repouso, navegação, janela minimizada e gráficos com dados sintéticos | Consumo durante o jogo e após sair |
 | Monitoramento | PresentMon e sensores verificados no Windows com o compositor da área de trabalho | Precisão e custo da captura em jogo |
 | Benchmarks | Persistência, comparação, exportação, correlação, prévia e restauração testadas com dados sintéticos | Correlações e recomendações em jogo |
@@ -217,7 +218,7 @@ As funções principais estão implementadas. As revisões de arquitetura e segu
 1. Observar o comportamento após a preparação e verificar a compatibilidade do cache entre versões.
 2. Validar capturas em jogo, diagnósticos e recomendações de desempenho.
 3. Comparar o consumo durante o jogo com e sem monitoramento, conferir o retorno ao repouso após sair e corrigir somente gargalos comprovados.
-4. Harmonizar a interface, revisar traduções e acessibilidade e reduzir os idiomas para en-US e pt-BR.
+4. Manter a regressão de layout, acessibilidade e traduções em en-US, pt-BR e es-ES.
 5. Validar o pacote portátil Windows x64 com runtime incluído em ambiente limpo, concluir a documentação e homologar a versão 1.0.0.
 
 A interface WPF evoluirá aos poucos durante essas etapas, com cartões escuros, destaques em roxo e espaçamento adaptável. A revisão final incluirá navegação por teclado e testes em monitores físicos. A arte desta página ilustra a direção visual do projeto.
