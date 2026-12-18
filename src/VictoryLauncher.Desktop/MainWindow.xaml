@@ -7,19 +7,30 @@
         <BooleanToVisibilityConverter x:Key="ShowWhen"/>
         <DataTemplate x:Key="LocalizedChoice"><TextBlock Text="{ui:Tr}"/></DataTemplate>
     </Window.Resources>
-    <Grid Background="#10131B">
-        <Grid.ColumnDefinitions><ColumnDefinition Width="224"/><ColumnDefinition/></Grid.ColumnDefinitions>
-        <Border Background="#151923" Padding="14,30">
+    <Grid Background="#090C17">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="210"/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <Border Background="{StaticResource Sidebar}" Padding="9,18" BorderBrush="#292341" BorderThickness="0,0,1,0">
             <DockPanel>
-                <StackPanel DockPanel.Dock="Top" Margin="12,0,0,24">
+                <StackPanel DockPanel.Dock="Top" Margin="12,0,0,12">
                     <StackPanel Orientation="Horizontal">
+                        <Path Data="M0,0 H9 L19,21 14,31 Z M16,33 L32,0 H41 L22,39 H18 Z" Margin="0,3,10,0">
+                            <Path.Style><Style TargetType="Path"><Style.Triggers>
+                                <DataTrigger Binding="{Binding Visibility, ElementName=BrandIcon}" Value="Visible">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
+                            </Style.Triggers></Style></Path.Style>
+                            <Path.Fill><LinearGradientBrush StartPoint="0,0" EndPoint=".2,1">
+                                <GradientStop Color="#8950FD" Offset="0"/><GradientStop Color="#EBA3FF" Offset=".64"/>
+                                <GradientStop Color="#FFAD71" Offset="1"/>
+                            </LinearGradientBrush></Path.Fill>
+                        </Path>
                         <Image x:Name="BrandIcon" Visibility="Collapsed" Width="46" Height="46" Margin="0,0,10,0"/>
                         <StackPanel>
                             <TextBlock FontWeight="Black" FontSize="22" Text="VICTORY" Margin="0"/>
                             <TextBlock FontSize="10" Foreground="{StaticResource Muted}" Text="L A U N C H E R" Margin="1,0"/>
                         </StackPanel>
                     </StackPanel>
-                    <TextBlock Text="{ui:Tr Id=WORKSPACE}" FontSize="11" Foreground="#939AB3" Margin="2,42,0,0"/>
+                    <TextBlock Text="{ui:Tr Id=WORKSPACE}" FontSize="11" Foreground="{StaticResource Muted}" Margin="2,26,0,0"/>
                 </StackPanel>
                 <StackPanel DockPanel.Dock="Bottom" Margin="6,0">
                     <TextBlock Text="{ui:Tr Id=Language}" FontSize="12" Foreground="{StaticResource Muted}"/>
@@ -30,23 +41,23 @@
                     <ListBox.ItemsPanel><ItemsPanelTemplate><StackPanel/></ItemsPanelTemplate></ListBox.ItemsPanel>
                     <ListBoxItem Tag="&#xE80F;" Content="{ui:Tr Id=Overview}"/>
                     <ListBoxItem Tag="&#xE7F4;" Content="{ui:Tr Id=Graphics}"/>
-                    <ListBoxItem Tag="&#xEDA2;" Content="{ui:Tr Id=CacheWarm}"/>
+                    <ListBoxItem x:Name="CacheNav" Tag="&#xEDA2;" Content="{ui:Tr Id=CacheWarm}"/>
                     <ListBoxItem Tag="&#xE8B7;" Content="{ui:Tr Id=Paths}"/>
-                    <ListBoxItem Tag="&#xE74E;" Content="{ui:Tr Id=Saves}"/>
+                    <ListBoxItem x:Name="SavesNav" Tag="&#xE74E;" Content="{ui:Tr Id=Saves}"/>
                     <ListBoxItem Tag="&#xE9D9;" Content="{ui:Tr Id=Diagnostics}"/>
-                    <ListBoxItem Tag="&#xE895;" Content="{ui:Tr Id=Updates}"/>
-                    <ListBoxItem Tag="&#xE9D2;" Content="{ui:Tr Id=Benchmarks}"/>
+                    <ListBoxItem x:Name="UpdatesNav" Tag="&#xE895;" Content="{ui:Tr Id=Updates}"/>
+                    <ListBoxItem x:Name="BenchmarksNav" Tag="&#xE9D2;" Content="{ui:Tr Id=Benchmarks}"/>
                 </ListBox>
             </DockPanel>
         </Border>
-        <DockPanel Grid.Column="1" Margin="34,26">
-            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,20">
+        <DockPanel Grid.Column="1" Margin="24,16">
+            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
                 <Border Width="5" CornerRadius="3" Margin="0,7,14,7">
                     <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                        <GradientStop Color="#AD8BFF" Offset="0"/><GradientStop Color="#70E4CE" Offset="1"/>
+                        <GradientStop Color="#AD8BFF" Offset="0"/><GradientStop Color="#822FF0" Offset="1"/>
                     </LinearGradientBrush></Border.Background>
                 </Border>
-                <TextBlock FontSize="30" FontWeight="SemiBold" Text="{Binding SelectedItem.Content, ElementName=Nav}"/>
+                <TextBlock FontSize="26" FontWeight="Bold" Text="{Binding SelectedItem.Content, ElementName=Nav}"/>
             </DockPanel>
             <Border DockPanel.Dock="Bottom" Padding="10,6" Background="{StaticResource PanelSurface}" CornerRadius="8">
                 <DockPanel>
@@ -108,10 +119,18 @@
                     </ScrollViewer>
                 </ControlTemplate></TabControl.Template>
                 <TabItem Foreground="#F1F1F5"><StackPanel>
-                <Border Background="{StaticResource Sunset}" Padding="24,20" CornerRadius="16" Margin="0,0,0,16"
+                <Border Background="{StaticResource Sunset}" CornerRadius="16" Margin="0,0,0,16"
                         BorderThickness="1" BorderBrush="#8253AB">
+                    <Border Padding="24,16" CornerRadius="15">
+                        <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Color="#EF100D23" Offset="0"/>
+                            <GradientStop Color="#B8110C22" Offset=".35"/>
+                            <GradientStop Color="#00110C22" Offset=".69"/>
+                        </LinearGradientBrush></Border.Background>
                     <StackPanel>
-                        <TextBlock Text="VODKA RDNA" Foreground="#D9C4FF" FontSize="12" FontWeight="SemiBold"/>
+                        <Border HorizontalAlignment="Left" Background="#6030AB" CornerRadius="10" Padding="10,1">
+                            <TextBlock Text="VODKA RDNA" FontSize="11" FontWeight="Bold"/>
+                        </Border>
                         <TextBlock x:Name="GameTitle" Text="Victory Launcher" FontSize="30" FontWeight="Bold" Margin="0,8,0,2"/>
                         <Border HorizontalAlignment="Left" CornerRadius="6" Background="#DC121025" Padding="10,4" Margin="0,6,0,0">
                             <TextBlock Text="{ui:Tr Path=Installation}" FontWeight="SemiBold"/>
@@ -119,11 +138,12 @@
                         <TextBlock Text="{ui:Tr Id=Notice86}" Visibility="{Binding UpdatePending, Converter={StaticResource ShowWhen}}"
                                    Background="#EF20172C" Foreground="{StaticResource WarningBrush}" Padding="8" Margin="0,6,0,0"/>
                         <WrapPanel>
-                            <Button Content="{ui:Tr Id=PlayGame}" FontSize="18" MinWidth="156" Padding="30,12" Command="{Binding PlayCommand}"/>
+                            <Button x:Name="PlayOverview" Content="{ui:Tr Id=PlayGame}" FontSize="18" MinWidth="156" Padding="30,12" Command="{Binding PlayCommand}"/>
                             <Button x:Name="EditGame" Content="{ui:Tr Id=Gamegraphics}" Padding="20,12" Background="#383353"
                                     IsEnabled="{Binding CanManageFiles}" Click="OpenGameGraphics"/>
                         </WrapPanel>
                     </StackPanel>
+                    </Border>
                 </Border>
                 <Border Style="{StaticResource Card}">
                     <WrapPanel>
