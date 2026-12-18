@@ -1,15 +1,20 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <SolidColorBrush x:Key="Accent" Color="#C6B3FF"/>
+    <SolidColorBrush x:Key="Accent" Color="#CEA8FF"/>
+    <SolidColorBrush x:Key="WarningBrush" Color="#FFD096"/>
+    <LinearGradientBrush x:Key="PanelSurface" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#111929" Offset="0"/>
+        <GradientStop Color="#1C1931" Offset="1"/>
+    </LinearGradientBrush>
     <SolidColorBrush x:Key="Muted" Color="#BDC6DC"/>
-    <SolidColorBrush x:Key="Primary" Color="#7048DA"/>
+    <SolidColorBrush x:Key="Primary" Color="#7132CD"/>
     <Style TargetType="TextBlock">
         <Setter Property="TextWrapping" Value="Wrap"/>
         <Setter Property="Margin" Value="0,3"/>
     </Style>
     <Style x:Key="Label" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
         <Setter Property="Foreground" Value="{StaticResource Accent}"/>
-        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontSize" Value="13"/>
         <Setter Property="FontWeight" Value="SemiBold"/>
         <Setter Property="Margin" Value="0,0,0,10"/>
     </Style>
@@ -19,12 +24,17 @@
         <Setter Property="Margin" Value="0,0,8,0"/>
     </Style>
     <Style x:Key="Card" TargetType="Border">
-        <Setter Property="Background" Value="#181E2D"/>
-        <Setter Property="BorderBrush" Value="#303A51"/>
+        <Setter Property="Background" Value="{StaticResource PanelSurface}"/>
+        <Setter Property="BorderBrush" Value="#393451"/>
         <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="Padding" Value="22"/>
+        <Setter Property="Padding" Value="20,18"/>
         <Setter Property="Margin" Value="0,0,0,16"/>
         <Setter Property="CornerRadius" Value="14"/>
+    </Style>
+    <Style x:Key="RecoveryPanel" TargetType="Border" BasedOn="{StaticResource Card}">
+        <Setter Property="Background" Value="#302236"/>
+        <Setter Property="BorderBrush" Value="{StaticResource WarningBrush}"/>
+        <Setter Property="BorderThickness" Value="4,1,1,1"/>
     </Style>
     <Style TargetType="Button">
         <Setter Property="Foreground" Value="White"/>
@@ -41,7 +51,7 @@
                         <TextBlock Text="{TemplateBinding Content}" TextAlignment="Center" TextWrapping="Wrap" Margin="0"/>
                     </Border>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="Background" Value="#8264DA"/></Trigger>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="Background" Value="#7843CE"/></Trigger>
                         <Trigger Property="IsPressed" Value="True"><Setter TargetName="Box" Property="Opacity" Value=".75"/></Trigger>
                         <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="White"/></Trigger>
                         <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Box" Property="Opacity" Value=".42"/></Trigger>
@@ -71,7 +81,9 @@
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="Background" Value="#393F55"/></Trigger>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter TargetName="Box" Property="Background" Value="#413561"/>
+                            <Setter TargetName="Box" Property="Background" Value="#492C73"/>
+                            <Setter TargetName="Box" Property="BorderThickness" Value="4,1,1,1"/>
+                            <Setter TargetName="Box" Property="Padding" Value="11,8"/>
                             <Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource Accent}"/>
                         </Trigger>
                         <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="White"/></Trigger>
@@ -86,7 +98,7 @@
     </Style>
     <Style x:Key="NavItem" TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
         <Setter Property="Background" Value="Transparent"/>
-        <Setter Property="Margin" Value="0,2"/>
+        <Setter Property="Margin" Value="0,1"/>
         <Setter Property="ContentTemplate">
             <Setter.Value><DataTemplate>
                 <DockPanel>

@@ -387,6 +387,12 @@ public partial class LauncherTests : IDisposable
                 Assert.Equal("3840x2160", sizes.SelectedItem);
                 sizes.SelectedItem = "1920x1080";
                 var save = (Button)window.FindName("Save");
+                var buttonTriggers = save.Template.Triggers.OfType<Trigger>().ToArray();
+                Assert.Contains(buttonTriggers, t => t.Property == UIElement.IsKeyboardFocusedProperty);
+                Assert.Contains(buttonTriggers, t => t.Property == UIElement.IsEnabledProperty && Equals(t.Value, false));
+                var navItem = (ListBoxItem)nav.SelectedItem;
+                var selected = navItem.Template.Triggers.OfType<Trigger>().Single(t => t.Property == ListBoxItem.IsSelectedProperty);
+                Assert.Contains(selected.Setters.OfType<Setter>(), s => s.Property == Border.BorderThicknessProperty);
                 save.Command.Execute(null);
                 Assert.Equal("1920x1080", store.Load().Resolution);
                 window.Close();

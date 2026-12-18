@@ -198,7 +198,7 @@ As funções principais estão implementadas. As revisões de arquitetura e segu
 
 | Área | Evidência disponível | Validação pendente |
 | --- | --- | --- |
-| Saves | Criação, verificação, transferência e restauração em instalações fictícias | Recuperação em cenários adicionais de falha |
+| Saves | Cópias e restaurações em instalações fictícias, com disco cheio simulado e recuperação após interrupção | Compatibilidade entre versões do motor |
 | Atualizações | Downloads simulados, Git local, programa Rust mínimo e reversão com preservação das alterações posteriores em instalação fictícia | Atualização real do motor e compatibilidade do cache |
 | Gráficos e shaders | Sugestões por hardware e leitura de contagens implementadas | Efeito das opções experimentais e formato real do progresso |
 | Monitoramento | PresentMon e sensores verificados no Windows com o compositor da área de trabalho | Precisão e custo da captura em jogo |

@@ -28,7 +28,11 @@ public partial class MainViewModel
     [ObservableProperty] private bool canExportReport;
     [ObservableProperty] private string exportNotice = "";
 
-    partial void OnStatusChanged(string value) => RecordEvent(value);
+    partial void OnStatusChanged(string value)
+    {
+        Feedback = OperationState.Neutral;
+        RecordEvent(value);
+    }
 
     private void RecordEvent(string value)
     {

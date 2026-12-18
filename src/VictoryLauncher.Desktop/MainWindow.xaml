@@ -48,7 +48,34 @@
                 </Border>
                 <TextBlock FontSize="30" FontWeight="SemiBold" Text="{Binding SelectedItem.Content, ElementName=Nav}"/>
             </DockPanel>
-            <Border DockPanel.Dock="Bottom" Padding="0,10" Background="Transparent" CornerRadius="8">
+            <Border DockPanel.Dock="Bottom" Padding="10,6" Background="{StaticResource PanelSurface}" CornerRadius="8">
+                <DockPanel>
+                <TextBlock FontWeight="Bold" Margin="0,3,12,3">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Feedback}" Value="Working">
+                                    <Setter Property="Text" Value="{ui:Tr Id=StageRunning}"/>
+                                    <Setter Property="Foreground" Value="{StaticResource Accent}"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Feedback}" Value="Success">
+                                    <Setter Property="Text" Value="{ui:Tr Id=Completed}"/>
+                                    <Setter Property="Foreground" Value="#80EACB"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Feedback}" Value="Warning">
+                                    <Setter Property="Text" Value="{ui:Tr Id=Warning}"/>
+                                    <Setter Property="Foreground" Value="{StaticResource WarningBrush}"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Feedback}" Value="Error">
+                                    <Setter Property="Text" Value="{ui:Tr Id=Error}"/>
+                                    <Setter Property="Foreground" Value="#FFA5B0"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Feedback}" Value="Neutral"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
+                                <DataTrigger Binding="{Binding PathsChanged}" Value="True"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
                 <TextBlock Foreground="{StaticResource Muted}" FontSize="13" AutomationProperties.LiveSetting="Polite">
                     <TextBlock.Style>
                         <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
@@ -72,6 +99,7 @@
                         </Style>
                     </TextBlock.Style>
                 </TextBlock>
+                </DockPanel>
             </Border>
             <TabControl Foreground="#F1F1F5" x:Name="Pages" SelectionChanged="ResetPageScroll" SelectedIndex="{Binding SelectedIndex, ElementName=Nav, Mode=OneWay}">
                 <TabControl.Template><ControlTemplate TargetType="TabControl">
@@ -285,10 +313,10 @@
                             <TextBlock Foreground="{StaticResource Muted}" Text="{ui:Tr Id=ImportaddsaverifiedVictorybackupOnl}"/>
                             <ContentControl Content="{Binding Recovery}">
                                 <ContentControl.ContentTemplate><DataTemplate>
-                                    <StackPanel>
-                                        <TextBlock Foreground="#FFC28A" Text="{ui:Tr Id=InterruptedrestoredetectedTheactive}"/>
+                                    <Border Style="{StaticResource RecoveryPanel}" Margin="0,12"><StackPanel>
+                                        <TextBlock Foreground="{StaticResource WarningBrush}" FontWeight="SemiBold" Text="{ui:Tr Id=InterruptedrestoredetectedTheactive}"/>
                                         <Button Content="{ui:Tr Id=Recoverprevioussaves}" Click="RestoreSave"/>
-                                    </StackPanel>
+                                    </StackPanel></Border>
                                 </DataTemplate></ContentControl.ContentTemplate>
                                 <ContentControl.Style><Style TargetType="ContentControl">
                                     <Style.Triggers><DataTrigger Binding="{Binding Recovery}" Value="{x:Null}">
@@ -480,7 +508,19 @@
                         </Expander>
                         </StackPanel></Expander>
                     </StackPanel></Border>
-                    <Border Style="{StaticResource Card}"><StackPanel IsEnabled="{Binding CanManageUpdates}">
+                    <Border>
+                        <Border.Style>
+                            <Style TargetType="Border" BasedOn="{StaticResource Card}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding UpdatePending}" Value="True">
+                                        <Setter Property="BorderBrush" Value="{StaticResource WarningBrush}"/>
+                                        <Setter Property="BorderThickness" Value="4,1,1,1"/>
+                                        <Setter Property="Background" Value="#302236"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                        <StackPanel IsEnabled="{Binding CanManageUpdates}">
                         <TextBlock Style="{StaticResource Label}" Text="{ui:Tr Id=Recovery}"/>
                         <TextBlock Text="{ui:Tr Path=UpdateState}"/>
                         <WrapPanel>

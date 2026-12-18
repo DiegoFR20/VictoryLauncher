@@ -90,13 +90,14 @@ public partial class MainViewModel
             UpdatePending = _updates.Pending(_settings);
             RollbackAvailable = !UpdatePending && _updates.CanRollback(_settings);
             UpdateState = UpdatePending ? "Recovery required" : "No pending update";
-            if (UpdatePending && Status == "Ready") Status = "Recovery required";
+            if (UpdatePending && Status == "Ready") Report("Recovery required", OperationState.Warning);
         }
         catch (Exception ex)
         {
             UpdatePending = true;
             RollbackAvailable = false;
-            UpdateState = Status = ex.Message;
+            UpdateState = ex.Message;
+            Report(ex.Message, OperationState.Error);
         }
         UpdateCommands();
     }
@@ -209,6 +210,7 @@ public partial class MainViewModel
         TransferDetails = "";
         PackageMessage = "";
         IsRunning = Updating = true;
+        Report("Update recovery", OperationState.Working);
         UpdateCommands();
         try
         {
@@ -216,9 +218,9 @@ public partial class MainViewModel
             else await _updates.RecoverAsync(_settings);
             Recommendation = null;
             GitRevision = GitMessage = GitError = "";
-            Status = "Recovery complete";
+            Report("Recovery complete", OperationState.Success);
         }
-        catch (Exception ex) { Status = ex.Message; }
+        catch (Exception ex) { Report(ex.Message, OperationState.Error); }
         finally
         {
             IsRunning = Updating = false;

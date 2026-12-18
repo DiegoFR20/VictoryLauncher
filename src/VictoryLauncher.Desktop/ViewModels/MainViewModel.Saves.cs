@@ -90,16 +90,20 @@ public partial class MainViewModel
         if (!CanManageFiles) return;
         ManagingSaves = IsRunning = true;
         UpdateCommands();
-        Status = message;
+        Report(message, OperationState.Working);
         try
         {
-            try { if (action != null) Status = await action(); }
-            catch (Exception ex) { Status = ex.Message; }
+            try { if (action != null) Report(await action(), OperationState.Success); }
+            catch (Exception ex) { Report(ex.Message, OperationState.Error); }
 
             var inventory = await _saves.InspectAsync(_settings);
             Recovery = inventory.Recovery;
             SaveBackups = inventory.Backups;
-            if (action == null) Status = "Save scan complete";
+            if (action == null)
+            {
+                if (Recovery != null) Report("Recovery required", OperationState.Warning);
+                else Report("Save scan complete", OperationState.Success);
+            }
             SaveSummary = inventory.LastWrite is { } last
                 ? $"{inventory.Count} files   •   Last modified {last.LocalDateTime:g}" : "No save files found.";
             HistoryWarning = inventory.Unreadable > 0 ? $"{inventory.Unreadable} unreadable backups skipped." :
@@ -110,7 +114,7 @@ public partial class MainViewModel
             SaveSummary = "Scan failed: " + ex.Message;
             Recovery = null;
             SaveBackups = [];
-            if (action == null) Status = SaveSummary;
+            if (Feedback != OperationState.Error) Report(SaveSummary, OperationState.Error);
         }
         finally
         {

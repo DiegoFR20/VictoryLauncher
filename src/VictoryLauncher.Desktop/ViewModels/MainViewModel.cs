@@ -10,8 +10,18 @@ using VictoryLauncher.Domain.Models;
 
 namespace VictoryLauncher.Desktop.ViewModels;
 
+public enum OperationState { Neutral, Working, Success, Warning, Error }
+
 public partial class MainViewModel : ObservableObject
 {
+    [ObservableProperty] private OperationState feedback;
+
+    private void Report(string message, OperationState state)
+    {
+        Status = message;
+        Feedback = state;
+    }
+
     private readonly IGameService _game;
     private readonly ISettingsService _store;
     private readonly IInstallationProbe _probe;

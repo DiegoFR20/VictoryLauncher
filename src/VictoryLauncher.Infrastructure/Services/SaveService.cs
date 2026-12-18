@@ -10,6 +10,7 @@ namespace VictoryLauncher.Infrastructure.Services;
 
 public sealed partial class SaveService(string backupRoot) : ISaveService
 {
+    internal Action<string>? BeforePublish { get; init; }
     private sealed record Manifest(SaveBackup Backup, Dictionary<string, string> Hashes);
 
     public string SavePath(GameSettings settings) => ActivePath(settings);
@@ -95,6 +96,7 @@ public sealed partial class SaveService(string backupRoot) : ISaveService
         var staged = live + ".staging-" + nonce;
         var previous = live + ".previous-" + nonce;
         CopyTree(payload, staged);
+        BeforePublish?.Invoke(staged);
         Verify(staged, selected);
         if (safety != null) Verify(live, safety);
         EngineProcessManager.EnsureEngineIsNotRunning();
@@ -136,6 +138,7 @@ public sealed partial class SaveService(string backupRoot) : ISaveService
         CopyTree(source, files);
         Verify(files, manifest);
         Verify(source, manifest);
+        BeforePublish?.Invoke(temp);
         File.WriteAllText(Path.Combine(temp, "manifest.json"), JsonSerializer.Serialize(manifest));
         var saved = ReadManifest(temp, backup.Id);
         Verify(files, saved);
