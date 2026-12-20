@@ -9,6 +9,29 @@ namespace VictoryLauncher.IntegrationTests;
 public partial class LauncherTests
 {
     [Fact]
+    public void ChartDistinguishesZeroFromMissingAndResetsAxesBetweenRuns()
+    {
+        FakeInstallation();
+        var model = new VictoryLauncher.Desktop.ViewModels.MainViewModel(
+            new FakeGame(), new JsonSettingsService(Path.Combine(_root, "display.json")),
+            new InstallationProbe(), new WarmHistory(_root), new FakeHardware(), Saves,
+            new GameGraphics(), Diagnostics, new EngineUpdates(), OfflineCatalog);
+        var initial = model.AxisSummary;
+        model.Samples = [new LivePoint(32, 90, 51, 0, 100, null, null, [], [])];
+        Assert.Contains("32", model.AxisSummary);
+        Assert.Contains("90 FPS", model.AxisSummary);
+        Assert.Contains("51 ms", model.AxisSummary);
+        Assert.Contains($"CPU {0:F1}%", model.LiveSummary);
+        Assert.Contains("GPU —", model.LiveSummary);
+        var notified = false;
+        model.PropertyChanged += (_, e) => notified |= e.PropertyName == nameof(model.AxisSummary);
+        model.Samples = [];
+        Assert.True(notified);
+        Assert.Equal(initial, model.AxisSummary);
+        Assert.Empty(model.LiveSummary);
+    }
+
+    [Fact]
     public void PreviewPreservesManualSettingsAcrossRestarts()
     {
         FakeInstallation();

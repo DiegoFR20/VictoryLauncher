@@ -28,27 +28,39 @@ public sealed class TraceChart : FrameworkElement
         if (Loads)
         {
             Draw(p => p.Cpu, 100, Brushes.Turquoise);
-            Draw(p => p.Gpu, 100, Brushes.Plum);
+            Draw(p => p.Gpu, 100, Brushes.Plum, dashed: true);
         }
         else
         {
             Draw(p => p.Fps, Math.Max(60, points.Max(p => p.Fps) ?? 0), Brushes.Turquoise);
-            Draw(p => p.FrameMs, Math.Max(40, points.Max(p => p.FrameMs) ?? 0), Brushes.SandyBrown);
+            Draw(p => p.FrameMs, Math.Max(40, points.Max(p => p.FrameMs) ?? 0), Brushes.SandyBrown, dashed: true);
         }
 
-        void Draw(Func<LivePoint, double?> get, double maximum, Brush brush)
+        void Draw(Func<LivePoint, double?> get, double maximum, Brush brush, bool dashed = false)
         {
             var pen = new Pen(brush, 2);
-            Point? previous = null;
-            foreach (var sample in points)
+            if (dashed) pen.DashStyle = DashStyles.Dash;
+            // Keep the dash pattern continuous even when samples are closer than one dash.
+            var path = new StreamGeometry();
+            using (var context = path.Open())
             {
-                if (get(sample) is not double value) { previous = null; continue; }
-                var point = new Point(sample.Second / duration * (width - 4) + 2,
-                    height - 3 - Math.Clamp(value / maximum, 0, 1) * (height - 6));
-                if (previous.HasValue) dc.DrawLine(pen, previous.Value, point);
-                else dc.DrawEllipse(brush, null, point, 1.5, 1.5);
-                previous = point;
+                var connected = false;
+                foreach (var sample in points)
+                {
+                    if (get(sample) is not double value) { connected = false; continue; }
+                    var point = new Point(sample.Second / duration * (width - 4) + 2,
+                        height - 3 - Math.Clamp(value / maximum, 0, 1) * (height - 6));
+                    if (connected) context.LineTo(point, true, false);
+                    else
+                    {
+                        context.BeginFigure(point, false, false);
+                        dc.DrawEllipse(brush, null, point, 1.5, 1.5);
+                        connected = true;
+                    }
+                }
             }
+            path.Freeze();
+            dc.DrawGeometry(null, pen, path);
         }
     }
 }

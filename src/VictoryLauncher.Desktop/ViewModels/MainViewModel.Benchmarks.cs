@@ -46,6 +46,7 @@ public partial class MainViewModel
 
     partial void OnSamplesChanged(LivePoint[] value)
     {
+        OnPropertyChanged(nameof(AxisSummary));
         var last = value.LastOrDefault();
         CoreLoads = last?.Cores.Select((v, i) => $"CPU {i}   {v:F0}%").ToArray() ?? [];
         if (last == null) { LiveSummary = ""; return; }
@@ -53,10 +54,10 @@ public partial class MainViewModel
         LiveSummary = $"{last.Second:F1} s    ·    {Metric(last.Fps, " FPS")}    ·    {Metric(last.FrameMs, " ms")}\n" +
             $"CPU {Metric(last.Cpu, "%")}    GPU {Metric(last.Gpu, "%")}\n" +
             $"RAM {Metric(last.RamMiB, " MiB")}    VRAM {Metric(last.VramMiB, " MiB")}";
-        OnPropertyChanged(nameof(AxisSummary));
     }
 
-    public string AxisSummary => $"0–{Math.Max(60, Samples.Max(p => p.Fps) ?? 0):F0} FPS    ·    " +
+    public string AxisSummary => $"0–{Math.Max(30, Samples.LastOrDefault()?.Second ?? 0):F1} s    ·    " +
+        $"0–{Math.Max(60, Samples.Max(p => p.Fps) ?? 0):F0} FPS    ·    " +
         $"0–{Math.Max(40, Samples.Max(p => p.FrameMs) ?? 0):F0} ms";
 
     public string PerformanceEvents
