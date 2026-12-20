@@ -25,7 +25,9 @@
 - **Instalação** — arquivos do jogo e uma instalação local confiável do [Vodka RDNA](https://github.com/VGLALALA/vodka-rdna). O launcher usa `--console series-x` internamente.
 - **Idiomas** — inglês (padrão), português brasileiro e espanhol. Os passos abaixo usam os nomes dos controles em inglês.
 
-O projeto está em validação para a versão 1.0.0. Consulte as [limitações conhecidas](#estado-do-projeto) antes de atualizar o port. Se você baixou o código-fonte, siga o [guia de compilação](#desenvolvimento).
+[Baixar Victory Launcher 1.0.0 para Windows x64](https://github.com/DiegoFR20/VictoryLauncher/releases/download/v1.0.0/VictoryLauncher-1.0.0-win-x64.zip) · [Notas da versão e SHA-256](https://github.com/DiegoFR20/VictoryLauncher/releases/tag/v1.0.0)
+
+Consulte as [limitações conhecidas](#estado-do-projeto) antes de atualizar o port. Se você baixou o código-fonte, siga o [guia de compilação](#desenvolvimento).
 
 ### Pacote portátil Windows x64
 
@@ -224,10 +226,9 @@ As funções principais estão implementadas. As revisões de arquitetura e segu
 | Benchmarks | Duas capturas na mesma cena e uma terceira após a sugestão de escala FSR | Repetibilidade do resultado em outras sessões |
 | Distribuição | Inicialização local com runtime incluído e leitura do histórico SQLite | Validação em Windows limpo |
 
-### Próximos passos até a versão 1.0.0
+### Validação da versão 1.0.0
 
-1. Validar o ZIP portátil em Windows x64 limpo, incluindo a preservação das configurações.
-2. Conferir o SHA-256 do arquivo homologado antes de publicar a versão 1.0.0.
+O ZIP foi testado em uma pasta isolada no Windows x64 de desenvolvimento. O aplicativo carregou o runtime da própria pasta, preservou a configuração e o histórico após reiniciar e as bibliotecas do pacote releram 1.500 quadros sintéticos a 50 FPS. O SHA-256 do arquivo publicado confere com o do ZIP testado. A versão 1.0.0 não foi testada em uma instalação limpa do Windows.
 
 A interface WPF evoluirá aos poucos durante essas etapas, com cartões escuros, destaques em roxo e espaçamento adaptável. A revisão final incluirá navegação por teclado e testes em monitores físicos. A arte desta página ilustra a direção visual do projeto.
 
