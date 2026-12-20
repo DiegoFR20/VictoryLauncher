@@ -27,6 +27,14 @@
 
 O projeto está em validação para a versão 1.0.0. Consulte as [limitações conhecidas](#estado-do-projeto) antes de atualizar o port. Se você baixou o código-fonte, siga o [guia de compilação](#desenvolvimento).
 
+### Pacote portátil Windows x64
+
+O ZIP autocontido inclui o runtime .NET Desktop. Confira o SHA-256 com `Get-FileHash .\arquivo.zip` e compare com o valor publicado pelo responsável pela distribuição. Extraia **todos** os arquivos em uma pasta gravável e abra `VictoryLauncher.Desktop.exe`. O jogo e o port são instalados separadamente.
+
+Para trocar de versão, feche o launcher e o motor. Guarde a pasta anterior e extraia a nova em outro diretório. Copie `config/settings.json` e a pasta `history` com o aplicativo fechado. Confira o idioma, os ajustes e os caminhos em **Paths** antes de jogar. Se os caminhos apontarem para a pasta antiga, mantenha-a até revisar a configuração. Preserve separadamente os backups em `%LOCALAPPDATA%\VictoryLauncher\Backups` ou no destino personalizado.
+
+O histórico de benchmarks usa `winsqlite3.dll` do Windows. Se a leitura falhar, preserve `history/benchmarks.sqlite` e verifique o diagnóstico antes de tentar uma nova captura.
+
 ## Primeiros passos
 
 | Etapa | Onde ir | O que fazer |
@@ -35,7 +43,7 @@ O projeto está em validação para a versão 1.0.0. Consulte as [limitações c
 | **02** | **Paths** | Selecione as pastas do jogo e do port. Confirme em **Save paths**. |
 | **03** | **Overview** | Clique em **Refresh** para conferir os executáveis, as dependências e o espaço livre. |
 | **04** | **Graphics** | Escolha a resolução, o limite de FPS e a qualidade de imagem. |
-| **05** | **Overview** | Clique em **Play** para iniciar o jogo. |
+| **05** | **Overview** | Clique em **Play Game** para iniciar o jogo. |
 
 Em **Overview → Quick actions**, abra **Cache & Warm**, **Saves**, **Updates** ou **Benchmarks**. Os atalhos apenas abrem a página escolhida. Em janelas estreitas, aparecem abaixo do cartão de instalação.
 
@@ -65,7 +73,7 @@ Play e Warm solicitam execução sem janela de console via CreateNoWindow. O mot
 Opções `default` recebem sugestões conforme a memória do PC. Cada seletor indica se o valor está salvo no INI, corresponde à sugestão para o PC ou faz parte de um rascunho personalizado. Um valor explícito salvo tem prioridade mesmo quando coincide com a sugestão. Revise antes de aplicar. O motor pode ignorar efeitos experimentais.
 
 > [!IMPORTANT]
-> **Play** e **Save display** deixam o rascunho do INI pendente. Para aplicar essas alterações, use **Apply to game**.
+> **Play Game** e **Save display** deixam o rascunho do INI pendente. Para aplicar essas alterações, use **Apply to game**.
 
 <details>
 <summary><strong>Padrões de vídeo e edição do INI</strong></summary>
@@ -93,7 +101,7 @@ A preparação pode reduzir o trabalho durante o jogo. Ainda pode haver compila�
 
 **Cache & Warm** usa as escolhas atuais e só inicia a preparação ao clicar em Prepare offline. O padrão é 8 jobs. A interface mantém a saída recente em memória, com limite de tamanho. Só calcula percentuais para contagens explícitas como `PROGRESS 64/27863` ou `pipelines: 40/100`. Sem contagem, aguarda sem estimar a duração. Cancel pode encerrar a árvore de processos à força e deixar o cache incompleto.
 
-O percentual indica a parcela processada. Na validação isolada com quatro jobs, o motor processou 27.863 itens, preparou 25.753 shaders e pulou 2.110. A repetição no mesmo build reutilizou os 25.753 shaders sem novas traduções. O resumo final do motor fica no log.
+O percentual indica a parcela processada. Na validação isolada com quatro jobs, o motor processou 27.863 itens, preparou 25.753 shaders e pulou 2.110. A repetição no mesmo build reutilizou os 25.753 shaders sem novas traduções. O resumo final do motor fica no log. Mesmo após uma preparação completa, o jogo pode processar mais pipelines ao abrir. As contagens das duas etapas são independentes. Aguarde uma cena jogável estável antes de medir o desempenho.
 
 Cada tentativa grava a saída combinada de stdout e stderr em um arquivo .log e o resumo em JSON em `history/warm` junto ao executável. O histórico exibe as 20 tentativas mais recentes entre todas as instalações, com pasta de cache, início, duração, jobs, resultado, código de saída e última contagem disponível. Os arquivos mais antigos continuam em disco. Revise caminhos locais antes de compartilhar. Se o launcher for encerrado abruptamente, o log pode ficar incompleto e sem resumo.
 
@@ -178,10 +186,12 @@ Enquanto houver uma atualização pendente, o registro em `.victory-updates` blo
 ## Benchmarks
 
 1. O pacote publicado inclui o [PresentMon Console 2.6.1 x64](https://github.com/GameTechDev/PresentMon/releases/tag/v2.6.1). Em uma compilação local, use **Select PresentMon** se necessário. Escolha um executável confiável.
-2. Inicie o jogo pelo launcher e confirme a captura de 30 segundos em uma cena repetível. O launcher verifica o SHA-256 do console incluído antes de iniciar.
+2. Use **Play Game**, escolha uma cena repetível e volte a **Benchmarks**. Clique em **Capture 30 s**, confirme e retorne ao jogo. Mantenha a mesma câmera, resolução e limite de FPS nas duas medições. O launcher verifica o SHA-256 do console incluído antes de iniciar.
 3. Compare sessões no histórico SQLite ou exporte os dados em JSON. Para analisar uma captura anterior, importe um CSV de um único processo com pelo menos 100 quadros válidos.
 
 A página mostra FPS, tempo por quadro, CPU e RAM do processo, uso dos processadores lógicos do sistema e, quando disponíveis, GPU e VRAM pelos contadores do Windows. O 0,1% low exige mil quadros. Eventos do log a até um segundo da queda indicam coincidência temporal. Os possíveis gargalos são hipóteses.
+
+Nos gráficos, a linha contínua mostra FPS ou CPU e a tracejada mostra milissegundos ou GPU. As escalas de FPS e tempo por quadro se ajustam aos dados. Uma lacuna ou um travessão indica ausência de leitura. Zero representa uma medição.
 
 A recomendação exige duas capturas distintas e comparáveis, uma GPU identificada e geração de quadros desligada. Revise a sugestão antes de aplicar. É possível restaurar os ajustes manuais.
 
@@ -209,17 +219,15 @@ As funções principais estão implementadas. As revisões de arquitetura e segu
 | Gráficos | Duas execuções em 4K com 19 ajustes do INI em conjunto, em cópias isoladas da mesma instalação | Efeito individual de cada opção experimental |
 | Shaders | Cancelamento, progresso e reutilização de 25.753 shaders confirmados em cópia isolada do mesmo build | Compatibilidade do cache entre builds |
 | Interface | Oito páginas em três idiomas, navegação por teclado e transição entre monitores 4K a 150% e Full HD a 100% | Uso com leitor de tela |
-| Consumo do launcher | CPU, RAM e GPU medidas em repouso, navegação, janela minimizada e gráficos com dados sintéticos | Consumo durante o jogo e após sair |
-| Monitoramento | PresentMon e sensores verificados no Windows com o compositor da área de trabalho | Precisão e custo da captura em jogo |
-| Benchmarks | Persistência, comparação, exportação, correlação, prévia e restauração testadas com dados sintéticos | Correlações e recomendações em jogo |
+| Consumo do launcher | Medição com a janela minimizada antes, durante e após o jogo, com e sem captura | Variação em outros equipamentos |
+| Monitoramento | Três capturas reais de 30 s. CPU e RAM das duas primeiras comparadas com amostragem independente | Validação independente de GPU e VRAM |
+| Benchmarks | Duas capturas na mesma cena e uma terceira após a sugestão de escala FSR | Repetibilidade do resultado em outras sessões |
+| Distribuição | Inicialização local com runtime incluído e leitura do histórico SQLite | Validação em Windows limpo |
 
 ### Próximos passos até a versão 1.0.0
 
-1. Observar o comportamento após a preparação e verificar a compatibilidade do cache entre versões.
-2. Validar capturas em jogo, diagnósticos e recomendações de desempenho.
-3. Comparar o consumo durante o jogo com e sem monitoramento, conferir o retorno ao repouso após sair e corrigir somente gargalos comprovados.
-4. Manter a regressão de layout, acessibilidade e traduções em en-US, pt-BR e es-ES.
-5. Validar o pacote portátil Windows x64 com runtime incluído em ambiente limpo, concluir a documentação e homologar a versão 1.0.0.
+1. Validar o ZIP portátil em Windows x64 limpo, incluindo a preservação das configurações.
+2. Conferir o SHA-256 do arquivo homologado antes de publicar a versão 1.0.0.
 
 A interface WPF evoluirá aos poucos durante essas etapas, com cartões escuros, destaques em roxo e espaçamento adaptável. A revisão final incluirá navegação por teclado e testes em monitores físicos. A arte desta página ilustra a direção visual do projeto.
 
@@ -239,6 +247,15 @@ A suíte de integração requer Git, Cargo e o compilador Rust com linker para W
 <summary><strong>Publicação, integridade do PresentMon e configuração local</strong></summary>
 
 A primeira publicação com `dotnet publish` baixa o console oficial e verifica o SHA-256. As seguintes reutilizam o arquivo verificado em `obj`. Em caso de falha de integridade, descarte a cópia em `obj/.../PresentMon/2.6.1` e publique novamente. Distribua `PresentMon.exe` e `PresentMon.LICENSE.txt` juntos. Build e testes dispensam esse download.
+
+Para gerar um ZIP portátil, execute na raiz do repositório em Windows x64.
+
+```powershell
+dotnet restore src/VictoryLauncher.Desktop -r win-x64 -p:SelfContained=true
+.\tools\Package.ps1
+```
+
+O script de distribuição recompila em Release, inclui as licenças, verifica o PresentMon e grava um ZIP em `.local` com SHA-256 exibido no terminal. O launcher funciona sem o script. Antes de publicar, revise o conteúdo e teste o mesmo ZIP em Windows limpo sem SDK ou runtime instalado. Abra em inglês, troque o idioma, salve ajustes fictícios, reinicie e confira a persistência. Importe um CSV sintético, confira o histórico após reiniciar e repita com uma configuração preexistente. Registre o hash, a versão do Windows e os resultados.
 
 Trabalhe na main e ative as verificações locais com `git config core.hooksPath .githooks`. Antes de publicar, revise o diff, compile em Release e execute os testes.
 
